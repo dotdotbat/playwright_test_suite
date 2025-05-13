@@ -33,7 +33,9 @@
 <body>
     <div class="container">
         <h1>Test Report Dashboard</h1>
-        <button onclick="runTests()">Run Tests</button>
+        <!-- todo: disable button if tests are already running -->
+        <button onclick="runTests()">Run Tests</button> 
+        <!-- Todo: display the last test run date and time -->
         <button onclick="viewReport()">View Report</button>
         <textarea id="output" readonly></textarea>
     </div>
@@ -51,7 +53,7 @@
                     return `\nTests completed with exit code ${data.code}`;
                 case 'ALLURE_COMPLETE':
                     return `Allure report generated with exit code ${data.code}\n  TEST REPORT IS READY TO BE VIEWED`;
-                default:
+                default://something else
                     return '';
             }
         }
@@ -64,7 +66,7 @@
                 const message = formatMessage(event);
                 if (message) {
                     output.value += message;
-                    output.scrollTop = output.scrollHeight;
+                    output.scrollTop = output.scrollHeight; //todo: disable sticky scroll if mouse hovers over text window 
                 }
             };
 

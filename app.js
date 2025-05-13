@@ -4,7 +4,6 @@ const { spawn } = require('child_process');
 const app = express();
 const port = 3000;
 
-app.use(express.static(path.join(__dirname, 'public')));
 app.use('/report', express.static(path.join(__dirname, 'allure-report')));
 
 app.get('/', (req, res) => {
@@ -18,39 +17,36 @@ app.get('/run-tests', (req, res) => {
 
     const sendEvent = (data) => res.write(`data: ${JSON.stringify(data)}\n\n`);
     
-    // Start Playwright tests
-    const tests = spawn('npx', ['playwright', 'test'], { 
+    const tests_run_task = spawn('npx', ['playwright', 'test'], { 
         cwd: __dirname,
-        shell: true  // Add shell for better command handling
+        shell: true
     });
 
-    // Handle test process output
     const handleTestOutput = (data) => sendEvent({type: 'TEST_OUTPUT', data: data.toString()});
-    tests.stdout.on('data', handleTestOutput);
-    tests.stderr.on('data', handleTestOutput);
+    tests_run_task.stdout.on('data', handleTestOutput);
+    tests_run_task.stderr.on('data', handleTestOutput);
 
-    tests.on('close', (code) => { //After tests completed
+    tests_run_task.on('close', (code) => {
         sendEvent({type: 'TEST_COMPLETE', code: code});
         
-        // Allure report
-        const allure = spawn('npx', ['allure', 'generate', 'allure-results', '--clean', '-o', 'allure-report'], {
+        //tests completed, so we can start generating the report
+        const report_generation_task = spawn('npx', ['allure', 'generate', 'allure-results', '--clean', '-o', 'allure-report'], {
             cwd: __dirname,
             shell: true
         });
 
-        // Handle Allure output
         const handleAllureOutput = (data) => sendEvent({type: 'ALLURE_OUTPUT', data: data.toString()});
-        allure.stdout.on('data', handleAllureOutput);
-        allure.stderr.on('data', handleAllureOutput);
+        report_generation_task.stdout.on('data', handleAllureOutput);
+        report_generation_task.stderr.on('data', handleAllureOutput);
 
-        allure.on('close', (code) => {
+        report_generation_task.on('close', (code) => {
             sendEvent({type: 'ALLURE_COMPLETE', code: code});
             res.end();
         });
     });
 
     req.on('close', () => {
-        tests.kill();
+        tests_run_task.kill();
     });
 });
 
