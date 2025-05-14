@@ -4,8 +4,19 @@ const { spawn } = require('child_process');
 const app = express();
 const port = 3000;
 const allure = require('allure-commandline')
+const basicAuth = require("express-basic-auth");
+
+app.use(
+    basicAuth({
+        users: { deltaplan: "touch the sky" },
+        challenge: true,
+        unauthorizedResponse:
+            "Unauthorized access. Please provide valid credentials.",
+    })
+);
 
 app.use('/report', express.static(path.join(__dirname, 'allure-report')));
+
 
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'views', 'index.html'));
