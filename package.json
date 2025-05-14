@@ -1,7 +1,7 @@
 {
   "name": "qa",
   "version": "1.0.0",
-  "entry point": "index.js",
+  "entry point": "app.js",
   "scripts": {},
   "keywords": [],
   "author": "",
@@ -15,7 +15,6 @@
   "dependencies": {
     "allure-commandline": "^2.34.0",
     "body-parser": "^2.2.0",
-    "cheerio": "^1.0.0",
     "child_process": "^1.0.2",
     "express": "^5.1.0",
     "path": "^0.12.7",

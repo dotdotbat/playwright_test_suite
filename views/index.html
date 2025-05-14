@@ -14,7 +14,8 @@
             border: none;
             border-radius: 4px;
         }
-        button:hover { background-color: #45a049; }
+        button:hover { background-color: #32b937; }
+        button:disabled { background-color: #71b073; }
         .container { max-width: 800px; margin: 0 auto; text-align: center; }
         #output {
             width: 100%;
@@ -33,9 +34,8 @@
 <body>
     <div class="container">
         <h1>Test Report Dashboard</h1>
-        <!-- todo: disable button if tests are already running -->
-        <button onclick="runTests()">Run Tests</button> 
-        <!-- Todo: display the last test run date and time -->
+        <!-- disabled if tests are already running -->
+        <button id="runTestsButton" onclick="runTests()">Run Tests</button> 
         <button onclick="viewReport()">View Report</button>
         <textarea id="output" readonly></textarea>
     </div>
@@ -46,6 +46,7 @@
         function formatMessage(event) {
             const data = JSON.parse(event.data);
             switch(data.type) {
+                case 'ERROR':
                 case 'TEST_OUTPUT':
                 case 'ALLURE_OUTPUT':
                     return data.data.replace(/\\[\d+[mA-Z]/g, '');  // Clean ANSI escape codes
@@ -57,8 +58,13 @@
                     return '';
             }
         }
-
+        
+        runTestsButton = document.getElementById('runTestsButton')
         function runTests() {
+            if(runTestsButton.disabled){
+                console.log("It should be disabled")
+            }
+            runTestsButton.disabled = true;
             output.value = 'Starting tests...\n';
             const eventSource = new EventSource('/run-tests');
 
@@ -73,12 +79,21 @@
             eventSource.onerror = () => {
                 output.value += '\nConnection closed\n';
                 eventSource.close();
+                runTestsButton.disabled = false
             };
         }
 
         function viewReport() {
             window.open('/report/index.html', '_blank');
         }
+        document.addEventListener('DOMContentLoaded', ()=> {
+            fetch('/tests-status')
+                .then(response => response.json())
+                .then(data => {
+                    runTestsButton.disabled = data.running;
+                })
+                .catch(console.error)
+        })
     </script>
 </body>
 </html>
