@@ -1,3 +1,4 @@
+require('dotenv').config()
 const express = require('express');
 const path = require('path');
 const { spawn } = require('child_process');
@@ -6,14 +7,18 @@ const port = 3000;
 const allure = require('allure-commandline')
 const basicAuth = require("express-basic-auth");
 
+username = process.env.QA_DASHBOARD_USERNAME
+pswd = process.env.QA_DASHBOARD_PASSWORD 
+
 app.use(
     basicAuth({
-        users: { deltaplan: "touch the sky" },
+        users: {[username]:pswd},
         challenge: true,
         unauthorizedResponse:
             "Unauthorized access. Please provide valid credentials.",
     })
 );
+console.log({[username]:pswd})
 
 app.use('/report', express.static(path.join(__dirname, 'allure-report')));
 
