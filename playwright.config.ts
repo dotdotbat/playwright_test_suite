@@ -30,6 +30,10 @@ export default defineConfig({
         resultsDir: "allure-results",
       },
     ],
+    ['monocart-reporter', {  
+            name: "My Test Report",
+            outputFile: './monocart-report/index.html'
+        }],
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {

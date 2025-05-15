@@ -4,9 +4,9 @@ const path = require('path');
 const { spawn } = require('child_process');
 const app = express();
 const port = 3000;
-const allure = require('allure-commandline')
 const basicAuth = require("express-basic-auth");
 
+isAllureAvailable = process.env.REPORTER == 'allure'
 username = process.env.QA_DASHBOARD_USERNAME
 pswd = process.env.QA_DASHBOARD_PASSWORD 
 
@@ -32,7 +32,11 @@ app.use(
     })
 );
 
-app.use('/report', express.static(path.join(__dirname, 'allure-report')));
+let reportDir = 'monocart-report'
+if(isAllureAvailable){
+    reportDir = 'allure-report'
+}
+app.use('/report', express.static(path.join(__dirname, reportDir)));
 
 
 app.get('/', (req, res) => {
@@ -108,25 +112,32 @@ app.get('/run-tests', (req, res) => {
     testsRunTask.stdout.on('data', (data) => handleOutput(data, 'TEST_OUTPUT'));
     testsRunTask.stderr.on('data', (data) => handleOutput(data, 'TEST_OUTPUT'));
 
+    
 
     testsRunTask.on('close', (code) => {
         sendEventToAll({ type: 'TEST_COMPLETE', code: code });
-        
         //tests completed, so we can start generating the report
-        const reportGenerationTask = spawn('npx', ['allure', 'generate', 'allure-results', '--clean', '-o', 'allure-report'], {
-            cwd: __dirname,
-            shell: true
-        });
+        if(isAllureAvailable){
+            const reportGenerationTask = spawn('npx', ['allure', 'generate', 'allure-results', '--clean', '-o', 'allure-report'], {
+                cwd: __dirname,
+                shell: true
+            });
 
-        reportGenerationTask.stdout.on('data', (data) => handleOutput(data, 'ALLURE_OUTPUT'));
-        reportGenerationTask.stderr.on('data', (data) => handleOutput(data, 'ALLURE_OUTPUT'));
-
-
-        reportGenerationTask.on('close', (code) => {
+            reportGenerationTask.stdout.on('data', (data) => handleOutput(data, 'ALLURE_OUTPUT'));
+            reportGenerationTask.stderr.on('data', (data) => handleOutput(data, 'ALLURE_OUTPUT'));
+        
+            reportGenerationTask.on('close', (code) => {
+                sendEventToAll({ type: 'ALLURE_COMPLETE', code: code });
+                cleanup();
+            });
+        } else {
+            //you still need to close the connection, but there isn't a report generation step now, do it here
             sendEventToAll({ type: 'ALLURE_COMPLETE', code: code });
             cleanup();
-        });
+        }
+
     });
+
 
    
 });
