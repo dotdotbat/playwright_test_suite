@@ -42,6 +42,14 @@
 
     <script>
         const output = document.getElementById('output');
+        function isMouseOverOutputWindow(event){
+            let mouseX = event.clientX
+            let mouseY = event.clientY
+            bo = output.contains(mouseX, mouseY)
+            console.log(bo, mouseX, mouseY)
+            return bo
+
+        }
         
         function formatMessage(event) {
             const data = JSON.parse(event.data);
@@ -58,12 +66,10 @@
                     return '';
             }
         }
+
         
         runTestsButton = document.getElementById('runTestsButton')
         function runTests() {
-            if(runTestsButton.disabled){
-                console.log("It should be disabled")
-            }
             runTestsButton.disabled = true;
             output.value = 'Starting tests...\n';
             const eventSource = new EventSource('/run-tests');
@@ -72,7 +78,10 @@
                 const message = formatMessage(event);
                 if (message) {
                     output.value += message;
-                    output.scrollTop = output.scrollHeight; //todo: disable sticky scroll if mouse hovers over text window 
+                    console.log(isMouseOverOutputWindow(event))
+                    if(document.activeElement !== output){
+                        output.scrollTop = output.scrollHeight; //todo: disable sticky scroll if mouse hovers over text window 
+                    }
                 }
             };
 
@@ -90,7 +99,9 @@
             fetch('/tests-status')
                 .then(response => response.json())
                 .then(data => {
-                    runTestsButton.disabled = data.running;
+                    if (data.running){
+                        runTests()//will connect to the already running tests session without starting a new one
+                    }
                 })
                 .catch(console.error)
         })
