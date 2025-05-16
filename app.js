@@ -117,24 +117,23 @@ app.get('/run-tests', (req, res) => {
     testsRunTask.on('close', (code) => {
         sendEventToAll({ type: 'TEST_COMPLETE', code: code });
         //tests completed, so we can start generating the report
-        if(isAllureAvailable){
-            const reportGenerationTask = spawn('npx', ['allure', 'generate', 'allure-results', '--clean', '-o', 'allure-report'], {
-                cwd: __dirname,
-                shell: true
-            });
+        let npx_command = ['-c', 'echo "monocart reports"']//monocart report already generated, but we have to say something.
 
-            reportGenerationTask.stdout.on('data', (data) => handleOutput(data, 'ALLURE_OUTPUT'));
-            reportGenerationTask.stderr.on('data', (data) => handleOutput(data, 'ALLURE_OUTPUT'));
-        
-            reportGenerationTask.on('close', (code) => {
-                sendEventToAll({ type: 'ALLURE_COMPLETE', code: code });
-                cleanup();
-            });
-        } else {
-            //you still need to close the connection, but there isn't a report generation step now, do it here
-            sendEventToAll({ type: 'ALLURE_COMPLETE', code: code });
-            cleanup();
+        if(isAllureAvailable){
+            npx_command = ['allure', 'generate', 'allure-results', '--clean', '-o', 'allure-report']
         }
+        const reportGenerationTask = spawn('npx', npx_command, {
+            cwd: __dirname,
+            shell: true
+        });
+
+        reportGenerationTask.stdout.on('data', (data) => handleOutput(data, 'REPORT_OUTPUT'));
+        reportGenerationTask.stderr.on('data', (data) => handleOutput(data, 'REPORT_OUTPUT'));
+    
+        reportGenerationTask.on('close', (code) => {
+            sendEventToAll({ type: 'REPORT_COMPLETE', code: code });
+            cleanup();
+        });
 
     });
 

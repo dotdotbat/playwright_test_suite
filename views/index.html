@@ -56,13 +56,13 @@
             switch(data.type) {
                 case 'ERROR':
                 case 'TEST_OUTPUT':
-                case 'ALLURE_OUTPUT':
+                case 'REPORT_OUTPUT':
                     return data.data.replace(/\\[\d+[mA-Z]/g, '');  // Clean ANSI escape codes
                 case 'TEST_COMPLETE':
-                    return `\nTests completed with exit code ${data.code}`;
-                case 'ALLURE_COMPLETE':
-                    return `Allure report generated with exit code ${data.code}\n  TEST REPORT IS READY TO BE VIEWED`;
-                default://something else
+                    return `\nTests completed with exit code ${data.code}\n`;
+                case 'REPORT_COMPLETE':
+                    return `TEST REPORT generated with exit code ${data.code} and IS READY TO BE VIEWED\n`;
+                default://filtering out anything else
                     return '';
             }
         }
