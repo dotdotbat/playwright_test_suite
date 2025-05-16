@@ -33,11 +33,6 @@ test.describe('New Todo', () => {
       TODO_ITEMS[0],
       TODO_ITEMS[1]
     ]);
-    
-    // this is supposed to fail
-    await expect(page.getByTestId('todo-title')).toHaveText([
-      "this text should not be there"
-    ]);
 
     await checkNumberOfTodosInLocalStorage(page, 2);
   });
