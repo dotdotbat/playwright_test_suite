@@ -6,7 +6,6 @@ const app = express();
 const port = 3000;
 const basicAuth = require("express-basic-auth");
 
-isAllureAvailable = process.env.REPORTER == 'allure'
 username = process.env.QA_DASHBOARD_USERNAME
 pswd = process.env.QA_DASHBOARD_PASSWORD 
 
@@ -32,10 +31,7 @@ app.use(
     })
 );
 
-let reportDir = 'monocart-report'
-if(isAllureAvailable){
-    reportDir = 'allure-report'
-}
+let reportDir = 'allure-report'
 app.use('/report', express.static(path.join(__dirname, reportDir)));
 
 
@@ -112,16 +108,13 @@ app.get('/run-tests', (req, res) => {
     testsRunTask.stdout.on('data', (data) => handleOutput(data, 'TEST_OUTPUT'));
     testsRunTask.stderr.on('data', (data) => handleOutput(data, 'TEST_OUTPUT'));
 
-    
 
     testsRunTask.on('close', (code) => {
         sendEventToAll({ type: 'TEST_COMPLETE', code: code });
         //tests completed, so we can start generating the report
-        let npx_command = ['-c', 'echo "monocart reports"']//monocart report already generated, but we have to say something.
-
-        if(isAllureAvailable){
-            npx_command = ['allure', 'generate', 'allure-results', '--clean', '-o', 'allure-report']
-        }
+        
+        let npx_command = ['allure', 'generate', '--clean']
+        
         const reportGenerationTask = spawn('npx', npx_command, {
             cwd: __dirname,
             shell: true
