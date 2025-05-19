@@ -40,13 +40,18 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   projects: [
-    { name: 'setup', testMatch: /.*\.setup\.ts/ , use:{ storageState: 'playwright/.auth/user.json'} },
+    { name: 'login', testMatch: /.*\.setup\.ts/ , use:{ storageState: 'playwright/.auth/user.json'} },
 
+    // {
+    //   name: 'Demo',
+    //   use: { ...devices['Desktop Firefox'] },
+    //   testDir:"tests/demo"
+    // },
     {
-      name: 'Demo',
-      use: { ...devices['Desktop Firefox'] },
-      // dependencies: ['setup'],
-      testDir:"tests/demo"
+      name: 'Client Dashboard',
+      use: { ...devices['Desktop Firefox'], storageState: 'playwright/.auth/user.json'},
+      dependencies: ['login'],
+      testDir:"tests/client-dashboard"
     },
 
   ],
