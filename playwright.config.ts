@@ -47,10 +47,10 @@ export default defineConfig({
     { name: 'setup', testMatch: /.*\.setup\.ts/ , use:{ storageState: 'playwright/.auth/user.json'} },
 
     {
-      name: 'firefox',
+      name: 'Demo',
       use: { ...devices['Desktop Firefox'] },
-      dependencies: ['setup'],
-      testIgnore:'auth.spec.ts'
+      // dependencies: ['setup'],
+      testDir:"tests/demo"
     },
 
   ],

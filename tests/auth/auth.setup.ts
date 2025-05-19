@@ -1,16 +1,19 @@
+
+
 import { test as setup, expect } from '@playwright/test';
 import path from 'path';
-import { generateOTP } from '../lib/helpers/otp';
+import { generateOTP } from '../../lib/helpers/otp';
 require('dotenv').config()
 
 const authFile = path.join(__dirname, '../playwright/.auth/user.json');
 
 setup('authenticate', async ({ page }) => {
-
     await page.goto('https://devdashboard.deltaplan.pro/');
 
-    const isSignedIn = !await page.getByRole('textbox', { name: 'Password' }).isVisible()
-    if (isSignedIn) {
+    const isLoggedOut = await page.getByRole('textbox', { name: 'Password' }).isVisible()
+    if (!isLoggedOut) {
+        //multiple autherization attempts will get an account blocked. 
+        //For that reason we authorize only when logged out authomatically. 
         return;
     }
 
@@ -43,7 +46,7 @@ setup('authenticate', async ({ page }) => {
     await expect(page.getByRole('link', { name: ' Withdrawals' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Sign in' })).not.toBeVisible();
 
-    // End of authentication steps.
+    // End of authentication steps. Store state for other tests to reuse.
 
     await page.context().storageState({ path: authFile });
 });
