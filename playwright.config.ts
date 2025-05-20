@@ -41,17 +41,19 @@ export default defineConfig({
   },
   projects: [
     { name: 'login', testMatch: /.*\.setup\.ts/ },
-
-    // {
-    //   name: 'Demo',
-    //   use: { ...devices['Desktop Firefox'] },
-    //   testDir:"tests/demo"
-    // },
     {
       name: 'Client Dashboard',
-      use: { ...devices['Desktop Firefox']},
+      use: { ...devices['Desktop Firefox'], storageState:"playwright/.auth/user.json"},
       dependencies: ['login'],
-      testDir:"tests/client-dashboard"
+      testDir:"tests/client-dashboard",
+
+    },
+    {
+      name: 'Admin Dashboard',
+      use: { ...devices['Desktop Firefox'], storageState:"playwright/.auth/admin.json"},
+      dependencies: ['login'],
+      testDir:"tests/admin-dashboard",
+
     },
 
   ],

@@ -5,7 +5,7 @@ import path from 'path';
 import { generateOTP } from '../../lib/helpers/otp';
 require('dotenv').config()
 
-const authFile = path.join(__dirname, '../playwright/.auth/user.json');
+const authFile = path.join(__dirname, '../../playwright/.auth/user.json');
 setup.use({storageState:authFile})
 
 setup('authenticate', async ({ page }) => {

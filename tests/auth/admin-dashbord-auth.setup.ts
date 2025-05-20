@@ -5,7 +5,7 @@ import path from 'path';
 import { generateOTP } from '../../lib/helpers/otp';
 require('dotenv').config()
 
-const authFile = path.join(__dirname, '../playwright/.auth/admin.json');
+const authFile = path.join(__dirname, '../../playwright/.auth/admin.json');
 setup.use({storageState:authFile})
 setup('authenticate', async ({ page }) => {
     const http_popup_username =     String(process.env.HTTP_POPUP_USERNAME);
@@ -23,16 +23,16 @@ setup('authenticate', async ({ page }) => {
     context.setExtraHTTPHeaders({
         Authorization : authHeader
     })
-    await page.goto('https://devploua.deltaplan.pro/');
 
+    await page.goto('https://devploua.deltaplan.pro/');
 
     const isLoggedOut = await page.getByRole('textbox', { name: 'Password' }).isVisible()
     if (!isLoggedOut) {
         //multiple authorization attempts will get an account blocked. 
-        //For that reason we authorize only when logged out authomatically. 
+        //For that reason we authorize only when logged out automatically. 
         return;
     }
-
+    //authorization
     await page.getByRole('textbox', { name: 'Email' }).fill(dashboard_username);
     await page.getByRole('textbox', { name: 'Password' }).fill(dashboard_password);
     await page.getByRole('button', { name: 'Login' }).click();
