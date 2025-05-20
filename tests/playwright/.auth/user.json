@@ -1,0 +1,45 @@
+{
+  "cookies": [
+    {
+      "name": "lang",
+      "value": "en",
+      "domain": "devdashboard.deltaplan.pro",
+      "path": "/",
+      "expires": 1779261512.045638,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "timezone_offset_minutes",
+      "value": "180",
+      "domain": "devdashboard.deltaplan.pro",
+      "path": "/",
+      "expires": 1779261512,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "aid",
+      "value": "132",
+      "domain": "devdashboard.deltaplan.pro",
+      "path": "/",
+      "expires": 1747754312.045486,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "atk",
+      "value": "Dnobx0qSAcWU0K5BbFcBJ87d0PutnFLemJSs61iGH4T3H362XpMkMLX2NzAqsEun",
+      "domain": "devdashboard.deltaplan.pro",
+      "path": "/",
+      "expires": 1747754312.045606,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": []
+}
