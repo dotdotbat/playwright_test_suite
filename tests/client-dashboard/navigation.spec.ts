@@ -90,8 +90,7 @@ test.describe("Navigation", () => {
   test('Create Outgoing Payment - API', async ({ page }) => {
     await page.getByRole('link', { name: ' Create payment', exact: true }).click();
     await page.getByRole('link', { name: 'Using API' }).click();
-    await expect(page.locator('body')).toContainText('All created payments will be displayed at Outgoing Payments page.');
-    await expect(page.locator('body')).toContainText('Use API Reference to learn how to create Outgoing Payments via API requests.');
+    await expect(page.locator('body')).toContainText('Use API Reference to learn how to create Outgoing Payments via API requests. All created payments will be displayed at Outgoing payments page.');
   });
 
   test('Withdrawals', async ({ page }) => {
@@ -141,12 +140,21 @@ test.describe("Navigation", () => {
     await page.getByText('Help').click();
     await page.getByRole('link', { name: 'API Reference' }).click();
     await expect(page.locator('body')).toContainText('Main URL:');
+
   });
 
   test('Help - Support', async ({ page }) => {
     await page.getByText('Help').click();
     await page.getByRole('link', { name: 'Support' }).click();
     await expect(page.locator('form')).toContainText('Issue type');
+    await expect(page.getByRole('button', { name: 'Send inquiry' })).toBeVisible();
+    await expect(page.locator('form')).toContainText('Description');
+    await page.locator('form div').filter({ hasText: 'Issue typeOutgoing' }).getByRole('textbox').click();
+    // await page.locator('form i').click();
+    await expect(page.locator('div').filter({ hasText: /^Technical issue$/ })).toBeVisible();
+    await expect(page.locator('div').filter({ hasText: /^Incoming payment$/ })).toBeVisible();
+    await expect(page.locator('div').filter({ hasText: /^Incorrect balance$/ })).toBeVisible();
+    await expect(page.locator('div').filter({ hasText: /^Other$/ })).toBeVisible();
   });
 
   test('DeltaPlan Logo', async ({ page }) => {
