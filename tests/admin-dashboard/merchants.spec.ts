@@ -11,13 +11,16 @@ test.beforeEach(async ({ page }) => {
     const context = await page.context()
     const buffer = Buffer.from(http_popup_username+':'+http_popup_password)
     const authHeader = 'Basic '+ buffer.toString('base64');
-    context.setExtraHTTPHeaders({
+    await context.setExtraHTTPHeaders({
         Authorization : authHeader
     })
 
     await page.goto('https://devploua.deltaplan.pro/');
+    await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Merchants' })).toBeVisible();
     await page.getByRole('link', { name: 'Merchants' }).click();
-});
+    await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/merchant')
+}) ;
 
 test.describe("Merchant table", ()=>{
     test('Has all columns', async ({ page }) => {
@@ -132,5 +135,5 @@ test.describe("Merchant table", ()=>{
             await expect(page.getByRole('gridcell', { name: 'May 16 (09:12)' }).nth(1)).toBeVisible();
             await expect(page.getByRole('grid')).toContainText('2025, May 16 (09:12)');
         });        
-    });
+    }) 
 })

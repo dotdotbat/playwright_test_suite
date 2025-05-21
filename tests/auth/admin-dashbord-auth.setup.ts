@@ -25,17 +25,19 @@ setup('authenticate', async ({ page }) => {
     })
 
     await page.goto('https://devploua.deltaplan.pro/');
-    
+
     // locator('mat-card-title')
     // getByRole('textbox', { name: 'Email' })
     // locator('div').filter({ hasText: 'Email' }).first()
     // const isLoggedOut = await page.getByRole('textbox', { name: 'Password' }).isVisible()
     const isLoggedOut = await page.getByRole('button', { name: 'Login' }).isVisible()
     if (!isLoggedOut) {
+        await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
         //multiple authorization attempts will get an account blocked. 
         //For that reason we authorize only when logged out automatically. 
         return;
     }
+    await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
     //authorization
     await page.getByRole('textbox', { name: 'Email' }).fill(dashboard_username);
     await page.getByRole('textbox', { name: 'Password' }).fill(dashboard_password);
