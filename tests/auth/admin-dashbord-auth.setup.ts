@@ -25,8 +25,12 @@ setup('authenticate', async ({ page }) => {
     })
 
     await page.goto('https://devploua.deltaplan.pro/');
-
-    const isLoggedOut = await page.getByRole('textbox', { name: 'Password' }).isVisible()
+    
+    // locator('mat-card-title')
+    // getByRole('textbox', { name: 'Email' })
+    // locator('div').filter({ hasText: 'Email' }).first()
+    // const isLoggedOut = await page.getByRole('textbox', { name: 'Password' }).isVisible()
+    const isLoggedOut = await page.getByRole('button', { name: 'Login' }).isVisible()
     if (!isLoggedOut) {
         //multiple authorization attempts will get an account blocked. 
         //For that reason we authorize only when logged out automatically. 
