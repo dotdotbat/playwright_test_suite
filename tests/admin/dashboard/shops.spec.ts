@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 require("dotenv").config()
 import * as allure from "allure-js-commons";
-import { Status } from "allure-js-commons";
 
 test.beforeEach(async ({ page }) => {
 
