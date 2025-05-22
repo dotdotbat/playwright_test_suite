@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
+
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -37,19 +38,19 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   projects: [
-    { name: 'login', testMatch: /.*\.setup\.ts/ },
+    { name: 'client setup', testDir:"tests/client/auth" },
+    { name: 'admin setup', testDir:"tests/admin/auth" },
     {
       name: 'Client Dashboard',
       use: { ...devices['Desktop Firefox'], storageState:"playwright/.auth/user.json"},
-      dependencies: ['login'],
-      testDir:"tests/client-dashboard",
-
+      dependencies: ['client setup'],
+      testDir:"tests/client/dashboard",
     },
     {
       name: 'Admin Dashboard',
       use: { ...devices['Desktop Firefox'], storageState:"playwright/.auth/admin.json"},
-      dependencies: ['login'],
-      testDir:"tests/admin-dashboard",
+      dependencies: ['admin setup'],
+      testDir:"tests/admin/dashboard",
 
     },
 

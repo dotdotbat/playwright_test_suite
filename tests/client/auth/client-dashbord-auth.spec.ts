@@ -2,10 +2,10 @@
 
 import { test as setup, expect } from '@playwright/test';
 import path from 'path';
-import { generateOTP } from '../../lib/helpers/otp';
+import { generateOTP } from '../../../lib/helpers/otp';
 require('dotenv').config()
 
-const authFile = path.join(__dirname, '../../playwright/.auth/user.json');
+const authFile = path.join(__dirname, '../../../playwright/.auth/user.json');
 setup.use({storageState:authFile})
 
 setup('authenticate', async ({ page }) => {
@@ -15,7 +15,7 @@ setup('authenticate', async ({ page }) => {
     if (!isLoggedOut) {
         //multiple autherization attempts will get an account blocked. 
         //For that reason we authorize only when logged out authomatically. 
-        return;
+        setup.skip();
     }
 
     await expect(page.getByRole('textbox', { name: 'E-mail address' })).toBeVisible();
