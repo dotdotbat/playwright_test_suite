@@ -3,36 +3,48 @@
 import { test as setup, expect } from '@playwright/test';
 import path from 'path';
 import { generateOTP } from '../../../lib/helpers/otp';
+import * as allure from "allure-js-commons";
 require('dotenv').config()
 
 const authFile = path.join(__dirname, '../../../playwright/.auth/admin.json');
 setup.use({storageState:authFile})
+
+
 setup('authenticate', async ({ page }) => {
     const dashboard_username =      String(process.env.ADMIN_DASHBOARD_USERNAME);
     const dashboard_password =      String(process.env.ADMIN_DASHBOARD_PASSWORD);
     const otpKey =                  String(process.env.ADIMN_OTP_KEY);
-
-    await page.goto('https://devploua.deltaplan.pro/');
-
-    await page.waitForLoadState('domcontentloaded');
+    
+    await allure.step('Enter page',async () => {
+        await page.goto('https://devploua.deltaplan.pro/');
+        await page.waitForLoadState('domcontentloaded');
+    });
 
     try{
         //can we see the main page as if we are logged in?
-        await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible({timeout:10000})
+        await allure.step('Auth status check',async () => {
+            await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible({timeout:10000})
+        });
     }catch{
-        // If we are logged out then
-        await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
-        //authorization
-        await page.getByRole('textbox', { name: 'Email' }).fill(dashboard_username);
-        await page.getByRole('textbox', { name: 'Password' }).fill(dashboard_password);
-        await page.getByRole('button', { name: 'Login' }).click();
-        await page.getByText('Google Authenticator Code').click();
-        const otpCode = generateOTP(otpKey);
-        await page.getByRole('textbox', { name: 'Google Authenticator Code' }).fill(String(otpCode));
-        await page.getByRole('button', { name: 'Submit' }).click();
+        await allure.step('Logged out status confirmation',async () => {
+            await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
+        });
+
+        await allure.step('authorization',async () => {
+            await page.getByRole('textbox', { name: 'Email' }).fill(dashboard_username);
+            await page.getByRole('textbox', { name: 'Password' }).fill(dashboard_password);
+            await page.getByRole('button', { name: 'Login' }).click();
+            await page.getByText('Google Authenticator Code').click();
+            const otpCode = generateOTP(otpKey);
+            await page.getByRole('textbox', { name: 'Google Authenticator Code' }).fill(String(otpCode));
+            await page.getByRole('button', { name: 'Submit' }).click();
+        });
     }
+    await allure.step('login status confirmation',async () => {
+        await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
+    });
     
-    await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
-    
-    await page.context().storageState({ path: authFile });
+    await allure.step('Save cookies',async () => {
+        await page.context().storageState({ path: authFile });
+    });
 });
