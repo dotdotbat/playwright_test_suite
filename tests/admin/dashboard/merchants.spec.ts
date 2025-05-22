@@ -4,16 +4,6 @@ import * as allure from "allure-js-commons";
 import { Status } from "allure-js-commons";
 
 test.beforeEach(async ({ page }) => {
-    const http_popup_username =     String(process.env.HTTP_POPUP_USERNAME);
-    const http_popup_password =     String(process.env.HTTP_POPUP_PASSWORD);
-
-    //go through the popup 
-    const context = await page.context()
-    const buffer = Buffer.from(http_popup_username+':'+http_popup_password)
-    const authHeader = 'Basic '+ buffer.toString('base64');
-    await context.setExtraHTTPHeaders({
-        Authorization : authHeader
-    })
 
     await page.goto('https://devploua.deltaplan.pro/');
     await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();

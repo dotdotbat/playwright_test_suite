@@ -1,4 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
+require("dotenv").config()
+
 
 
 /**
@@ -38,8 +40,15 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   projects: [
-    { name: 'client setup', testDir:"tests/client/auth" },
-    { name: 'admin setup', testDir:"tests/admin/auth" },
+    { name: 'client setup', testDir:"tests/client/auth"},
+    { name: 'admin setup', testDir:"tests/admin/auth",
+      use: {
+        httpCredentials:{
+          username:String(process.env.HTTP_POPUP_USERNAME),
+          password:String(process.env.HTTP_POPUP_PASSWORD)
+        }
+      }
+    },
     {
       name: 'Client Dashboard',
       use: { ...devices['Desktop Firefox'], storageState:"playwright/.auth/user.json"},
@@ -48,7 +57,14 @@ export default defineConfig({
     },
     {
       name: 'Admin Dashboard',
-      use: { ...devices['Desktop Firefox'], storageState:"playwright/.auth/admin.json"},
+      use: { 
+        ...devices['Desktop Firefox'], 
+        storageState:"playwright/.auth/admin.json",
+        httpCredentials:{
+          username:String(process.env.HTTP_POPUP_USERNAME),
+          password:String(process.env.HTTP_POPUP_PASSWORD)
+        },
+      },
       dependencies: ['admin setup'],
       testDir:"tests/admin/dashboard",
 
