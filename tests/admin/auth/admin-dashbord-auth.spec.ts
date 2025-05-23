@@ -3,7 +3,6 @@
 import { test as setup, expect } from '@playwright/test';
 import path from 'path';
 import { generateOTP } from '../../../lib/helpers/otp';
-import * as allure from "allure-js-commons";
 require('dotenv').config()
 
 const authFile = path.join(__dirname, '../../../playwright/.auth/admin.json');
@@ -15,22 +14,22 @@ setup('authenticate', async ({ page }) => {
     const dashboard_password =      String(process.env.ADMIN_DASHBOARD_PASSWORD);
     const otpKey =                  String(process.env.ADIMN_OTP_KEY);
     
-    await allure.step('Enter page',async () => {
+    await setup.step('Enter page',async () => {
         await page.goto('https://devploua.deltaplan.pro/');
         await page.waitForLoadState('domcontentloaded');
     });
 
     try{
         //can we see the main page as if we are logged in?
-        await allure.step('Auth status check',async () => {
+        await setup.step('Auth status check',async () => {
             await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible({timeout:10000})
         });
     }catch{
-        await allure.step('Logged out status confirmation',async () => {
+        await setup.step('Logged out status confirmation',async () => {
             await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
         });
 
-        await allure.step('authorization',async () => {
+        await setup.step('authorization',async () => {
             await page.getByRole('textbox', { name: 'Email' }).fill(dashboard_username);
             await page.getByRole('textbox', { name: 'Password' }).fill(dashboard_password);
             await page.getByRole('button', { name: 'Login' }).click();
@@ -40,11 +39,11 @@ setup('authenticate', async ({ page }) => {
             await page.getByRole('button', { name: 'Submit' }).click();
         });
     }
-    await allure.step('login status confirmation',async () => {
+    await setup.step('login status confirmation',async () => {
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
     });
     
-    await allure.step('Save cookies',async () => {
+    await setup.step('Save cookies',async () => {
         await page.context().storageState({ path: authFile });
     });
 });

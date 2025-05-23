@@ -1,8 +1,7 @@
 
-import { test as setup, expect } from '@playwright/test';
+import test, { test as setup, expect } from '@playwright/test';
 import path from 'path';
 import { generateOTP } from '../../../lib/helpers/otp';
-import * as allure from "allure-js-commons";
 
 require('dotenv').config()
 
@@ -12,11 +11,11 @@ setup.use({storageState:authFile})
 setup('authenticate', async ({ page }) => {
     await page.goto('https://devdashboard.deltaplan.pro/');
     try{
-        await allure.step('check login status',async () => {
+        await test.step('check login status',async () => {
             await expect(page.locator('div').filter({ hasText: /^Balances$/ }).getByRole('link')).toBeVisible({timeout:10000})
         });
     }catch{
-        await allure.step('Confirm log out status',async () => {
+        await test.step('Confirm log out status',async () => {
             await expect(page.getByRole('textbox', { name: 'E-mail address' })).toBeVisible();
             await expect(page.getByRole('textbox', { name: 'Password' })).toBeVisible();
         });
@@ -26,7 +25,7 @@ setup('authenticate', async ({ page }) => {
         const password = String(process.env.PLAYWRIGHT_WORKER_PASSWORD);
         const otpKey = String(process.env.OTP_KEY);
         
-        await allure.step('Authorization',async () => {
+        await test.step('Authorization',async () => {
             await page.getByRole('textbox', { name: 'E-mail address' }).fill(username);
             await page.getByRole('textbox', { name: 'Password' }).fill(password);
             await page.getByRole('button', { name: 'Sign in' }).click();
@@ -38,12 +37,12 @@ setup('authenticate', async ({ page }) => {
     }
         
 
-    await allure.step('confirm logged in status',async () => {
+    await test.step('confirm logged in status',async () => {
         await expect(page.getByText('QA robouser')).toBeVisible();
         await expect(page.getByText('QA robomerchant')).toBeVisible();
     });
         
-    await allure.step('Store cookies',async () => {
+    await test.step('Store cookies',async () => {
         await page.context().storageState({ path: authFile });
     });
 });
