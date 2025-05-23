@@ -1,4 +1,4 @@
-//basic fees are a subset of individual fees. Those are fees applied to all merchants
+//individual fees are a subset of individual fees. Those are fees applied to all merchants
 
 import { test, expect } from '@playwright/test';
 require("dotenv").config()
@@ -6,28 +6,29 @@ require("dotenv").config()
 test.beforeEach(async ({ page }) => {
     await page.goto('https://devploua.deltaplan.pro/');
     await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Basic fees' })).toBeVisible();
-    await page.getByRole('link', { name: 'Basic fees' }).click();
-    await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/fee/basic')
+    await expect(page.getByRole('link', { name: 'individual fees' })).toBeVisible();
+    await page.getByRole('link', { name: 'individual fees' }).click();
+    await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/fee')
 }) ;
 
-test.describe("Basic fees table", ()=>{
-    test('Has all columns', async ({ page }) => {
+test.describe("Individual fees table", ()=>{
+    test('Shows basic fees', async ({ page }) => {
         await test.step('wait for the table to load',async () => {
             await page.waitForLoadState('domcontentloaded')
             await expect(page.getByRole('row', { name: 'Loading' })).not.toBeVisible();
         });
         
-        await test.step('Filter rows to known Basic fees entry',async () => {
-            console.log("hello there")
-            const rows_number = await page.locator('app-link-cell-renderer').count()
-            expect(rows_number,"Expect many rows").toBeGreaterThan(1);
+        await test.step('Filter rows to known Individual fees entry',async () => {
+            const rows_number = await page.getByRole('row').count()
+            const header_rows_number = 2;
+            const content_rows = rows_number-header_rows_number
+            expect(content_rows,"Expect many rows").toBeGreaterThan(1);
 
             await page.locator('.ag-cell-label-container > span:nth-child(2) > .ag-icon').first().click();
             await page.getByRole('textbox', { name: 'Filter Value' }).fill('8898a76a-710a-4f78-99ac-ee524da985a5');
             await page.getByRole('grid').locator('div').filter({ hasText: '8898...85a5 Outgoing' }).nth(2).click();
             
-            await expect(page.locator('app-link-cell-renderer'), "Expect number of rows to be one").toHaveCount(1)
+            await expect(page.getByRole('row'), "Expect number of rows to be one").toHaveCount(1+header_rows_number)
         });
 
         await test.step('The basic fees filter',async () => {
@@ -128,5 +129,29 @@ test.describe("Basic fees table", ()=>{
             });
         });
         
-    }) 
+    }) ;
+    test('Displays the merchant for individual fees', async ({page})=>{
+        
+        await test.step('wait for the table to load',async () => {
+            await page.waitForLoadState('domcontentloaded')
+            await expect(page.getByRole('row', { name: 'Loading' })).not.toBeVisible();
+        });
+        
+        await test.step('Filter rows to known Individual fees entry',async () => {
+            const rows_number = await page.getByRole('row').count()
+            const header_rows_number = 2;
+            const content_rows = rows_number-header_rows_number
+            expect(content_rows,"Expect many rows").toBeGreaterThan(1);
+
+            await page.locator('.ag-cell-label-container > span:nth-child(2) > .ag-icon').first().click();
+            await page.getByRole('textbox', { name: 'Filter Value' }).fill('cdbc6530-bd12-437a-abca-37217f3a72fd');
+            await page.getByRole('grid').locator('div').filter({ hasText: 'Outgoing' }).nth(2).click();
+            await expect(page.getByRole('row'), "Expect number of rows to be one").toHaveCount(1+header_rows_number)
+        });
+        
+        await test.step('UUID',async () => {
+            await expect(page.getByText('Merchant', { exact: true })).toBeVisible();
+            await expect(page.getByRole('link', { name: 'Test_Merchant_M' })).toBeVisible();
+        });
+    })
 })
