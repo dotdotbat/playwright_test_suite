@@ -17,10 +17,13 @@ test.describe("Users table", ()=>{
             await expect(page.getByRole('row', { name: 'Loading' })).not.toBeVisible();
         });
         
-        await test.step('',async () => {
+        await test.step('Filter rows to known user',async () => {
+            const rows_number = await page.getByRole('checkbox').count()
+            expect(rows_number,"Expect many rows").toBeGreaterThan(1);
             await page.locator('.ag-cell-label-container > span:nth-child(2) > .ag-icon').first().click();
             await page.getByRole('textbox', { name: 'Filter Value' }).fill('4969c8af-0e8d-49b7-a39f-acd1230a0387');
             await page.getByRole('grid').locator('div').filter({ hasText: '4969...0387 QA robouserA user' }).nth(2).click();
+            await expect(page.getByRole('checkbox'), "Expect number of rows to be one").toHaveCount(1)
         });
 
         await test.step('UUID',async () => {

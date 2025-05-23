@@ -16,13 +16,17 @@ test.describe("Shops table", ()=>{
             await page.waitForLoadState('domcontentloaded')
             await expect(page.getByRole('row', { name: 'Loading' })).not.toBeVisible();
         });
-        
-        await test.step('filter to QA roboshop',async ()=>{
+     
+        await test.step('Filter rows to shop with known values',async ()=>{
+            const rows_number = await page.getByRole('row').count()
+            const table_head_rows = 2
+            expect(rows_number,"Expect many rows").toBeGreaterThan(1+table_head_rows);
             await page.locator('div:nth-child(2) > .ag-header-cell-comp-wrapper > .ag-cell-label-container > span:nth-child(2) > .ag-icon').click();
             await page.getByRole('textbox', { name: 'Filter Value' }).fill('QA robo');
             await expect(page.getByRole('link', { name: '3f7f...0bdd' })).toBeVisible();
             await expect(page.getByRole('gridcell', { name: 'QA roboshop' })).toBeVisible();
             await page.getByRole('grid').locator('div').filter({ hasText: '3f7f...0bdd QA roboshopshop' }).nth(2).click();
+            await expect(page.getByRole('row'), "Expect number of rows to be one").toHaveCount(1+table_head_rows)
         });
 
         await test.step('UUID',async () => {

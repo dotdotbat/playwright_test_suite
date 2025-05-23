@@ -16,14 +16,18 @@ test.describe("Merchant table", ()=>{
             await page.waitForLoadState('domcontentloaded')
             await expect(page.getByRole('row', { name: 'Loading' })).not.toBeVisible();
         });
+
         
+
         await test.step('filter to QA robomerchant',async ()=>{
+            const rows_number = await page.locator('app-link-cell-renderer').count()
+            expect(rows_number,"Expect multiple rows").toBeGreaterThan(1);
             await page.locator('div:nth-child(2) > .ag-header-cell-comp-wrapper > .ag-cell-label-container > span:nth-child(2) > .ag-icon').click();
             await page.getByRole('textbox', { name: 'Filter Value' }).fill('QA robo');
-            //await page.goto('https://devploua.deltaplan.pro/table/merchant?page=1&pageSizawait expect(page.getByRole('link', { name: 'e0f6...9057' })).toBeVisible();e=25&filterModel%5Btitle%5D%5BfilterType%5D=text&filterModel%5Btitle%5D%5Btype%5D=contains&filterModel%5Btitle%5D%5Bfilter%5D=QA%20robo');
             await expect(page.getByRole('link', { name: 'e0f6...9057' })).toBeVisible();
             await expect(page.getByRole('gridcell', { name: 'QA robomerchant' })).toBeVisible();
             await page.getByRole('grid').locator('div').filter({ hasText: 'e0f6...9057 QA' }).nth(2).click();
+            await expect(page.locator('app-link-cell-renderer'), "Expect number of rows to be one").toHaveCount(1)
         });
 
 
