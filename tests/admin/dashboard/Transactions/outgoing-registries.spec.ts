@@ -1,16 +1,20 @@
 import { test, expect } from '@playwright/test';
+import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_data_entries } from '../../../../util-steps';
 require("dotenv").config()
 
 test.beforeEach(async ({ page }) => {
-
-    await page.goto('https://devploua.deltaplan.pro/');
-    await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Outgoing Registries' })).toBeVisible();
-    await page.getByRole('link', { name: 'Outgoing Registries' }).click();
-    await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/outgoing_registry')
+    await page.goto('https://devploua.deltaplan.pro/table/outgoing_registry');
 }) ;
 
 test.describe("Outgoing Registeries table", ()=>{
+    test('can be navigated to', async ({page})=>{
+        await page.goto('https://devploua.deltaplan.pro/');
+        await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Outgoing Registries' })).toBeVisible();
+        await page.getByRole('link', { name: 'Outgoing Registries' }).click();
+        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/outgoing_registry');
+    });
+
     test('Has all columns', async ({ page }) => {
         await test.step('wait for the table to load',async () => {
             await page.waitForLoadState('domcontentloaded')
@@ -18,25 +22,23 @@ test.describe("Outgoing Registeries table", ()=>{
         });
         
         await test.step('Filter rows to shop with known values',async ()=>{
-            const rows_number = await page.getByRole('row').count()
-            const table_head_rows = 2
-            expect(rows_number,"Expect many rows").toBeGreaterThan(1+table_head_rows);
+            await expect_table_has_at_least_n_data_entries(2, page)
             
             await page.locator('div:nth-child(2) > .ag-header-cell-comp-wrapper > .ag-cell-label-container > span:nth-child(2) > .ag-icon').click();
             await page.getByRole('textbox', { name: 'Filter Value' }).fill('QA Roboregistery');
-            await page.getByRole('grid').locator('div').filter({ hasText: '5c0b...6ace QA Roboregistery' }).nth(2).click();
             
-            await expect(page.getByRole('row'), "Expect number of rows to be one").toHaveCount(1+table_head_rows)
+            await page.locator('.ag-status-bar').click()
+            await expect_table_has_exactly_n_data_entries(1, page)
         });
         
         
         await test.step('UUID',async ()=>{
-            await expect(page.getByText('UUID')).toBeVisible();
+            await expect(page.getByText('UUID',{ exact: true })).toBeVisible();
             await expect(page.getByRole('link', { name: '5c0b...6ace' })).toBeVisible();
         });
         
         await test.step('Title',async ()=>{
-            await expect(page.getByText('Title')).toBeVisible();
+            await expect(page.getByText('Title',{exact:true})).toBeVisible();
             await expect(page.getByRole('gridcell', { name: 'QA Roboregistery' })).toBeVisible();
         });
         

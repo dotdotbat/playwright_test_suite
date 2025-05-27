@@ -1,29 +1,30 @@
 import { test, expect } from '@playwright/test';
+import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_data_entries } from '../../../../util-steps';
 require("dotenv").config()
 
 test.beforeEach(async ({ page }) => {
-
-    await page.goto('https://devploua.deltaplan.pro/');
-    await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Users' })).toBeVisible();
-    await page.getByRole('link', { name: 'Users' }).click();
-    await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/user')
+    await page.goto('https://devploua.deltaplan.pro/table/user');
 }) ;
 
 test.describe("Users table", ()=>{
+    test('can be navigated to', async ({page})=>{
+        await page.goto('https://devploua.deltaplan.pro/');
+        await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Users' })).toBeVisible();
+        await page.getByRole('link', { name: 'Users' }).click();
+        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/user');
+    });
+    
     test('Has all columns', async ({ page }) => {
-        await test.step('wait for the table to load',async () => {
-            await page.waitForLoadState('domcontentloaded')
-            await expect(page.getByRole('row', { name: 'Loading' })).not.toBeVisible();
-        });
         
         await test.step('Filter rows to known user',async () => {
-            const rows_number = await page.getByRole('checkbox').count()
-            expect(rows_number,"Expect many rows").toBeGreaterThan(1);
+            await expect_table_has_at_least_n_data_entries(2, page)
+
             await page.locator('.ag-cell-label-container > span:nth-child(2) > .ag-icon').first().click();
             await page.getByRole('textbox', { name: 'Filter Value' }).fill('4969c8af-0e8d-49b7-a39f-acd1230a0387');
-            await page.getByRole('grid').locator('div').filter({ hasText: '4969...0387 QA robouserA user' }).nth(2).click();
-            await expect(page.getByRole('checkbox'), "Expect number of rows to be one").toHaveCount(1)
+            
+            await page.locator('.ag-status-bar').click()
+            await expect_table_has_exactly_n_data_entries(1, page)
         });
 
         await test.step('UUID',async () => {

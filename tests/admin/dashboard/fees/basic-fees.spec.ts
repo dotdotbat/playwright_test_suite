@@ -1,33 +1,32 @@
 //basic fees are a subset of individual fees. Those are fees applied to all merchants
 
 import { test, expect } from '@playwright/test';
+import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_data_entries, scroll_to_reveal_rest_of_the_table } from '../../../../util-steps';
 require("dotenv").config()
 
 test.beforeEach(async ({ page }) => {
-    await page.goto('https://devploua.deltaplan.pro/');
-    await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Basic fees' })).toBeVisible();
-    await page.getByRole('link', { name: 'Basic fees' }).click();
-    await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/fee/basic')
+    await page.goto('https://devploua.deltaplan.pro/table/fee/basic');
 }) ;
 
 test.describe("Basic fees table", ()=>{
-    //todo: test('Doesn't show individual fees', ()=>{})
-    test('Has all columns', async ({ page }) => {
-        await test.step('wait for the table to load',async () => {
-            await page.waitForLoadState('domcontentloaded')
-            await expect(page.getByRole('row', { name: 'Loading' })).not.toBeVisible();
-        });
+    test('can be navigated to', async ({page})=>{
+        await page.goto('https://devploua.deltaplan.pro/');
+        await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Basic fees' })).toBeVisible();
+        await page.getByRole('link', { name: 'Basic fees' }).click();
+        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/fee/basic')
+    });
+
+    test('Has all columns', async ({ page }) => {     
         
         await test.step('Filter rows to known Basic fees entry',async () => {
-            const rows_number = await page.locator('app-link-cell-renderer').count()
-            expect(rows_number,"Expect many rows").toBeGreaterThan(1);
+            await expect_table_has_at_least_n_data_entries(2, page)
 
             await page.locator('.ag-cell-label-container > span:nth-child(2) > .ag-icon').first().click();
             await page.getByRole('textbox', { name: 'Filter Value' }).fill('8898a76a-710a-4f78-99ac-ee524da985a5');
-            await page.getByRole('grid').locator('div').filter({ hasText: '8898...85a5 Outgoing' }).nth(2).click();
             
-            await expect(page.locator('app-link-cell-renderer'), "Expect number of rows to be one").toHaveCount(1)
+            await page.locator('.ag-status-bar').click()
+            await expect_table_has_exactly_n_data_entries(1, page)
         });
 
         await test.step('The basic fees filter',async () => {
@@ -82,10 +81,7 @@ test.describe("Basic fees table", ()=>{
             });
         });
         
-        await test.step('scroll the fake scroll table',async () => {
-            await page.mouse.wheel(1000,0)//its a fake scroll table, the other columns don't exist until scrolled near the view
-            await expect(page.getByText('Updated')).toBeVisible();
-        });
+        await scroll_to_reveal_rest_of_the_table(page)
 
         await test.step('Other',async () => {
             await expect(page.getByRole('columnheader', { name: 'Other' }).locator('div').first()).toBeVisible();        

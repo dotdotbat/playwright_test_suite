@@ -1,33 +1,33 @@
 import { test, expect } from '@playwright/test';
+import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_data_entries, scroll_to_reveal_rest_of_the_table } from '../../../../util-steps';
 require("dotenv").config()
 
 test.beforeEach(async ({ page }) => {
 
-    await page.goto('https://devploua.deltaplan.pro/');
-    await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Merchants' })).toBeVisible();
-    await page.getByRole('link', { name: 'Merchants' }).click();
-    await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/merchant')
+    await page.goto('https://devploua.deltaplan.pro/table/merchant');
 }) ;
 
 test.describe("Merchant table", ()=>{
-    test('Has all columns', async ({ page }) => {
-        await test.step('wait for the table to load',async () => {
-            await page.waitForLoadState('domcontentloaded')
-            await expect(page.getByRole('row', { name: 'Loading' })).not.toBeVisible();
-        });
+    test('can be navigated to', async ({page})=>{
+        await page.goto('https://devploua.deltaplan.pro/');
+        await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Merchants' })).toBeVisible();
+        await page.getByRole('link', { name: 'Merchants' }).click();
+        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/merchant')
+    });
 
-        
+    test('Has all columns', async ({ page }) => {
 
         await test.step('filter to QA robomerchant',async ()=>{
-            const rows_number = await page.locator('app-link-cell-renderer').count()
-            expect(rows_number,"Expect multiple rows").toBeGreaterThan(1);
+            await expect_table_has_at_least_n_data_entries(2, page)
+
             await page.locator('div:nth-child(2) > .ag-header-cell-comp-wrapper > .ag-cell-label-container > span:nth-child(2) > .ag-icon').click();
             await page.getByRole('textbox', { name: 'Filter Value' }).fill('QA robo');
             await expect(page.getByRole('link', { name: 'e0f6...9057' })).toBeVisible();
             await expect(page.getByRole('gridcell', { name: 'QA robomerchant' })).toBeVisible();
-            await page.getByRole('grid').locator('div').filter({ hasText: 'e0f6...9057 QA' }).nth(2).click();
-            await expect(page.locator('app-link-cell-renderer'), "Expect number of rows to be one").toHaveCount(1)
+            
+            await page.locator('.ag-status-bar').click()
+            await expect_table_has_exactly_n_data_entries(1, page)
         });
 
 
@@ -92,10 +92,7 @@ test.describe("Merchant table", ()=>{
             await expect(page.getByRole('grid')).toContainText('Law Type');
         });
 
-        await test.step('scroll the fake scroll table',async () => {
-            await page.mouse.wheel(1000,0)//its a fake scroll table, the other columns don't exist until scrolled near the view
-            await expect(page.getByText('Updated')).toBeVisible();
-        });
+        await scroll_to_reveal_rest_of_the_table(page)
 
         await test.step('Own Wallet',async () => {
             await expect(page.getByText('Own Wallet')).toBeVisible();

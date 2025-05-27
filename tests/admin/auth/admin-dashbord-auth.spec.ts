@@ -1,5 +1,3 @@
-
-
 import { test as setup, expect } from '@playwright/test';
 import path from 'path';
 import { generateOTP } from '../../../lib/helpers/otp';
@@ -43,6 +41,11 @@ setup('authenticate', async ({ page }) => {
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
     });
     
+    await setup.step('Ensure +0 timezone',async () => {
+        await page.getByRole('button', { name: ':' }).click();
+        await page.getByRole('menuitem', { name: '+00:00' }).click();
+    });
+
     await setup.step('Save cookies',async () => {
         await page.context().storageState({ path: authFile });
     });

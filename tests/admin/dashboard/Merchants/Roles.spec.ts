@@ -1,28 +1,31 @@
 import { test, expect } from '@playwright/test';
+import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_data_entries } from '../../../../util-steps';
 require("dotenv").config()
 
 test.beforeEach(async ({ page }) => {
-    await page.goto('https://devploua.deltaplan.pro/');
-    await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Roles' })).toBeVisible();
-    await page.getByRole('link', { name: 'Roles' }).click();
-    await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/role')
-}) ;
+    await page.goto('https://devploua.deltaplan.pro/table/role');
+})
 
 test.describe("Roles table", ()=>{
+    test('can be navigated to', async ({page})=>{
+        await page.goto('https://devploua.deltaplan.pro/');
+        await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Roles' })).toBeVisible();
+        await page.getByRole('link', { name: 'Roles' }).click();
+        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/role')
+    });
+
+
     test('Has all columns', async ({ page }) => {
-        await test.step('wait for the table to load',async () => {
-            await page.waitForLoadState('domcontentloaded')
-            await expect(page.getByRole('row', { name: 'Loading' })).not.toBeVisible();
-        });
         
         await test.step('Filter rows to role with known values',async () => {
-            const rows_number = await page.locator('app-link-cell-renderer').count()
-            expect(rows_number,"Expect multiple rows").toBeGreaterThan(1)
+            await expect_table_has_at_least_n_data_entries(2, page)
+
             await page.locator('div:nth-child(2) > .ag-header-cell-comp-wrapper > .ag-cell-label-container > span:nth-child(2) > .ag-icon').click();
             await page.getByRole('textbox', { name: 'Filter Value' }).fill('Robot');
-            await page.getByRole('grid').locator('div').filter({ hasText: '10 RobotRole created for' }).nth(2).click();
-            await expect(page.locator('app-link-cell-renderer'), "Expect number of rows to be one").toHaveCount(1)
+            
+            await page.locator('.ag-status-bar').click()
+            await expect_table_has_exactly_n_data_entries(1, page)
         });
 
         await test.step('Number',async () => {
@@ -32,7 +35,7 @@ test.describe("Roles table", ()=>{
         });
 
         await test.step('Title',async () => {
-            await expect(page.getByText('Title')).toBeVisible();
+            await expect(page.getByText('Title',{ exact: true })).toBeVisible();
             await expect(page.getByRole('gridcell', { name: 'Robot' })).toBeVisible();
         });
 
@@ -71,7 +74,6 @@ test.describe("Roles table", ()=>{
                 await page.getByRole('button', { name: 'Close' }).click();
             });
         });
-
 
 
         await test.step('scroll to the right to reveal the rest of the table',async () => {

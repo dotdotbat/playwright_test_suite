@@ -1,30 +1,30 @@
 import { test, expect } from '@playwright/test';
+import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_data_entries } from '../../../../util-steps';
 require("dotenv").config()
 
 test.beforeEach(async ({ page }) => {
-    await page.goto('https://devploua.deltaplan.pro/');
-    await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'User rights' })).toBeVisible();
-    await page.getByRole('link', { name: 'User rights' }).click();
-    await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/user_privileges_list')
+    await page.goto('https://devploua.deltaplan.pro/table/user_privileges_list');
 }) ;
 
 test.describe("User rights table", ()=>{
+    test('can be navigated to', async ({page})=>{
+        await page.goto('https://devploua.deltaplan.pro/');
+        await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'User rights' })).toBeVisible();
+        await page.getByRole('link', { name: 'User rights' }).click();
+        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/user_privileges_list')
+    });
+
     test('Has all columns', async ({ page }) => {
-        await test.step('wait for the table to load',async () => {
-            await page.waitForLoadState('domcontentloaded')
-            await expect(page.getByRole('row', { name: 'Loading' })).not.toBeVisible();
-        });
         
         await test.step('Filter rows to known user rights entry',async () => {
-            const rows_number = await page.locator('app-link-cell-renderer').count()
-            expect(rows_number,"Expect many rows").toBeGreaterThan(1);
+            await expect_table_has_at_least_n_data_entries(2, page, 1)
 
             await page.locator('div:nth-child(2) > .ag-header-cell-comp-wrapper > .ag-cell-label-container > span:nth-child(2) > .ag-icon').click();
             await page.getByRole('textbox', { name: 'Filter Value' }).fill('Robot Rights');
 
-            await page.getByRole('grid').locator('div').filter({ hasText: '18 Robot RightsA fight lost' }).nth(2).click();
-            await expect(page.locator('app-link-cell-renderer'), "Expect number of rows to be one").toHaveCount(1)
+            await page.locator('.ag-status-bar').click()
+            await expect_table_has_exactly_n_data_entries(1, page, 1)
         });
 
         await test.step('number',async () => {
@@ -33,7 +33,7 @@ test.describe("User rights table", ()=>{
         });
 
         await test.step('Title',async () => {
-            await expect(page.getByText('Title')).toBeVisible();
+            await expect(page.getByText('Title',{exact:true})).toBeVisible();
             await expect(page.getByRole('gridcell', { name: 'Robot Rights' })).toBeVisible();
         });
 
