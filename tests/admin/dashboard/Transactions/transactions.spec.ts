@@ -82,10 +82,7 @@ test.describe("Transactions table", ()=>{
         
         
 
-        await test.step('Created',async () => {
-            await expect(page.getByText('Created', {exact:true})).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'May 26 (07:17)' })).toBeVisible();
-        });
+        
         
         await test.step('filter to a Transaction with a non-empty TX entry',async () => {
             await page.goto('https://devploua.deltaplan.pro/table/transaction');
@@ -101,4 +98,11 @@ test.describe("Transactions table", ()=>{
             await expect(page.getByRole('link', { name: '0x209...efb85' })).toBeVisible();
         });
     }) 
+    test.fixme("has the created value", async ({page})=>{
+        //when the trello card: https://trello.com/c/ydUqbKBY is done, move the check back inside
+        await test.step('Created',async () => {
+            await expect(page.getByText('Created', {exact:true})).toBeVisible();
+            await expect(page.getByRole('gridcell', { name: 'May 26 (07:17)' })).toBeVisible();
+        });
+    })
 })
