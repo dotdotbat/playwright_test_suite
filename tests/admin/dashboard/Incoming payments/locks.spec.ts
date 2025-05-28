@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
     await page.goto('https://devploua.deltaplan.pro/table/incoming_payment_lock');
 }) ;
 
-test.describe.only("Incoming Payment Locks table", ()=>{
+test.describe("Incoming Payment Locks table", ()=>{
     test('can be navigated to', async ({page})=>{
         await page.goto('https://devploua.deltaplan.pro/');
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
