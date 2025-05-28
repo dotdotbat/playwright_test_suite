@@ -178,7 +178,7 @@ test.describe("Incoming Payment Invoices table", ()=>{
 
         await test.step('Received At',async ()=>{
             await expect(page.getByText('Received At')).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'May 26 (21:00)' })).toBeVisible();
+            await expect(page.getByRole('gridcell', { name: 'Jul 23 (18:00)' })).toBeVisible();
         });
         
 
@@ -201,7 +201,7 @@ test.describe("Incoming Payment Invoices table", ()=>{
         
             await test.step('Updated',async ()=>{
                 await expect(page.getByText('Updated')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'May 27 (12:13)' })).toBeVisible();
+                await expect(page.getByRole('gridcell', { name: 'May 27 (12:06)' })).toBeVisible();
             });
         });
     }) 
