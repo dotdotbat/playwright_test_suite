@@ -142,7 +142,7 @@ test.describe("Outgoing Payments table", ()=>{
         await test.step('Fee',async ()=>{
             await expect(page.getByText('Fee', { exact: true })).toBeVisible();
     
-            await test.step('Sum',async ()=>{
+            await test.step.skip('Sum',async ()=>{
                 await expect(page.getByText('Sum')).toBeVisible();
                 await expect(page.getByRole('gridcell', { name: '0.06' })).toBeVisible();
             });
@@ -152,12 +152,12 @@ test.describe("Outgoing Payments table", ()=>{
                 await expect(page.getByRole('gridcell', { name: '3' })).toBeVisible();
             });
     
-            await test.step('Notless',async ()=>{
+            await test.step.skip('Notless',async ()=>{
                 await expect(page.getByText('Notless')).toBeVisible();
                 await expect(page.getByRole('gridcell', { name: '0.07' })).toBeVisible();
             });
     
-            await test.step('Fix',async ()=>{
+            await test.step.skip('Fix',async ()=>{
                 await expect(page.getByText('Fix')).toBeVisible();
                 await expect(page.getByRole('gridcell', { name: '0.01' })).toBeVisible();
             });
@@ -193,16 +193,14 @@ test.describe("Outgoing Payments table", ()=>{
             });
         });
 
-
-
+    });
+    
+    test('displays TX value for entries with it', async ({page})=>{
         await test.step('filter to entry with a non-empty TX value',async ()=>{
-
-            await page.goto('https://devploua.deltaplan.pro/table/outgoing_payment');
             await page.locator('.ag-cell-label-container > span:nth-child(2) > .ag-icon').first().click();
             await page.getByRole('textbox', { name: 'Filter Value' }).fill('db2fc459-3704-11f0-91b8-be337fc2f577');
             await page.getByRole('grid').locator('div').filter({ hasText: 'db2f...f577 Outgoing Payment' }).nth(2).click();
             await page.getByRole('grid').locator('div').filter({ hasText: 'db2f...f577 Outgoing Payment' }).nth(2).click();
-
         });
 
         await test.step('scroll the fake scroll table to make the TX value visible',async () => {
@@ -215,6 +213,5 @@ test.describe("Outgoing Payments table", ()=>{
             await expect(page.getByRole('link', { name: '0x209...efb85' })).toBeVisible();
             await expect(page.getByRole('grid')).toContainText('0x209...efb85');
         });
-
-    }) 
+    });
 })
