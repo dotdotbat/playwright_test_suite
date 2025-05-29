@@ -18,7 +18,7 @@ test.describe("Incoming Payment Locks table", ()=>{
     });
 
     test('Has all columns', async ({ page }) => {        
-        await test.step('Filter rows to invoce with known values',async ()=>{
+        await test.step('Filter rows to entry with known values',async () => {
             await expect_table_has_at_least_n_data_entries(2, page)
             
             await page.locator('.ag-cell-label-container > span:nth-child(2) > .ag-icon').first().click();
