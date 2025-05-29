@@ -26,6 +26,7 @@ test.describe("Wallet Balances table", ()=>{
             await page.getByRole('textbox', { name: 'Filter Value' }).fill('a5a86923-d995-11ef-883f-be337fc2f577');
             
             await page.locator('.ag-status-bar').click();
+            await expect(page.getByRole('link', { name: 'a5a8...f577' })).toBeVisible({timeout:10000});
             await expect_table_has_exactly_n_data_entries(1, page);
         });
         

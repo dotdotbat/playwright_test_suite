@@ -1,6 +1,7 @@
 //e3b91290-a769-414b-a288-c481031c281e
 import { test, expect } from '@playwright/test';
 import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_data_entries, scroll_to_reveal_rest_of_the_table } from '../../../../util-steps';
+import * as allure from "allure-js-commons";
 require("dotenv").config()
 
 test.beforeEach(async ({ page }) => {
@@ -70,10 +71,10 @@ test.describe("Incoming Payment Locks table", ()=>{
                 await expect(page.getByRole('gridcell', { name: 'USDT' })).toBeVisible();
             });
         });
-        
-        await test.step.skip('Sum',async ()=>{
+        allure.issue("https://trello.com/c/dRjI3cT5", "Админка: приведение чисел к одному формату")
+        await test.step('Sum',async ()=>{
             await expect(page.getByText('Sum')).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: '2.39999999999999991118' })).toBeVisible();
+            await expect(page.getByRole('gridcell', { name: '2.4' })).toBeVisible();
         });
         
         await test.step('Reference',async ()=>{

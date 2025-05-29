@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_data_entries, scroll_to_reveal_rest_of_the_table } from '../../../../util-steps';
+import * as allure from "allure-js-commons";
 require("dotenv").config()
 
 test.beforeEach(async ({ page }) => {
@@ -141,8 +142,9 @@ test.describe("Outgoing Payments table", ()=>{
 
         await test.step('Fee',async ()=>{
             await expect(page.getByText('Fee', { exact: true })).toBeVisible();
-    
-            await test.step.skip('Sum',async ()=>{
+
+            allure.issue("https://trello.com/c/dRjI3cT5", "Админка: приведение чисел к одному формату")
+            await test.step('Sum',async ()=>{
                 await expect(page.getByText('Sum')).toBeVisible();
                 await expect(page.getByRole('gridcell', { name: '0.06' })).toBeVisible();
             });
@@ -151,13 +153,15 @@ test.describe("Outgoing Payments table", ()=>{
                 await expect(page.getByText('Percent')).toBeVisible();
                 await expect(page.getByRole('gridcell', { name: '3' })).toBeVisible();
             });
-    
-            await test.step.skip('Notless',async ()=>{
+            
+            allure.issue("https://trello.com/c/dRjI3cT5", "Админка: приведение чисел к одному формату")
+            await test.step('Notless',async ()=>{
                 await expect(page.getByText('Notless')).toBeVisible();
                 await expect(page.getByRole('gridcell', { name: '0.07' })).toBeVisible();
             });
-    
-            await test.step.skip('Fix',async ()=>{
+            
+            allure.issue("https://trello.com/c/dRjI3cT5", "Админка: приведение чисел к одному формату")
+            await test.step('Fix',async ()=>{
                 await expect(page.getByText('Fix')).toBeVisible();
                 await expect(page.getByRole('gridcell', { name: '0.01' })).toBeVisible();
             });

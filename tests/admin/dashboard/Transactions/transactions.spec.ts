@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_data_entries, scroll_to_reveal_rest_of_the_table } from '../../../../util-steps';
+import * as allure from "allure-js-commons";
 require("dotenv").config()
 
 test.beforeEach(async ({ page }) => {
@@ -80,12 +81,17 @@ test.describe("Transactions table", ()=>{
             await expect(page.getByText('TX')).toBeVisible();
         });
         
+        allure.issue("https://trello.com/c/WE1UTkJ0", 'The "Created" value depends on the OS time')
+        await test.step('Created',async () => {
+            await expect(page.getByText('Created', {exact:true})).toBeVisible();
+            await expect(page.getByRole('gridcell', { name: 'May 26 (07:17)' })).toBeVisible();
+        });
         
-
         
         
+    });
+    test('Displays TX value', async ({page})=>{
         await test.step('filter to a Transaction with a non-empty TX entry',async () => {
-            await page.goto('https://devploua.deltaplan.pro/table/transaction');
             await page.locator('.ag-cell-label-container > span:nth-child(2) > .ag-icon').first().click();
             await page.getByRole('textbox', { name: 'Filter Value' }).fill('62e55a0c-370b-11f0-91b8-be337fc2f577');
             await page.locator('body').click();
@@ -97,12 +103,5 @@ test.describe("Transactions table", ()=>{
             await expect(page.getByText('TX')).toBeVisible();
             await expect(page.getByRole('link', { name: '0x209...efb85' })).toBeVisible();
         });
-    }) 
-    test.fixme("has the created value", async ({page})=>{
-        //when the trello card: https://trello.com/c/ydUqbKBY is done, move the check back inside
-        await test.step('Created',async () => {
-            await expect(page.getByText('Created', {exact:true})).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'May 26 (07:17)' })).toBeVisible();
-        });
-    })
+    });
 })

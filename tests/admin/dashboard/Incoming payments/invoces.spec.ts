@@ -1,6 +1,6 @@
-//e3b91290-a769-414b-a288-c481031c281e
 import { test, expect } from '@playwright/test';
 import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_data_entries, scroll_to_reveal_rest_of_the_table } from '../../../../util-steps';
+import * as allure from "allure-js-commons";
 require("dotenv").config()
 
 test.beforeEach(async ({ page }) => {
@@ -85,10 +85,10 @@ test.describe("Incoming Payment Invoices table", ()=>{
             });
         });
         
-
-        await test.step.skip('Sum',async ()=>{
+        allure.issue("https://trello.com/c/dRjI3cT5", "Админка: приведение чисел к одному формату")
+        await test.step('Sum',async ()=>{
             await expect(page.getByText('Sum').first()).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: '0.67000000000000003997' })).toBeVisible();
+            await expect(page.getByRole('gridcell', { name: '0.67' })).toBeVisible();
         });
 
         await scroll_to_reveal_rest_of_the_table(page)
@@ -103,10 +103,10 @@ test.describe("Incoming Payment Invoices table", ()=>{
                 await expect(page.getByRole('link', { name: 'outgoing_payment' })).toBeVisible();
             });
             
-    
-            await test.step.skip('Sum',async ()=>{
+            allure.issue("https://trello.com/c/dRjI3cT5", "Админка: приведение чисел к одному формату")
+            await test.step('Sum',async ()=>{
                 await expect(page.getByText('Sum').nth(1)).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: '0.02999999999999999889' })).toBeVisible();
+                await expect(page.getByRole('gridcell', { name: '0.03' })).toBeVisible();
             });
             
     
@@ -116,15 +116,15 @@ test.describe("Incoming Payment Invoices table", ()=>{
             });
             
     
-            await test.step.skip('Notless',async ()=>{
+            await test.step('Notless',async ()=>{
                 await expect(page.getByText('Notless')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: '0.03200000000000000067' })).toBeVisible();
+                await expect(page.getByRole('gridcell', { name: '0.032' })).toBeVisible();
             });
             
-    
-            await test.step.skip('Fix',async ()=>{
+            allure.issue("https://trello.com/c/dRjI3cT5", "Админка: приведение чисел к одному формату")
+            await test.step('Fix',async ()=>{
                 await expect(page.getByText('Fix')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: '0.04000000000000000083' })).toBeVisible();
+                await expect(page.getByRole('gridcell', { name: '0.04' })).toBeVisible();
             });
         });
         
