@@ -31,6 +31,7 @@ export default defineConfig({
       "allure-playwright",
       {
         resultsDir: "allure-results",
+        suiteTitle: false,
       },
     ],
   ],
