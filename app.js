@@ -5,6 +5,9 @@ const { spawn } = require('child_process');
 const app = express();
 const port = 3000;
 const basicAuth = require("express-basic-auth");
+const cron = require('node-cron');
+const { type } = require('os');
+
 
 username = process.env.QA_DASHBOARD_USERNAME
 pswd = process.env.QA_DASHBOARD_PASSWORD 
@@ -70,19 +73,25 @@ function addConnection(res) {
     });
 }
 
-function cleanup() {//todo: rename descriptively
+function close_connections_and_reset_state() {
     connections.forEach(connection => connection.end());
     connections = [];
     outputHistory = [];
     areTestsRunning = false;
 }
 
-app.get('/run-tests', (req, res) => {
-    res.setHeader('Content-Type', 'text/event-stream');
-    res.setHeader('Cache-Control', 'no-cache');
-    res.setHeader('Connection', 'keep-alive');
 
-    if (areTestsRunning) {
+function start_test_run_or_connect_to_running(res){
+    if(!areTestsRunning){//in case clean up failed
+        connections = [];
+        outputHistory = [];
+    }
+    areTestsRunning = true;
+
+    if(res){
+        res.setHeader('Content-Type', 'text/event-stream');
+        res.setHeader('Cache-Control', 'no-cache');
+        res.setHeader('Connection', 'keep-alive');
         addConnection(res);
         outputHistory.forEach(data => {
             res.write(`data: ${JSON.stringify(data)}\n\n`);
@@ -90,11 +99,6 @@ app.get('/run-tests', (req, res) => {
         return;
     }
 
-    areTestsRunning = true;
-    connections = [];
-    outputHistory = [];
-    addConnection(res);
-    
     const testsRunTask = spawn('npx', ['playwright', 'test'], { 
         cwd: __dirname,
         shell: true
@@ -125,15 +129,25 @@ app.get('/run-tests', (req, res) => {
     
         reportGenerationTask.on('close', (code) => {
             sendEventToAll({ type: 'REPORT_COMPLETE', code: code });
-            cleanup();
+            close_connections_and_reset_state();
         });
-
     });
 
+}
 
-   
+app.get('/run-tests', (req, res) => {
+    start_test_run_or_connect_to_running(res);
 });
 
+if(Boolean(Number(process.env.CRON_ENABLED))){
+    const SCHEDULE = process.env.CRON_SCHEDULE
+    cron.schedule(SCHEDULE, ()=>{
+        console.log("Cron job triggred")
+        console.log("because CRON_ENABLED is set to ", process.env.CRON_ENABLED, typeof(process.env.CRON_ENABLED))
+        const res = undefined;
+        // start_test_run_or_connect_to_running(res);
+    })
+}
 
 app.listen(port, () => {
     console.log(`Server running at http://localhost:${port}`);
