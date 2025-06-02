@@ -66,6 +66,12 @@ function sendEventToAll(data) {
 }
 
 function addConnection(res) {
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('Connection', 'keep-alive');
+    outputHistory.forEach(data => {
+        res.write(`data: ${JSON.stringify(data)}\n\n`);
+    });
     connections.push(res);
     res.on('close', () => {
         const index = connections.indexOf(res);
@@ -81,23 +87,16 @@ function close_connections_and_reset_state() {
 }
 
 
-function start_test_run_or_connect_to_running(res){
-    if(!areTestsRunning){//in case clean up failed
-        connections = [];
-        outputHistory = [];
+function start_test_run(){
+    if(areTestsRunning){
+        return; // no need to start them again
     }
-    areTestsRunning = true;
 
-    if(res){
-        res.setHeader('Content-Type', 'text/event-stream');
-        res.setHeader('Cache-Control', 'no-cache');
-        res.setHeader('Connection', 'keep-alive');
-        addConnection(res);
-        outputHistory.forEach(data => {
-            res.write(`data: ${JSON.stringify(data)}\n\n`);
-        });
-        return;
+    if(!areTestsRunning){
+        close_connections_and_reset_state()
     }
+
+    areTestsRunning = true;
 
     const testsRunTask = spawn('npx', ['playwright', 'test'], { 
         cwd: __dirname,
@@ -136,16 +135,19 @@ function start_test_run_or_connect_to_running(res){
 }
 
 app.get('/run-tests', (req, res) => {
-    start_test_run_or_connect_to_running(res);
+    addConnection(res)
+    if (!areTestsRunning){
+        start_test_run();
+    }
 });
 
 if(Boolean(Number(process.env.CRON_ENABLED))){
     const SCHEDULE = process.env.CRON_SCHEDULE
     cron.schedule(SCHEDULE, ()=>{
         console.log("Cron job triggred")
-        console.log("because CRON_ENABLED is set to ", process.env.CRON_ENABLED, typeof(process.env.CRON_ENABLED))
-        const res = undefined;
-        // start_test_run_or_connect_to_running(res);
+        if(!areTestsRunning){
+            start_test_run();
+        }
     })
 }
 
