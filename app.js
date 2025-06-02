@@ -151,6 +151,14 @@ if(Boolean(Number(process.env.CRON_ENABLED))){
     })
 }
 
+let hitCount = 0;
+
+app.get('/callback', (req, res) => {
+    hitCount++;
+    console.log(`Callback URL hit count: ${hitCount}`);
+    res.send(`Callback hit count: ${hitCount}`);
+});
+
 app.listen(port, () => {
     console.log(`Server running at http://localhost:${port}`);
 });
