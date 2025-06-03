@@ -130,125 +130,136 @@ test.describe("Merchant table", () => {
 
 
 /** @returns UUID(a string) or null if merchant is not found */
-async function getMerchantUuidByTitle(page: Page, title:string):Promise<string | null> {
+async function getMerchantUuidByTitle(page: Page, title: string): Promise<string | null> {
     await expect(page).toHaveURL("https://devploua.deltaplan.pro/table/merchant")
     await page.locator('div:nth-child(2) > .ag-header-cell-comp-wrapper > .ag-cell-label-container > span:nth-child(2) > .ag-icon').click();
     await page.getByRole('textbox', { name: 'Filter Value' }).fill(title);
     try {
         await expect_table_has_exactly_n_data_entries(1, page)
         await expect(page.getByRole('gridcell', { name: title, exact: true })).toBeVisible();
-        const UUID = await page.getByRole('row').locator('[col-id="uuid"]').textContent()
-        return UUID;
+        const link = await page.getByRole('row').nth(2).locator('[col-id="uuid"]').getByRole('link');
+        const url = String(await link.getAttribute("href"));
+        const UUID = url.split('/').pop();
+        expect(UUID).not.toBeUndefined();
+        expect(UUID).not.toContain('.');
+        return String(UUID);
     } catch {
         //there isn't a merchant with the specified UUID
         return null;
     }
-    
+
 };
 
-async function deleteMerchant(page: Page, uuid:string) {
-    await page.goto("https://devploua.deltaplan.pro/table/merchant/"+uuid);
+async function deleteMerchant(page: Page, uuid: string) {
+    await page.goto(`https://devploua.deltaplan.pro/table/merchant/${uuid}`);
+
+
     page.once('dialog', dialog => {
-        // console.log(`Dialog message: ${dialog.message()}`);
         dialog.accept().catch(() => { });
     });
     await page.getByRole('button', { name: 'Delete' }).click();
 };
 
 const temporaryMerchantTitle = "Temp QA roboMerchant";
-const temporaryMerchantDescription = "A temporary merchant created for automated testing purposes, should be deleted at the end of a test suit";
+const temporaryMerchantDescription = "A mayfly merchant created for automated testing purposes, should be deleted at the end of a test suit. So if you see me, something must have gone wrong.";
 const temporaryMerchantCountry = 'Cook Islands';
 const temporaryMerchantAddress = "somewhere on this planet";
 const temporaryMerchantRegistrationNumber = '421';
 const temporaryMerchantTAXID = '142';
 const temporaryMerchantManager = 'QA autotester';
 
-const LawTypeOptions = ['Full', 'Partial', 'Own', 'Card'];
+
+//only full and partial are actually used. 
+const LawTypeOptions = ['Full', 'Partial'] //'Own', 'Card']; 
 const OwnWalletOptions = [true, false];
 
 const merchantCreationTestCases = LawTypeOptions.flatMap(lawType =>
-  OwnWalletOptions.map(ownWallet => ({
-    lawType,
-    ownWallet,
-  }))
+    OwnWalletOptions.map(ownWallet => ({
+        lawType,
+        ownWallet,
+    }))
 );
 
 
-test.describe.only("Merchant", () => {
-    merchantCreationTestCases.forEach(({ lawType, ownWallet }) => {
-        test(`Can be created with lawtype ${lawType} and ownWallet ${ownWallet}`, async ({ page }) => {
-            const distinct_temporaryMerchantTitle = temporaryMerchantTitle + lawType + ownWallet.toString() 
+test.describe("Merchant", () => {
+    test.describe("Can be created with", () => {
+        merchantCreationTestCases.forEach(({ lawType, ownWallet }) => {
+            const distinct_temporaryMerchantTitle = temporaryMerchantTitle + `with ${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`;
 
-            test.slow()
-            let UUID = await getMerchantUuidByTitle(page, distinct_temporaryMerchantTitle);
-            if(UUID!=null){
-                deleteMerchant(page, String(UUID));
-            }
-    
-            await test.step('Click "Create" button', async () => {
-                await page.getByRole('button', { name: 'Create' }).click();
-            });
-            
-            await test.step('fill in details', async () => {
-                await page.getByRole('textbox', { name: 'Title' }).fill(distinct_temporaryMerchantTitle);
-                await page.getByRole('textbox', { name: 'Description' }).fill(temporaryMerchantDescription);
-                await page.getByRole('combobox', { name: 'Country' }).click();
-                await page.getByRole('option', { name: 'Cook Islands' }).click();
-                
-                await page.getByRole('textbox', { name: 'Address' }).fill(temporaryMerchantAddress);
-                await page.getByRole('textbox', { name: 'Registration Number' }).fill(temporaryMerchantRegistrationNumber);
-                await page.getByRole('textbox', { name: 'TAX ID' }).fill(temporaryMerchantTAXID);
-                await page.getByRole('textbox', { name: 'Manager' }).fill(temporaryMerchantManager);
-    
-                await page.getByRole('combobox', { name: 'Law Type' }).click();
-                await page.getByRole('option', { name: lawType }).click();
-                
-                await page.getByRole('switch', { name: 'Own Wallet' }).setChecked(ownWallet)
-                
-            });
-            
-            await test.step('click save button', async () => {
-                await page.getByRole('button', { name: 'Save' }).click();
-            });
-    
-            
-            await test.step('Check entity card values', async () => {
-                await expect(page.getByRole('cell', { name: 'UUID' })).toBeVisible();
-                await expect(page.getByRole('cell', { name: 'Title', exact: true })).toBeVisible();
-                await expect(page.locator('app-view-entity')).toContainText(distinct_temporaryMerchantTitle);
-                await expect(page.getByRole('cell', { name: 'Description', exact: true })).toBeVisible();
-                await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantDescription);
-                await expect(page.getByRole('cell', { name: 'Country' })).toBeVisible();
-                await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantCountry);
-                await expect(page.getByRole('cell', { name: 'Address' })).toBeVisible();
-                await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantAddress);
-                await expect(page.getByRole('cell', { name: 'Registration Number' })).toBeVisible();
-                await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantRegistrationNumber);
-                await expect(page.getByRole('cell', { name: 'TAX ID' })).toBeVisible();
-                await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantTAXID);
-                await expect(page.getByRole('cell', { name: 'Manager' })).toBeVisible();
-                await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantManager);
-                await expect(page.getByRole('cell', { name: 'Law Type' })).toBeVisible();
-                await expect(page.locator('app-view-entity')).toContainText(lawType);
-                await expect(page.getByRole('cell', { name: 'Own Wallet' })).toBeVisible();
-                const icontext = ownWallet ? 'done' : 'clear'
-                await expect(page.locator('app-view-entity')).toContainText(icontext);
-                //we are not gonna test for time values, as there isn't a nice way to do it.
-                await expect(page.getByRole('cell', { name: 'Created', exact: true })).toBeVisible();
-                await expect(page.getByRole('cell', { name: 'Updated', exact: true })).toBeVisible();
-            });
-    
-            
-            await test.step('delete the merchant', async () => {
-                await page.once('dialog', dialog => {
-                    dialog.accept().catch(() => { });
+            test(`${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`, async ({ page }) => {
+                allure.parameter("Law type", lawType);
+                allure.parameter("Own Wallet", ownWallet.toString());
+                test.slow()
+                let UUID = await getMerchantUuidByTitle(page, distinct_temporaryMerchantTitle);
+                if (UUID != null) {
+                    await deleteMerchant(page, String(UUID));
+                }
+
+                await test.step('Click "Create" button', async () => {
+                    await page.getByRole('button', { name: 'Create' }).click();
                 });
-                await page.getByRole('button', { name: 'Delete' }).click();
-            });
-            
-            await test.step('make sure the entity is deleted', async () => {
-                UUID = await getMerchantUuidByTitle(page, distinct_temporaryMerchantTitle);
-                await expect(UUID).toBe(null);
+
+                await test.step('fill in details', async () => {
+                    await page.getByRole('textbox', { name: 'Title' }).fill(distinct_temporaryMerchantTitle);
+                    await page.getByRole('textbox', { name: 'Description' }).fill(temporaryMerchantDescription);
+                    await page.getByRole('combobox', { name: 'Country' }).click();
+                    await page.getByRole('option', { name: 'Cook Islands' }).click();
+
+                    await page.getByRole('textbox', { name: 'Address' }).fill(temporaryMerchantAddress);
+                    await page.getByRole('textbox', { name: 'Registration Number' }).fill(temporaryMerchantRegistrationNumber);
+                    await page.getByRole('textbox', { name: 'TAX ID' }).fill(temporaryMerchantTAXID);
+                    await page.getByRole('textbox', { name: 'Manager' }).fill(temporaryMerchantManager);
+
+                    await page.getByRole('combobox', { name: 'Law Type' }).click();
+                    await page.getByRole('option', { name: lawType }).click();
+
+                    await page.getByRole('switch', { name: 'Own Wallet' }).setChecked(ownWallet)
+
+                });
+
+                await test.step('click save button', async () => {
+                    await page.getByRole('button', { name: 'Save' }).click();
+                });
+
+
+                await test.step('Check entity card values', async () => {
+                    await expect(page.getByRole('cell', { name: 'UUID' })).toBeVisible();
+                    await expect(page.getByRole('cell', { name: 'Title', exact: true })).toBeVisible();
+                    await expect(page.locator('app-view-entity')).toContainText(distinct_temporaryMerchantTitle);
+                    await expect(page.getByRole('cell', { name: 'Description', exact: true })).toBeVisible();
+                    await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantDescription);
+                    await expect(page.getByRole('cell', { name: 'Country' })).toBeVisible();
+                    await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantCountry);
+                    await expect(page.getByRole('cell', { name: 'Address' })).toBeVisible();
+                    await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantAddress);
+                    await expect(page.getByRole('cell', { name: 'Registration Number' })).toBeVisible();
+                    await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantRegistrationNumber);
+                    await expect(page.getByRole('cell', { name: 'TAX ID' })).toBeVisible();
+                    await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantTAXID);
+                    await expect(page.getByRole('cell', { name: 'Manager' })).toBeVisible();
+                    await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantManager);
+                    await expect(page.getByRole('cell', { name: 'Law Type', exact: true })).toBeVisible();
+                    await expect(page.locator('app-view-entity')).toContainText(lawType);
+                    await expect(page.getByRole('cell', { name: 'Own Wallet', exact: true })).toBeVisible();
+                    const icontext = ownWallet ? 'done' : 'clear'
+                    await expect(page.locator('app-view-entity')).toContainText(icontext);
+                    //we are not gonna test for time values, as there isn't a nice way to do it.
+                    await expect(page.getByRole('cell', { name: 'Created', exact: true })).toBeVisible();
+                    await expect(page.getByRole('cell', { name: 'Updated', exact: true })).toBeVisible();
+                });
+
+
+                await test.step('delete the merchant', async () => {
+                    await page.once('dialog', dialog => {
+                        dialog.accept().catch(() => { });
+                    });
+                    await page.getByRole('button', { name: 'Delete' }).click();
+                });
+
+                await test.step('make sure the entity is deleted', async () => {
+                    UUID = await getMerchantUuidByTitle(page, distinct_temporaryMerchantTitle);
+                    await expect(UUID).toBe(null);
+                });
             });
         });
     });
