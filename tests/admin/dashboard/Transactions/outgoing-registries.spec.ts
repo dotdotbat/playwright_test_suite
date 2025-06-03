@@ -58,7 +58,7 @@ test.describe("Outgoing Registeries table", ()=>{
         
         await test.step('Payments',async ()=>{
             await expect(page.getByText('Payments', { exact: true })).toBeVisible();
-            await expect(page.getByRole('link', { name: '2' })).toBeVisible();
+            await expect(page.getByRole('link', { name: '2', exact:true })).toBeVisible();
         });
         
         await test.step('Strict',async ()=>{

@@ -44,12 +44,12 @@ test.describe("Blockchain Currency links table", ()=>{
         await test.step('',async ()=>{
         });
         
-        await expect(page.getByText('Blockchain')).toBeVisible();
+        await expect(page.getByRole('grid').getByText('Blockchain')).toBeVisible();
         await expect(page.getByRole('gridcell', { name: 'Polygon' })).toBeVisible();
         
         await test.step('',async ()=>{
         });
-        await expect(page.getByText('Currency')).toBeVisible();
+        await expect(page.getByRole('grid').getByText('Currency')).toBeVisible();
         await expect(page.getByRole('gridcell', { name: 'USDT' })).toBeVisible();
         
         await test.step('',async ()=>{

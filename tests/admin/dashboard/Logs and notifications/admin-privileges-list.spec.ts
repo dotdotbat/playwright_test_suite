@@ -33,7 +33,7 @@ test.describe("Admin Rights table", ()=>{
         
         await test.step('Number',async () => {
             await expect(page.getByText('#', { exact: true })).toBeVisible();
-            await expect(page.getByRole('link', { name: '2' })).toBeVisible();
+            await expect(page.getByRole('link', { name: '2', exact:true })).toBeVisible();
         });
         
         await test.step('Title',async () => {
