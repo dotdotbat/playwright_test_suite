@@ -2,7 +2,11 @@
   "name": "qa",
   "version": "1.0.0",
   "entry point": "app.js",
-  "scripts": {},
+  "scripts": {
+    "test": "npx playwright test --ui",
+    "start": "node app.js",
+    "debug": "NODE_DEBUG=http node app.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
