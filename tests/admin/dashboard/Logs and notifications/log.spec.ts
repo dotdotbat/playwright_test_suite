@@ -33,7 +33,7 @@ test.describe("Log table", ()=>{
         });
         
         await test.step('Number',async () => {
-            await expect(page.getByText('#')).toBeVisible();
+            await expect(page.getByText('#', {exact:true})).toBeVisible();
             await expect(page.getByRole('link', { name: '109805' })).toBeVisible();
         });
         
