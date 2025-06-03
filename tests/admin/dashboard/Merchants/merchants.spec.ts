@@ -40,7 +40,7 @@ test.describe("Merchant table", () => {
         await test.step('Title', async () => {
             await expect(page.getByText('Title', { exact: true })).toBeVisible();
             await expect(page.getByRole('grid')).toContainText('Title');
-            await expect(page.getByRole('gridcell', { name: 'QA robomerchant' })).toBeVisible();
+            await expect(page.getByRole('gridcell', { name: 'QA robomerchant' , exact:true})).toBeVisible();
             await expect(page.getByRole('grid')).toContainText('QA robomerchant');
         });
         await test.step('Description', async () => {
