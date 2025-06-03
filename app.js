@@ -6,8 +6,26 @@ const app = express();
 const port = 3000;
 const basicAuth = require("express-basic-auth");
 const cron = require('node-cron');
-const { type } = require('os');
 
+app.use((req, res, next) => {
+    console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
+    console.log('Headers:', req.headers);
+    next();
+});
+
+// Add explicit error handling middleware
+app.use((err, req, res, next) => {
+    console.error('Error:', err.stack);
+    res.status(500).send('This is not the expected behavior. Please notify the QA engineer (Daniel).');
+});
+
+let hitCount = 0;
+
+app.get('/callback', (req, res) => {
+    hitCount++;
+    console.log(`Callback URL hit count: ${hitCount}`);
+    res.send(`Callback hit count: ${hitCount}`);
+});
 
 username = process.env.QA_DASHBOARD_USERNAME
 pswd = process.env.QA_DASHBOARD_PASSWORD 
@@ -92,10 +110,6 @@ function start_test_run(){
         return; // no need to start them again
     }
 
-    if(!areTestsRunning){
-        close_connections_and_reset_state()
-    }
-
     areTestsRunning = true;
 
     const testsRunTask = spawn('npx', ['playwright', 'test'], { 
@@ -135,6 +149,9 @@ function start_test_run(){
 }
 
 app.get('/run-tests', (req, res) => {
+    if (!areTestsRunning){
+        close_connections_and_reset_state()
+    }
     addConnection(res)
     if (!areTestsRunning){
         start_test_run();
@@ -151,13 +168,7 @@ if(Boolean(Number(process.env.CRON_ENABLED))){
     })
 }
 
-let hitCount = 0;
-
-app.get('/callback', (req, res) => {
-    hitCount++;
-    console.log(`Callback URL hit count: ${hitCount}`);
-    res.send(`Callback hit count: ${hitCount}`);
-});
+// const HOST = '127.0.0.1';
 
 app.listen(port, () => {
     console.log(`Server running at http://localhost:${port}`);
