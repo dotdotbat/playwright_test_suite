@@ -30,8 +30,7 @@ test.describe("Localization table", ()=>{
 
         await test.step('Number',async ()=>{
             await expect(page.getByText('#', { exact: true })).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: '4', exact:true })).toBeVisible();
-            await expect(page.getByRole('link', { name: '4', exact:true })).toBeVisible();
+            await expect(page.getByRole('gridcell', { name: '4',  exact:true }).getByRole('link')).toBeVisible();
         });
         
         await test.step('Type',async ()=>{

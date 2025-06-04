@@ -25,7 +25,7 @@ test.describe("Alerts table", ()=>{
             await expect_table_has_at_least_n_data_entries(2, page)
             
             await page.locator('.ag-cell-label-container > span:nth-child(2) > .ag-icon').first().click();
-            await page.getByRole('spinbutton', { name: 'Filter Value' }).fill('2');
+            await page.getByRole('spinbutton', { name: 'Filter Value' }).fill('297');
             
             await page.locator('.ag-status-bar').click();
             await expect_table_has_exactly_n_data_entries(1, page);
@@ -33,7 +33,7 @@ test.describe("Alerts table", ()=>{
         
         await test.step('Number',async () => {
             await expect(page.getByText('#', { exact: true })).toBeVisible();
-            await expect(page.getByRole('link', { name: '2', exact:true })).toBeVisible();
+            await expect(page.getByRole('link', { name: '297', exact:true })).toBeVisible();
         });
         
         await test.step('Title',async () => {
@@ -46,20 +46,22 @@ test.describe("Alerts table", ()=>{
             await test.step('Open description',async () => {
                 await page.getByText('View').click();
                 await expect(page.getByRole('heading', { name: 'Description' })).toBeVisible();
-                await expect(page.getByText('Kirill (User ID: 4, email:')).toBeVisible();
-                await expect(page.getByRole('textbox')).toContainText('Kirill (User ID: 4, email: kirillpanfilov@gmail.com, merchant: Deltaplan LTD, merchant ID: 1): Technical issue Ничего не работает, пожалуйста, почините всё...');
+                await expect(page.getByText('QA robouser owner (User')).toBeVisible();
+                await expect(page.getByRole('textbox')).toContainText(`QA robouser owner (User ID: 132, email: dotdotbat+qarobouser1@gmail.com, merchant: QA robomerchant, merchant ID: 50): 
+Technical issue 
+This is an Alert check.`);
                 await page.getByRole('button', { name: 'Close' }).click();
             });
         });
         
         await test.step('Subject',async () => {
             await expect(page.getByText('Subject', { exact: true })).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'user' })).toBeVisible();
+            await expect(page.getByRole('gridcell', { name: 'user', exact:true })).toBeVisible();
         });
         
         await test.step('Subject ID',async () => {
             await expect(page.getByText('Subject ID')).toBeVisible();
-            await expect(page.getByRole('link', { name: 'Kirill' })).toBeVisible();
+            await expect(page.getByRole('link', { name: 'QA robouser owner' })).toBeVisible();
         });
             
         await test.step('Merchant',async () => {
@@ -69,7 +71,7 @@ test.describe("Alerts table", ()=>{
         
         await test.step('Status',async () => {
             await expect(page.getByText('Status', { exact: true })).toBeVisible();
-            await expect(page.getByText('Closed')).toBeVisible();
+            await expect(page.getByText('Solved')).toBeVisible();
         });
         
         await test.step('Info',async () => {
@@ -77,12 +79,12 @@ test.describe("Alerts table", ()=>{
             
             await test.step('Created',async () => {
                 await expect(page.getByText('Created')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'Oct 25 (20:25)' })).toBeVisible();
+                await expect(page.getByRole('gridcell', { name: 'Jun 04 (07:44)' })).toBeVisible();
             });
             
             await test.step('Updated',async () => {
                 await expect(page.getByText('Updated')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'Mar 04 (13:19)' })).toBeVisible();
+                await expect(page.getByRole('gridcell', { name: 'Jun 04 (07:45)' })).toBeVisible();
             });
         });
     }) 

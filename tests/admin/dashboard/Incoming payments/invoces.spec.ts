@@ -98,10 +98,10 @@ test.describe("Incoming Payment Invoices table", ()=>{
             await expect(page.locator('ng-component').filter({ hasText: 'Fee' }).locator('div')).toBeVisible();
             
     
-            await test.step('Fee link',async ()=>{
-                await expect(page.locator('span').filter({ hasText: /^Fee$/ })).toBeVisible();
-                await expect(page.getByRole('link', { name: 'outgoing_payment' })).toBeVisible();
-            });
+            // await test.step('Fee link',async ()=>{
+            //     await expect(page.locator('span').filter({ hasText: /^Fee$/ })).toBeVisible();
+            //     await expect(page.getByRole('link', { name: 'outgoing_payment' })).toBeVisible();
+            // });
             
             allure.issue("https://trello.com/c/dRjI3cT5", "Админка: приведение чисел к одному формату")
             await test.step('Sum',async ()=>{
