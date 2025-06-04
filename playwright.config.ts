@@ -38,7 +38,11 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
+    
     trace: 'on-first-retry',
+    extraHTTPHeaders: {
+      'QA-auto-testing':'true'
+    }
   },
   projects: [
     { name: 'client setup', testDir:"tests/client/auth"},
@@ -52,14 +56,13 @@ export default defineConfig({
     },
     {
       name: 'Client Dashboard',
-      use: { ...devices['Desktop Firefox'], storageState:"playwright/.auth/user.json"},
+      use: {storageState:"playwright/.auth/user.json"},
       dependencies: ['client setup'],
       testDir:"tests/client/dashboard",
     },
     {
       name: 'Admin Dashboard',
-      use: { 
-        ...devices['Desktop Firefox'], 
+      use: {  
         storageState:"playwright/.auth/admin.json",
         httpCredentials:{
           username:String(process.env.HTTP_POPUP_USERNAME),
