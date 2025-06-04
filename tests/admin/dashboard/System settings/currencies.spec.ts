@@ -11,8 +11,12 @@ test.describe("Currencies table", ()=>{
     test('can be navigated to', async ({page})=>{
         await page.goto('https://devploua.deltaplan.pro/');
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
-        await page.getByText('chevron_right System Settings').click();
-        await expect(page.getByRole('link', { name: 'Currencies' })).toBeVisible();
+        try{
+            await expect(page.getByRole('link', { name: 'Currencies' })).toBeVisible();
+        }
+        catch{
+            await page.getByText('chevron_right System Settings').click();
+        }
         await page.getByRole('link', { name: 'Currencies' }).click();
         await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/currency')
     });
