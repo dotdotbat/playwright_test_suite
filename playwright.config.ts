@@ -42,7 +42,8 @@ export default defineConfig({
     trace: 'on-first-retry',
     extraHTTPHeaders: {
       'QA-auto-testing':'true'
-    }
+    },
+    browserName:'firefox'
   },
   projects: [
     { name: 'client setup', testDir:"tests/client/auth"},

@@ -1,6 +1,8 @@
-import { test, expect, Page } from '@playwright/test';
+import { test, expect, Page, request } from '@playwright/test';
 import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_data_entries, scroll_to_reveal_rest_of_the_table } from '../../../../util-steps';
 import * as allure from "allure-js-commons";
+import { delete_all_merchants_with_title } from '../../../../api-functions';
+import { title } from 'process';
 require("dotenv").config()
 
 test.beforeEach(async ({ page }) => {
@@ -133,36 +135,6 @@ test.describe("Merchant table", () => {
 
 
 
-/** @returns UUID(a string) or null if merchant is not found */
-async function getMerchantUuidByTitle(page: Page, title: string): Promise<string | null> {
-    await expect(page).toHaveURL("https://devploua.deltaplan.pro/table/merchant")
-    await page.locator('div:nth-child(2) > .ag-header-cell-comp-wrapper > .ag-cell-label-container > span:nth-child(2) > .ag-icon').click();
-    await page.getByRole('textbox', { name: 'Filter Value' }).fill(title);
-    try {
-        await expect_table_has_exactly_n_data_entries(1, page)
-        await expect(page.getByRole('gridcell', { name: title, exact: true })).toBeVisible();
-        const link = await page.getByRole('row').nth(2).locator('[col-id="uuid"]').getByRole('link');
-        const url = String(await link.getAttribute("href"));
-        const UUID = url.split('/').pop();
-        expect(UUID).not.toBeUndefined();
-        expect(UUID).not.toContain('.');
-        return String(UUID);
-    } catch {
-        //there isn't a merchant with the specified UUID
-        return null;
-    }
-
-};
-
-async function deleteMerchant(page: Page, uuid: string) {
-    await page.goto(`https://devploua.deltaplan.pro/table/merchant/${uuid}`);
-
-
-    page.once('dialog', dialog => {
-        dialog.accept().catch(() => { });
-    });
-    await page.getByRole('button', { name: 'Delete' }).click();
-};
 
 const temporaryMerchantTitle = "Temp QA roboMerchant";
 const temporaryMerchantDescription = "A mayfly merchant created for automated testing purposes, should be deleted at the end of a test suit. So if you see me, something must have gone wrong.";
@@ -194,10 +166,7 @@ test.describe("Merchant", () => {
                 allure.parameter("Law type", lawType);
                 allure.parameter("Own Wallet", ownWallet.toString());
                 test.slow()
-                let UUID = await getMerchantUuidByTitle(page, distinct_temporaryMerchantTitle);
-                if (UUID != null) {
-                    await deleteMerchant(page, String(UUID));
-                }
+                await delete_all_merchants_with_title(page, distinct_temporaryMerchantTitle)
 
                 await test.step('Click "Create" button', async () => {
                     await page.getByRole('button', { name: 'Create' }).click();
@@ -254,15 +223,7 @@ test.describe("Merchant", () => {
 
 
                 await test.step('delete the merchant', async () => {
-                    await page.once('dialog', dialog => {
-                        dialog.accept().catch(() => { });
-                    });
-                    await page.getByRole('button', { name: 'Delete' }).click();
-                });
-
-                await test.step('make sure the entity is deleted', async () => {
-                    UUID = await getMerchantUuidByTitle(page, distinct_temporaryMerchantTitle);
-                    await expect(UUID).toBe(null);
+                    await delete_all_merchants_with_title(page, distinct_temporaryMerchantTitle);
                 });
             });
         });
