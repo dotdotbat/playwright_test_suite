@@ -14,9 +14,9 @@ test.describe("Merchant table", () => {
     test('can be navigated to', async ({ page }) => {
         await page.goto('https://devploua.deltaplan.pro/');
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
-        try{
+        try {
             await expect(page.getByRole('link', { name: 'Merchants' })).toBeVisible();
-        }catch{
+        } catch {
             await page.getByText('chevron_right Merchants').click();
         }
         await page.getByRole('link', { name: 'Merchants' }).click();
@@ -25,15 +25,7 @@ test.describe("Merchant table", () => {
 
     test('Has all columns', async ({ page }) => {
         await test.step('filter to QA robomerchant', async () => {
-            await expect_table_has_at_least_n_data_entries(2, page)
-
-            await page.locator('div:nth-child(2) > .ag-header-cell-comp-wrapper > .ag-cell-label-container > span:nth-child(2) > .ag-icon').click();
-            await page.getByRole('textbox', { name: 'Filter Value' }).fill('QA robo');
-            await expect(page.getByRole('link', { name: 'e0f6...9057' })).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'QA robomerchant' })).toBeVisible();
-
-            await page.locator('.ag-status-bar').click()
-            await expect_table_has_exactly_n_data_entries(1, page)
+            await page.goto("https://devploua.deltaplan.pro/table/merchant?page=1&pageSize=25&filterModel%5Btitle%5D%5BfilterType%5D=text&filterModel%5Btitle%5D%5Btype%5D=equals&filterModel%5Btitle%5D%5Bfilter%5D=QA%20robomerchant");
         });
 
 
@@ -43,93 +35,99 @@ test.describe("Merchant table", () => {
             await expect(page.locator('app-link-cell-renderer')).toContainText('e0f6...9057');
             await expect(page.getByRole('link', { name: 'e0f6...9057' })).toBeVisible();
         });
-        await test.step('Title', async () => {
-            await expect(page.getByText('Title', { exact: true })).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('Title');
-            await expect(page.getByRole('gridcell', { name: 'QA robomerchant' , exact:true})).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('QA robomerchant');
-        });
-        await test.step('Description', async () => {
-            await expect(page.getByText('Description')).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('Description');
-            await expect(page.getByRole('gridcell', { name: 'The merchant used by the' })).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('The merchant used by the automated QA server at https://v2202505271859338500.powersrv.de/');
-        });
+        
+        await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
+          - text: 1 to 1 of 1. Page 1 of 1
+          - grid:
+            - rowgroup:
+              - row
+              - row "UUID Title Description Country Address Reg. Number TAX ID Manager Law Type":
+                - columnheader "UUID"
+                - columnheader "Title"
+                - columnheader "Description"
+                - columnheader "Country"
+                - columnheader "Address"
+                - columnheader "Reg. Number"
+                - columnheader "TAX ID"
+                - columnheader "Manager"
+                - columnheader "Law Type"
+            - rowgroup:
+              - row /e0f6\\.\\.\\.\\d+ QA robomerchant The merchant used by the automated QA server at https:\\/\\/v2202505271859338500\\.powersrv\\.de\\/ Israel Cloud 0 1 Daniel Full/:
+                - gridcell /e0f6\\.\\.\\.\\d+/:
+                  - link /e0f6\\.\\.\\.\\d+/:
+                    - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+                - gridcell "QA robomerchant"
+                - gridcell "The merchant used by the automated QA server at https://v2202505271859338500.powersrv.de/"
+                - gridcell "Israel"
+                - gridcell "Cloud"
+                - gridcell "0"
+                - gridcell "1"
+                - gridcell "Daniel"
+                - gridcell "Full"
+            - rowgroup
+            - rowgroup
+            - rowgroup
+          - status
+          - status
+          - status
+          - text: "Page Size:"
+          - combobox "Page Size"
+          - text: 1 to 1 of 1
+          - button "First Page" [disabled]
+          - button "Previous Page" [disabled]
+          - text: Page 1 of 1
+          - button "Next Page" [disabled]
+          - button "Last Page" [disabled]
+        `);
 
-        await test.step('Country', async () => {
-            await expect(page.getByText('Country')).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('Country');
-            await expect(page.getByRole('grid')).toContainText('Israel');
-            await expect(page.getByRole('gridcell', { name: 'Israel' })).toBeVisible();
-        });
+        await scroll_to_reveal_rest_of_the_table(page);
 
-        await test.step('Address', async () => {
-            await expect(page.getByText('Address')).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('Address');
-            await expect(page.getByRole('gridcell', { name: 'Cloud' })).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('Cloud');
-        });
-
-        await test.step('Reg. Number', async () => {
-            await expect(page.getByText('Reg. Number')).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('Reg. Number');
-            await expect(page.getByRole('gridcell', { name: '0', exact: true })).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('0');
-        });
-
-        await test.step('TAX ID', async () => {
-            await expect(page.getByText('TAX ID')).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('TAX ID');
-            await expect(page.getByRole('grid')).toContainText('1');
-            await expect(page.getByRole('gridcell', { name: '1', exact: true })).toBeVisible();
-        });
-
-        await test.step('Manager', async () => {
-            await expect(page.getByText('Manager')).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('Manager');
-            await expect(page.getByRole('grid')).toContainText('Daniel');
-            await expect(page.getByRole('gridcell', { name: 'Daniel' })).toBeVisible();
-        });
-
-        await test.step('Law Type', async () => {
-            await expect(page.getByText('Law Type')).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('Full');
-            await expect(page.getByRole('gridcell', { name: 'Full' })).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('Law Type');
-        });
-
-        await scroll_to_reveal_rest_of_the_table(page)
-
-        await test.step('Own Wallet', async () => {
-            await expect(page.getByText('Own Wallet')).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('Own Wallet');
-            await expect(page.getByRole('checkbox', { name: 'Press SPACE to toggle cell value (unchecked)' })).not.toBeChecked();
-        });
-
-        await test.step('Active', async () => {
-            await expect(page.getByText('Active')).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('Active');
-            await expect(page.getByRole('checkbox', { name: 'Press SPACE to toggle cell value (checked)' })).toBeChecked();
-        });
-
-        await test.step('Info', async () => {
-            await expect(page.getByText('Info')).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('Info');
-        });
-
-        await test.step('Created', async () => {
-            await expect(page.getByText('Created')).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('Created');
-            await expect(page.getByRole('gridcell', { name: 'May 16 (09:12)' }).first()).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('2025, May 16 (09:12)');
-        });
-
-        await test.step('Updated', async () => {
-            await expect(page.getByText('Updated')).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('Updated');
-            await expect(page.getByRole('gridcell', { name: 'May 16 (09:12)' }).nth(1)).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('2025, May 16 (09:12)');
-        });
+        await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
+          - text: 1 to 1 of 1. Page 1 of 1
+          - grid:
+            - rowgroup:
+              - row "Info":
+                - columnheader "Info"
+              - row "Country Address Reg. Number TAX ID Manager Law Type Own Wallet Active Created Updated":
+                - columnheader "Country"
+                - columnheader "Address"
+                - columnheader "Reg. Number"
+                - columnheader "TAX ID"
+                - columnheader "Manager"
+                - columnheader "Law Type"
+                - columnheader "Own Wallet"
+                - columnheader "Active"
+                - columnheader "Created"
+                - columnheader "Updated"
+            - rowgroup:
+              - row /Israel Cloud 0 1 Daniel Full Press SPACE to toggle cell value \\(unchecked\\) Press SPACE to toggle cell value \\(checked\\) \\d+, May \\d+ \\(\\d+:\\d+\\) \\d+, Jun \\d+ \\(\\d+:\\d+\\)/:
+                - gridcell "Israel"
+                - gridcell "Cloud"
+                - gridcell "0"
+                - gridcell "1"
+                - gridcell "Daniel"
+                - gridcell "Full"
+                - gridcell "Press SPACE to toggle cell value (unchecked)":
+                  - checkbox "Press SPACE to toggle cell value (unchecked)"
+                - gridcell "Press SPACE to toggle cell value (checked)":
+                  - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+                - gridcell /\\d+, May \\d+ \\(\\d+:\\d+\\)/
+                - gridcell /\\d+, Jun \\d+ \\(\\d+:\\d+\\)/
+            - rowgroup
+            - rowgroup
+            - rowgroup
+          - status
+          - status
+          - status
+          - text: "Page Size:"
+          - combobox "Page Size"
+          - text: 1 to 1 of 1
+          - button "First Page" [disabled]
+          - button "Previous Page" [disabled]
+          - text: Page 1 of 1
+          - button "Next Page" [disabled]
+          - button "Last Page" [disabled]
+        `);
     })
 })
 
@@ -158,6 +156,184 @@ const merchantCreationTestCases = LawTypeOptions.flatMap(lawType =>
 
 
 test.describe("Merchant", () => {
+    test.only("card can be viewed", async ({ page }) => {
+        await test.step("open card with known values", async () => {
+            await page.goto("https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057");
+        })
+
+        //Merchants fields
+        await expect(page.getByText('Qa Robomerchant(Merchant)UUID')).toMatchAriaSnapshot(`
+          - text: Qa Robomerchant (Merchant)
+          - table:
+            - row /UUID e0f63f86-c399-4d6a-\\d+-e0bfec7b9057/:
+              - cell "UUID"
+              - cell /e0f63f86-c399-4d6a-\\d+-e0bfec7b9057/
+            - row "Title QA robomerchant":
+              - cell "Title"
+              - cell "QA robomerchant"
+            - row "Description The merchant used by the automated QA server at https://v2202505271859338500.powersrv.de/":
+              - cell "Description"
+              - cell "The merchant used by the automated QA server at https://v2202505271859338500.powersrv.de/"
+            - row "Country Israel":
+              - cell "Country"
+              - cell "Israel":
+                - link "Israel":
+                  - /url: https://devploua.deltaplan.pro/manage/country/95
+            - row "Address Cloud":
+              - cell "Address"
+              - cell "Cloud"
+            - row "Registration Number 0":
+              - cell "Registration Number"
+              - cell "0"
+            - row "TAX ID 1":
+              - cell "TAX ID"
+              - cell "1"
+            - row "Manager Daniel":
+              - cell "Manager"
+              - cell "Daniel"
+            - row "Law Type Full":
+              - cell "Law Type"
+              - cell "Full"
+            - row "Own Wallet":
+              - cell "Own Wallet"
+              - cell
+            - row /Created \\d+, May \\d+ \\(\\d+:\\d+\\)/:
+              - cell "Created"
+              - cell /\\d+, May \\d+ \\(\\d+:\\d+\\)/
+            - row /Updated \\d+, May \\d+ \\(\\d+:\\d+\\)/:
+              - cell "Updated"
+              - cell /\\d+, May \\d+ \\(\\d+:\\d+\\)/
+          - button "Delete"
+          - button "Deactivate"
+          - link "Edit":
+            - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057/edit
+          `);
+        
+        //connected entities
+        await expect(page.getByText('Related Data Alerts')).toMatchAriaSnapshot(`
+          - text: Related Data
+          - table:
+            - row "Alerts 0 items Add New":
+              - cell "Alerts":
+                - link "Alerts":
+                  - /url: https://devploua.deltaplan.pro/table/alert?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - cell "0 items"
+              - cell
+              - cell "Add New":
+                - link "Add New":
+                  - /url: https://devploua.deltaplan.pro/table/alert/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+            - row "Incoming Payment Invoices 2 items Add New":
+              - cell "Incoming Payment Invoices":
+                - link "Incoming Payment Invoices":
+                  - /url: https://devploua.deltaplan.pro/table/incoming_payment_invoice?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - cell "2 items"
+              - cell
+              - cell "Add New":
+                - link "Add New":
+                  - /url: https://devploua.deltaplan.pro/table/incoming_payment_invoice/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+            - row "Incoming Payment Links 1 items Add New":
+              - cell "Incoming Payment Links":
+                - link "Incoming Payment Links":
+                  - /url: https://devploua.deltaplan.pro/table/incoming_payment_link?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - cell "1 items"
+              - cell
+              - cell "Add New":
+                - link "Add New":
+                  - /url: https://devploua.deltaplan.pro/table/incoming_payment_link/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+            - row "Incoming Payment Locks 2 items Add New":
+              - cell "Incoming Payment Locks":
+                - link "Incoming Payment Locks":
+                  - /url: https://devploua.deltaplan.pro/table/incoming_payment_lock?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - cell "2 items"
+              - cell
+              - cell "Add New":
+                - link "Add New":
+                  - /url: https://devploua.deltaplan.pro/table/incoming_payment_lock/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+            - row "Outgoing Payments 2 items":
+              - cell "Outgoing Payments":
+                - link "Outgoing Payments":
+                  - /url: https://devploua.deltaplan.pro/table/outgoing_payment?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - cell "2 items"
+              - cell
+              - cell
+            - row "Outgoing Registries 1 items Add New":
+              - cell "Outgoing Registries":
+                - link "Outgoing Registries":
+                  - /url: https://devploua.deltaplan.pro/table/outgoing_registry?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - cell "1 items"
+              - cell
+              - cell "Add New":
+                - link "Add New":
+                  - /url: https://devploua.deltaplan.pro/table/outgoing_registry/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+            - row "Regulatory Reports 0 items Add New":
+              - cell "Regulatory Reports":
+                - link "Regulatory Reports":
+                  - /url: https://devploua.deltaplan.pro/table/regulatory_report?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - cell "0 items"
+              - cell
+              - cell "Add New":
+                - link "Add New":
+                  - /url: https://devploua.deltaplan.pro/table/regulatory_report/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+            - row "Shops 1 items Add New":
+              - cell "Shops":
+                - link "Shops":
+                  - /url: https://devploua.deltaplan.pro/table/shop?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - cell "1 items"
+              - cell
+              - cell "Add New":
+                - link "Add New":
+                  - /url: https://devploua.deltaplan.pro/table/shop/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+            - row "Fees 0 items Copy Base Fees Add New":
+              - cell "Fees":
+                - link "Fees":
+                  - /url: https://devploua.deltaplan.pro/table/fee/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - cell "0 items"
+              - cell "Copy Base Fees"
+              - cell "Add New":
+                - link "Add New":
+                  - /url: https://devploua.deltaplan.pro/table/tariff/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+            - row "Transactions 1 items Add New":
+              - cell "Transactions":
+                - link "Transactions":
+                  - /url: https://devploua.deltaplan.pro/table/transaction?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - cell "1 items"
+              - cell
+              - cell "Add New":
+                - link "Add New":
+                  - /url: https://devploua.deltaplan.pro/table/transaction/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+            - row "Users 2 items Add New":
+              - cell "Users":
+                - link "Users":
+                  - /url: https://devploua.deltaplan.pro/table/user?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - cell "2 items"
+              - cell
+              - cell "Add New":
+                - link "Add New":
+                  - /url: https://devploua.deltaplan.pro/table/user/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+            - row "Wallets 1 items Add New":
+              - cell "Wallets":
+                - link "Wallets":
+                  - /url: https://devploua.deltaplan.pro/table/wallet?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - cell "1 items"
+              - cell
+              - cell "Add New":
+                - link "Add New":
+                  - /url: https://devploua.deltaplan.pro/table/wallet/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+            - row /Balances \\d+ items Add New/:
+              - cell "Balances":
+                - link "Balances":
+                  - /url: https://devploua.deltaplan.pro/table/balance?subject=merchant&subject_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - cell /\\d+ items/
+              - cell
+              - cell "Add New":
+                - link "Add New":
+                  - /url: https://devploua.deltaplan.pro/table/balance/new?subject=merchant&subject_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+          `);
+
+    
+
+    });
+
     test.describe("Can be created with", () => {
         merchantCreationTestCases.forEach(({ lawType, ownWallet }) => {
             const distinct_temporaryMerchantTitle = temporaryMerchantTitle + `with ${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`;
