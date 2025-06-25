@@ -17,9 +17,9 @@ const merchant_parameters = {
     "is_active": 0, 
 }
 
-test.describe("Core API can do merchant", () => {
+test.describe("Core API can", () => {
 
-    test('creation', async ({ page }) => {
+    test('do merchant creation', async ({ page }) => {
         const response = await create_merchant(page, merchant_parameters);
         const status = response.ok();
         expect(status).toBeTruthy();
@@ -30,18 +30,20 @@ test.describe("Core API can do merchant", () => {
         await delete_merchant(page, uuid);
     });
 
-    test('deletion', async ({page})=>{
+    test('do merchant deletion', async ({page})=>{
         const uuid = await create_merchant_and_get_uuid(page, merchant_parameters);
         expect(await does_merchant_exist(page, uuid)).toBeTruthy();
         const deletion_response = await delete_merchant(page, uuid);
         expect(deletion_response.ok()).toBeTruthy();
         expect(await does_merchant_exist(page, uuid)).not.toBeTruthy();
     });
-    test('confirmation of existence', async ({ page }) => {
+    test('confirm merchant existance', async ({ page }) => {
         const nonesenseUUID = 'this-uuid-should-not-get-a-merchant';
         expect(await does_merchant_exist(page, nonesenseUUID)).toBeFalsy();
         const QARoboMerchantUUID = 'e0f63f86-c399-4d6a-8506-e0bfec7b9057';
         expect(await does_merchant_exist(page, QARoboMerchantUUID)).toBeTruthy();//actual existing merchant
+        expect(await does_merchant_exist(page, '')).toBe(false);
+
     });
     test('get one merchant by title', async ({page})=>{
         const QARoboMerchantUUID = 'e0f63f86-c399-4d6a-8506-e0bfec7b9057';
@@ -51,26 +53,41 @@ test.describe("Core API can do merchant", () => {
     });
 
     test('delete all merchants by title', async ({page})=>{
-        const sameTitle = 'Group title';
-        await delete_all_merchants_with_title(page, sameTitle);
-        expect(await does_merchant_with_title_exist(page, sameTitle)).toBe(false);
-        
+        test.slow();
+        const sameTitle = 'Group title for mass delete test';
         const groupParameters = {
             ...merchant_parameters,
             'title':sameTitle
         };
-        const first = await create_merchant_and_get_uuid(page, groupParameters);
-        const second = await create_merchant_and_get_uuid(page, groupParameters);
-        const third = await create_merchant_and_get_uuid(page, groupParameters);
-        expect(await does_merchant_exist(page, first)).toBe(true);
-        expect(await does_merchant_exist(page, second)).toBe(true);
-        expect(await does_merchant_exist(page, third)).toBe(true);
-        expect(await does_merchant_with_title_exist(page, sameTitle)).toBe(true);
-        await delete_all_merchants_with_title(page, sameTitle);
-        expect(await does_merchant_exist(page, first)).toBe(false);
-        expect(await does_merchant_exist(page, second)).toBe(false);
-        expect(await does_merchant_exist(page, third)).toBe(false);
-        expect(await does_merchant_with_title_exist(page, sameTitle)).toBe(false);
+        let first = '', second = '', third = '';
+
+        await test.step("Setup", async ()=>{
+            await test.step("remove all previously created merchants with the test title", async ()=>{
+                await delete_all_merchants_with_title(page, sameTitle);
+                expect(await does_merchant_with_title_exist(page, sameTitle)).toBe(false);
+            })
+            await test.step("create the three merchants", async ()=>{
+                first = await create_merchant_and_get_uuid(page, groupParameters);
+                second = await create_merchant_and_get_uuid(page, groupParameters);
+                third = await create_merchant_and_get_uuid(page, groupParameters);
+            })
+        })
+        expect(first).not.toBe('');
+        await test.step("confirm merchants exist", async ()=>{
+            expect(await does_merchant_exist(page, first)).toBe(true);
+            expect(await does_merchant_exist(page, second)).toBe(true);
+            expect(await does_merchant_exist(page, third)).toBe(true);
+            expect(await does_merchant_with_title_exist(page, sameTitle)).toBe(true);
+        })
+        await test.step("delete them all", async ()=>{
+            await delete_all_merchants_with_title(page, sameTitle);
+        })
+        await test.step("confirm the same merchants don't exist anymore", async ()=>{
+            expect(await does_merchant_exist(page, first)).toBe(false);
+            expect(await does_merchant_exist(page, second)).toBe(false);
+            expect(await does_merchant_exist(page, third)).toBe(false);
+            expect(await does_merchant_with_title_exist(page, sameTitle)).toBe(false);
+        })
     });
 
     // test("update", async ({page})=>{

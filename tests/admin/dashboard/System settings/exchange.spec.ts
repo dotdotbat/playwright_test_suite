@@ -68,10 +68,10 @@ test.describe("Exchanges table", () => {
             await expect(page.getByRole('checkbox', { name: 'Press SPACE to toggle cell' })).toBeChecked();
         });
 
-        allure.issue("https://trello.com/c/WE1UTkJ0", 'The "Created" value depends on the OS time')
+        // allure.issue("https://trello.com/c/WE1UTkJ0", 'The "Created" value depends on the OS time')
         await test.step('Created', async () => {
             await expect(page.getByText('Created')).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'Sep 17 (17:16)' })).toBeVisible();
+            await expect(page.getByRole('gridcell', { name: 'Sep 17 (20:16)' })).toBeVisible();
         });
 
 

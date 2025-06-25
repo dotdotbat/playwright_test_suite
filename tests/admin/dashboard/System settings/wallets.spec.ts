@@ -58,7 +58,7 @@ test.describe("Wallets table", ()=>{
         
         await test.step('Use type',async () => {
             await expect(page.getByText('Use type')).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'merchant_payout' })).toBeVisible();
+            await expect(page.getByRole('gridcell', { name: 'Merchant Payout' })).toBeVisible();
         });
         
         await test.step('Moderation',async () => {

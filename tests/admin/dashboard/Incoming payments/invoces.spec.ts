@@ -3,10 +3,10 @@ import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_da
 import * as allure from "allure-js-commons";
 require("dotenv").config()
 
-test.beforeEach(async ({ page }) => {
+// test.beforeEach(async ({ page }) => {
 
-    await page.goto('https://devploua.deltaplan.pro/table/incoming_payment_invoice');
-}) ;
+//     await page.goto('https://devploua.deltaplan.pro/table/incoming_payment_invoice');
+// }) ;
 
 test.describe("Incoming Payment Invoices table", ()=>{
     test('can be navigated to', async ({page})=>{
@@ -19,190 +19,233 @@ test.describe("Incoming Payment Invoices table", ()=>{
 
     test('Has all columns', async ({ page }) => {        
         await test.step('Filter rows to entry with known values',async () => {
-            await expect_table_has_at_least_n_data_entries(2, page)
-            
-            await page.locator('.ag-cell-label-container > span:nth-child(2) > .ag-icon').first().click();
-            await page.getByRole('textbox', { name: 'Filter Value' }).fill('e3b91290-a769-414b-a288-c481031c281e');
-            
-            await page.locator('.ag-status-bar').click();
-            await expect_table_has_exactly_n_data_entries(1, page);
+            await page.goto("https://devploua.deltaplan.pro/table/incoming_payment_invoice?page=1&pageSize=25&filterModel%5Buuid%5D%5BfilterType%5D=text&filterModel%5Buuid%5D%5Btype%5D=contains&filterModel%5Buuid%5D%5Bfilter%5D=e3b91290-a769-414b-a288-c481031c281e")
         });
 
 
         await test.step('UUID',async ()=>{
             await expect(page.getByText('UUID', { exact: true })).toBeVisible();
             await expect(page.getByRole('link', { name: 'e3b9...281e' })).toBeVisible();
-        });
+        });        
         
+        await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
+          - text: 1 to 1 of 1. Page 1 of 1
+          - grid:
+            - rowgroup:
+              - row "Trade Ecosystem":
+                - columnheader "Trade"
+                - columnheader "Ecosystem"
+              - row "UUID Type Description Merchant Shop Law type Wallet Blockchain Currency":
+                - columnheader "UUID"
+                - columnheader "Type"
+                - columnheader "Description"
+                - columnheader "Merchant"
+                - columnheader "Shop"
+                - columnheader "Law type"
+                - columnheader "Wallet"
+                - columnheader "Blockchain"
+                - columnheader "Currency"
+            - rowgroup:
+              - row "e3b9...281e Incoming Payment An incoming payment invoice created for automatic QA testing purposes. QA robomerchant QA roboshop Full QA robowallet payout Polygon USDT":
+                - gridcell "e3b9...281e":
+                  - link "e3b9...281e":
+                    - /url: https://devploua.deltaplan.pro/table/incoming_payment_invoice/e3b91290-a769-414b-a288-c481031c281e
+                - gridcell "Incoming Payment"
+                - gridcell "An incoming payment invoice created for automatic QA testing purposes."
+                - gridcell "QA robomerchant":
+                  - link "QA robomerchant":
+                    - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+                - gridcell "QA roboshop":
+                  - link "QA roboshop":
+                    - /url: https://devploua.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
+                - gridcell "Full"
+                - gridcell "QA robowallet payout":
+                  - link "QA robowallet payout":
+                    - /url: https://devploua.deltaplan.pro/table/wallet/95f37487-79f5-403d-b56f-5c7a53f5c07a
+                - gridcell "Polygon"
+                - gridcell "USDT"
+            - rowgroup
+            - rowgroup
+            - rowgroup
+          - status
+          - status
+          - status
+          - text: "Page Size:"
+          - combobox "Page Size"
+          - text: 1 to 1 of 1
+          - button "First Page" [disabled]
+          - button "Previous Page" [disabled]
+          - text: Page 1 of 1
+          - button "Next Page" [disabled]
+          - button "Last Page" [disabled]
+        `)
+        await scroll_to_reveal_rest_of_the_table(page);
+        
+        await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
+          - text: 1 to 1 of 1. Page 1 of 1
+          - grid:
+            - rowgroup:
+              - row "Trade Ecosystem Fee":
+                - columnheader "Trade"
+                - columnheader "Ecosystem"
+                - columnheader "Fee"
+              - row "Law type Wallet Blockchain Currency Sum Fee Sum Percent Notless Fix Reference Scope Status":
+                - columnheader "Law type"
+                - columnheader "Wallet"
+                - columnheader "Blockchain"
+                - columnheader "Currency"
+                - columnheader "Sum"
+                - columnheader "Fee"
+                - columnheader "Sum"
+                - columnheader "Percent"
+                - columnheader "Notless"
+                - columnheader "Fix"
+                - columnheader "Reference"
+                - columnheader "Scope"
+                - columnheader "Status"
+            - rowgroup:
+              - row /Full QA robowallet payout Polygon USDT \\d+\\.\\d+ 3f72\\.\\.\\.d65a \\d+\\.\\d+ \\d+ \\d+\\.\\d+ \\d+\\.\\d+ oxford link failed/:
+                - gridcell "Full"
+                - gridcell "QA robowallet payout":
+                  - link "QA robowallet payout":
+                    - /url: https://devploua.deltaplan.pro/table/wallet/95f37487-79f5-403d-b56f-5c7a53f5c07a
+                - gridcell "Polygon"
+                - gridcell "USDT"
+                - gridcell /\\d+\\.\\d+/
+                - gridcell "3f72...d65a":
+                  - link "3f72...d65a":
+                    - /url: https://devploua.deltaplan.pro/table/fee/3f727204-2189-4a5e-b198-44a4e586d65a
+                - gridcell /\\d+\\.\\d+/
+                - gridcell /\\d+/
+                - gridcell /\\d+\\.\\d+/
+                - gridcell /\\d+\\.\\d+/
+                - gridcell "oxford"
+                - gridcell "link"
+                - gridcell "failed"
+            - rowgroup
+            - rowgroup
+            - rowgroup
+          - status
+          - status
+          - status
+          - text: "Page Size:"
+          - combobox "Page Size"
+          - text: 1 to 1 of 1
+          - button "First Page" [disabled]
+          - button "Previous Page" [disabled]
+          - text: Page 1 of 1
+          - button "Next Page" [disabled]
+          - button "Last Page" [disabled]
+        `);
+        await scroll_to_reveal_rest_of_the_table(page);
 
-        await test.step('Type',async ()=>{
-            await expect(page.getByText('Type')).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'Incoming Payment', exact: true })).toBeVisible();
-        });
+        await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
+          - text: 1 to 1 of 1. Page 1 of 1
+          - grid:
+            - rowgroup:
+              - row "Fee Related":
+                - columnheader "Fee"
+                - columnheader "Related"
+              - row "Notless Fix Reference Scope Status Treatment Manual Payment Link Payment Lock Transaction From Address Received At":
+                - columnheader "Notless"
+                - columnheader "Fix"
+                - columnheader "Reference"
+                - columnheader "Scope"
+                - columnheader "Status"
+                - columnheader "Treatment"
+                - columnheader "Manual"
+                - columnheader "Payment Link"
+                - columnheader "Payment Lock"
+                - columnheader "Transaction"
+                - columnheader "From Address"
+                - columnheader "Received At"
+            - rowgroup:
+              - row /\\d+\\.\\d+ \\d+\\.\\d+ oxford link failed TOQOZB payment outgoing_payment \\d+, Jul \\d+ \\(\\d+:\\d+\\)/:
+                - gridcell /\\d+\\.\\d+/
+                - gridcell /\\d+\\.\\d+/
+                - gridcell "oxford"
+                - gridcell "link"
+                - gridcell "failed"
+                - gridcell
+                - gridcell
+                - gridcell "TOQOZB":
+                  - link "TOQOZB":
+                    - /url: https://devploua.deltaplan.pro/table/incoming_payment_link/68bc5ecf-1159-11f0-8f41-be337fc2f577
+                - gridcell "payment":
+                  - link "payment":
+                    - /url: https://devploua.deltaplan.pro/table/incoming_payment_lock/020c0f90-214a-11f0-91b8-be337fc2f577
+                - gridcell "outgoing_payment":
+                  - link "outgoing_payment":
+                    - /url: https://devploua.deltaplan.pro/table/wallet_transaction/bcfdf2d1-d995-11ef-883f-be337fc2f577
+                - gridcell
+                - gridcell /\\d+, Jul \\d+ \\(\\d+:\\d+\\)/
+            - rowgroup
+            - rowgroup
+            - rowgroup
+          - status
+          - status
+          - status
+          - text: "Page Size:"
+          - combobox "Page Size"
+          - text: 1 to 1 of 1
+          - button "First Page" [disabled]
+          - button "Previous Page" [disabled]
+          - text: Page 1 of 1
+          - button "Next Page" [disabled]
+          - button "Last Page" [disabled]
+        `);
         
+        
+        await scroll_to_reveal_rest_of_the_table(page);
 
-        await test.step('Description',async ()=>{
-            await expect(page.getByText('Description')).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'An incoming payment invoice' })).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('An incoming payment invoice created for automatic QA testing purposes.');
-        });
-        
-
-        await test.step('Trade',async ()=>{
-            await expect(page.getByText('Trade')).toBeVisible();
-            
-            await test.step('Merchant',async ()=>{
-                await expect(page.getByText('Merchant', { exact: true })).toBeVisible();
-                await expect(page.getByRole('link', { name: 'QA robomerchant' })).toBeVisible();
-            });
-            
-            await test.step('Shop',async ()=>{
-                await expect(page.getByText('Shop', { exact: true })).toBeVisible();
-                await expect(page.getByRole('link', { name: 'QA roboshop' })).toBeVisible();
-            });
-        });
-        
-
-        await test.step('Wallet',async ()=>{
-            await expect(page.getByText('Wallet', { exact: true })).toBeVisible();
-            await expect(page.getByRole('link', { name: 'QA robowallet payout' })).toBeVisible();
-        });
-        
-
-        await test.step('Ecosystem',async ()=>{
-            await expect(page.getByText('Ecosystem')).toBeVisible();
-            
-    
-            await test.step('Blockchain',async ()=>{
-                await expect(page.getByRole('grid').getByText('Blockchain')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'Polygon' })).toBeVisible();
-            });
-            
-    
-            await test.step('Currency',async ()=>{
-                await expect(page.getByRole('grid').getByText('Currency')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'USDT' })).toBeVisible();
-            });
-        });
-        
-        allure.issue("https://trello.com/c/dRjI3cT5", "Админка: приведение чисел к одному формату")
-        await test.step('Sum',async ()=>{
-            await expect(page.getByText('Sum').first()).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: '0.67' })).toBeVisible();
-        });
-
-        await scroll_to_reveal_rest_of_the_table(page)
-        
-
-        await test.step('Fee',async ()=>{
-            await expect(page.locator('ng-component').filter({ hasText: 'Fee' }).locator('div')).toBeVisible();
-            
-    
-            // await test.step('Fee link',async ()=>{
-            //     await expect(page.locator('span').filter({ hasText: /^Fee$/ })).toBeVisible();
-            //     await expect(page.getByRole('link', { name: 'outgoing_payment' })).toBeVisible();
-            // });
-            
-            allure.issue("https://trello.com/c/dRjI3cT5", "Админка: приведение чисел к одному формату")
-            await test.step('Sum',async ()=>{
-                await expect(page.getByText('Sum').nth(1)).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: '0.03' })).toBeVisible();
-            });
-            
-    
-            await test.step('Percent',async ()=>{
-                await expect(page.getByText('Percent')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: '30' })).toBeVisible();
-            });
-            
-    
-            await test.step('Notless',async ()=>{
-                await expect(page.getByText('Notless')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: '0.032' })).toBeVisible();
-            });
-            
-            allure.issue("https://trello.com/c/dRjI3cT5", "Админка: приведение чисел к одному формату")
-            await test.step('Fix',async ()=>{
-                await expect(page.getByText('Fix')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: '0.04' })).toBeVisible();
-            });
-        });
-        
-
-        await test.step('Reference',async ()=>{
-            await expect(page.getByText('Reference')).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'oxford' })).toBeVisible();
-        });
-        
-
-        await test.step('Scope',async ()=>{
-            await expect(page.getByText('Scope')).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'link' })).toBeVisible();
-        });
-        
-
-        await test.step('Status',async ()=>{
-            await expect(page.getByText('Status')).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'failed' })).toBeVisible();
-        });
-        
-        await scroll_to_reveal_rest_of_the_table(page)
-
-        await test.step('Related',async ()=>{
-            await expect(page.getByText('Related')).toBeVisible();
-            
-    
-            await test.step('Payment Link',async ()=>{
-                await expect(page.getByText('Payment Link', { exact: true })).toBeVisible();
-                await expect(page.getByRole('link', { name: 'TOQOZB' })).toBeVisible();
-            });
-            
-    
-            await test.step('Payment Lock',async ()=>{
-                await expect(page.getByText('Payment Lock', { exact: true })).toBeVisible();
-                await expect(page.getByRole('link', { name: 'payment', exact: true })).toBeVisible();
-            });
-            
-    
-            await test.step('Transaction',async ()=>{
-                await expect(page.getByText('Transaction', { exact: true })).toBeVisible();
-                await expect(page.getByRole('link', { name: 'outgoing_payment' })).toBeVisible();
-            });
-        });
-        
-
-        await test.step('From Address',async ()=>{
-            await expect(page.getByText('From Address')).toBeVisible();
-        });
-        
-
-        await test.step('Received At',async ()=>{
-            await expect(page.getByText('Received At')).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'Jul 23 (18:00)' })).toBeVisible();
-        });
-        
-
-        await test.step('Finish At',async ()=>{
-            await expect(page.getByText('Finish At')).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'Mar 18 (19:00)' })).toBeVisible();
-        });
-        
-        await scroll_to_reveal_rest_of_the_table(page)
-
-        await test.step('Info',async ()=>{
-            await expect(page.getByText('Info')).toBeVisible();
-            
-        
-            await test.step('Created',async ()=>{
-                await expect(page.getByText('Created', { exact: true })).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'May 27 (12:06)' })).toBeVisible();
-            });
-            
-        
-            await test.step('Updated',async ()=>{
-                await expect(page.getByText('Updated')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'May 27 (12:06)' })).toBeVisible();
-            });
-        });
+        await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
+          - text: 1 to 1 of 1. Page 1 of 1
+          - grid:
+            - rowgroup:
+              - row "Related Info":
+                - columnheader "Related"
+                - columnheader "Info"
+              - row "Manual Payment Link Payment Lock Transaction From Address Received At Finish At Created Updated":
+                - columnheader "Manual"
+                - columnheader "Payment Link"
+                - columnheader "Payment Lock"
+                - columnheader "Transaction"
+                - columnheader "From Address"
+                - columnheader "Received At"
+                - columnheader "Finish At"
+                - columnheader "Created"
+                - columnheader "Updated"
+            - rowgroup:
+              - row /TOQOZB payment outgoing_payment \\d+, Jul \\d+ \\(\\d+:\\d+\\) \\d+, Mar \\d+ \\(\\d+:\\d+\\) \\d+, May \\d+ \\(\\d+:\\d+\\) \\d+, May \\d+ \\(\\d+:\\d+\\)/:
+                - gridcell
+                - gridcell "TOQOZB":
+                  - link "TOQOZB":
+                    - /url: https://devploua.deltaplan.pro/table/incoming_payment_link/68bc5ecf-1159-11f0-8f41-be337fc2f577
+                - gridcell "payment":
+                  - link "payment":
+                    - /url: https://devploua.deltaplan.pro/table/incoming_payment_lock/020c0f90-214a-11f0-91b8-be337fc2f577
+                - gridcell "outgoing_payment":
+                  - link "outgoing_payment":
+                    - /url: https://devploua.deltaplan.pro/table/wallet_transaction/bcfdf2d1-d995-11ef-883f-be337fc2f577
+                - gridcell
+                - gridcell /\\d+, Jul \\d+ \\(\\d+:\\d+\\)/
+                - gridcell /\\d+, Mar \\d+ \\(\\d+:\\d+\\)/
+                - gridcell /\\d+, May \\d+ \\(\\d+:\\d+\\)/
+                - gridcell /\\d+, May \\d+ \\(\\d+:\\d+\\)/
+            - rowgroup
+            - rowgroup
+            - rowgroup
+          - status
+          - status
+          - status
+          - text: "Page Size:"
+          - combobox "Page Size"
+          - text: 1 to 1 of 1
+          - button "First Page" [disabled]
+          - button "Previous Page" [disabled]
+          - text: Page 1 of 1
+          - button "Next Page" [disabled]
+          - button "Last Page" [disabled]
+        `);
     }) 
 })

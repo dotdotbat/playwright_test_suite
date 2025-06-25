@@ -22,56 +22,57 @@ test.describe("Log table", ()=>{
 
     test('Has all columns', async ({ page }) => {        
         await test.step('Filter rows to entry with known values',async () => {
-            await expect_table_has_at_least_n_data_entries(2, page,1)
-
-            
-            await page.locator('span:nth-child(2) > .ag-icon').first().click();
-            await page.getByRole('spinbutton', { name: 'Filter Value' }).fill('109805');
-            
-            await page.locator('.ag-status-bar').click();
-            await expect_table_has_exactly_n_data_entries(1, page,1);
+            await page.goto("https://devploua.deltaplan.pro/table/log?page=1&pageSize=25&filterModel%5Bid%5D%5BfilterType%5D=number&filterModel%5Bid%5D%5Btype%5D=equals&filterModel%5Bid%5D%5Bfilter%5D=109805")
         });
         
         await test.step('Number',async () => {
             await expect(page.getByText('#', {exact:true})).toBeVisible();
             await expect(page.getByRole('link', { name: '109805' })).toBeVisible();
         });
-        
-        await test.step('Subject',async () => {
-            await expect(page.getByText('Subject', { exact: true })).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'admin', exact: true })).toBeVisible();
-        });
-        
-        await test.step('Subject ID',async () => {
-            await expect(page.getByText('Subject ID')).toBeVisible();
-            await expect(page.getByRole('link', { name: 'QA roboadmin' })).toBeVisible();
-        });
-        
-        await test.step('Action',async () => {
-            await expect(page.getByText('Action', { exact: true })).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'read' })).toBeVisible();
-        });
-        
-        await test.step('Object',async () => {
-            await expect(page.getByText('Object', { exact: true })).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'authorization' })).toBeVisible();
-        });
-        
-        await test.step('Object ID',async () => {
-            await expect(page.getByText('Object ID')).toBeVisible();
-            await expect(page.getByRole('link', { name: '0', exact: true })).toBeVisible();
-        });
-        
-        await test.step('Success',async () => {
-            await expect(page.getByText('Success')).toBeVisible();
-            await expect(page.getByRole('checkbox')).toBeChecked();
-            await expect(page.getByRole('checkbox')).toBeDisabled();
-        });
-        
-        await test.step('Created',async () => {
-            await expect(page.getByText('Created')).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'May 29 (10:05)' })).toBeVisible();
-        });
+        await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
+          - grid:
+            - rowgroup:
+              - row "# Subject Subject ID Action Object Object ID Success Created":
+                - columnheader "#"
+                - columnheader "Subject"
+                - columnheader "Subject ID"
+                - columnheader "Action"
+                - columnheader "Object"
+                - columnheader "Object ID"
+                - columnheader "Success"
+                - columnheader "Created"
+            - rowgroup:
+              - row /\\d+ admin QA roboadmin read authorization 0 checked \\d+, May \\d+ \\(\\d+:\\d+\\)/:
+                - gridcell /\\d+/:
+                  - link /\\d+/:
+                    - /url: https://devploua.deltaplan.pro/table/log/109805
+                - gridcell "admin"
+                - gridcell "QA roboadmin":
+                  - link "QA roboadmin":
+                    - /url: https://devploua.deltaplan.pro/table/admin/ae8cdc5f-030e-431e-8c6b-17ab7d84278c
+                - gridcell "read"
+                - gridcell "authorization"
+                - gridcell "0":
+                  - link "0":
+                    - /url: https://devploua.deltaplan.pro/table/authorization/0
+                - gridcell "checked":
+                  - checkbox "checked" [checked] [disabled]
+                - gridcell /\\d+, May \\d+ \\(\\d+:\\d+\\)/
+            - rowgroup
+            - rowgroup
+            - rowgroup
+          - status
+          - status
+          - status
+          - text: "Page Size:"
+          - combobox "Page Size"
+          - text: 1 to 1 of 1
+          - button "First Page" [disabled]
+          - button "Previous Page" [disabled]
+          - text: Page 1 of 1
+          - button "Next Page" [disabled]
+          - button "Last Page" [disabled]
+          `);
 
     }) 
 })

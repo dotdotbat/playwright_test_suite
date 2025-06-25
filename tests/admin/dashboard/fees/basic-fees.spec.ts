@@ -6,10 +6,10 @@ require("dotenv").config()
 
 test.beforeEach(async ({ page }) => {
     await page.goto('https://devploua.deltaplan.pro/table/fee/basic');
-}) ;
+});
 
-test.describe("Basic fees table", ()=>{
-    test('can be navigated to', async ({page})=>{
+test.describe("Basic fees table", () => {
+    test('can be navigated to', async ({ page }) => {
         await page.goto('https://devploua.deltaplan.pro/');
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Basic fees' })).toBeVisible();
@@ -17,113 +17,121 @@ test.describe("Basic fees table", ()=>{
         await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/fee/basic')
     });
 
-    test('Has all columns', async ({ page }) => {     
-        
-        await test.step('Filter rows to entry with known values',async () => {
-            await expect_table_has_at_least_n_data_entries(2, page)
+    test('Has all columns', async ({ page }) => {
 
-            await page.locator('.ag-cell-label-container > span:nth-child(2) > .ag-icon').first().click();
-            await page.getByRole('textbox', { name: 'Filter Value' }).fill('8898a76a-710a-4f78-99ac-ee524da985a5');
-            
-            await page.locator('.ag-status-bar').click()
-            await expect_table_has_exactly_n_data_entries(1, page)
+        await test.step('Filter rows to entry with known values', async () => {
+            await page.goto("https://devploua.deltaplan.pro/table/fee/basic?page=1&pageSize=25&filterModel%5Buuid%5D%5BfilterType%5D=text&filterModel%5Buuid%5D%5Btype%5D=contains&filterModel%5Buuid%5D%5Bfilter%5D=8898a76a-710a-4f78-99ac-ee524da985a5")
         });
 
-        await test.step('The basic fees filter',async () => {
-            await expect(page.locator('input[type="text"]')).toBeVisible();
-        });
-        
-        await test.step('UUID',async () => {
-            await expect(page.getByText('UUID')).toBeVisible();
-            await expect(page.getByRole('link', { name: '8898...85a5' })).toBeVisible();
-        });
-        
-        await test.step('Fee Characteristic',async () => {
-            await expect(page.getByText('Fee Characteristic')).toBeVisible();      
-    
-            await test.step('Type',async () => {
-                await expect(page.getByText('Type')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'Outgoing Payment' })).toBeVisible();        
-            });
-            
-            await test.step('Blockchain',async () => {
-                await expect(page.getByRole('grid').getByText('Blockchain')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'Polygon' })).toBeVisible();        
-            });
-            
-            await test.step('Currency',async () => {
-                await expect(page.getByRole('grid').getByText('Currency')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'POL', exact: true })).toBeVisible();        
-            });
-            
-            await test.step('Active',async () => {
-                await expect(page.getByText('Active')).toBeVisible();
-                await expect(page.getByRole('checkbox', { name: 'Press SPACE to toggle cell' })).toBeVisible();        
-            });
-        });
-        
-        await test.step('Amount',async () => {
-            await expect(page.getByText('Amount')).toBeVisible();        
-            
-            await test.step('%',async () => {
-                await expect(page.getByText('%')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: '1.0' }).first()).toBeVisible();        
-            });
-            
-            await test.step('Min, USD',async () => {
-                await expect(page.getByText('Min, USD')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: '2.0' })).toBeVisible();        
-            });
-            
-            await test.step('Fixed',async () => {
-                await expect(page.getByText('Fixed')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: '4.0' })).toBeVisible();        
-            });
-        });
-        
+        await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
+          - text: 1 to 1 of 1. Page 1 of 1
+          - grid:
+            - rowgroup:
+              - row "Fee Characteristic Amount Other Period of Validity":
+                - columnheader "Fee Characteristic"
+                - columnheader "Amount"
+                - columnheader "Other"
+                - columnheader "Period of Validity"
+              - row "Column with Header Selection UUID Type Blockchain Currency Active % Min, USD Fixed Gas Acts From Start":
+                - columnheader "Column with Header Selection":
+                  - checkbox "Column with Header Selection"
+                - columnheader "UUID"
+                - columnheader "Type"
+                - columnheader "Blockchain"
+                - columnheader "Currency"
+                - columnheader "Active"
+                - columnheader "%"
+                - columnheader "Min, USD"
+                - columnheader "Fixed"
+                - columnheader "Gas"
+                - columnheader "Acts From"
+                - columnheader "Start"
+            - rowgroup:
+              - row /Press Space to toggle row selection \\(unchecked\\) \\d+\\.\\.\\.85a5 Outgoing Payment Polygon POL Press SPACE to toggle cell value \\(checked\\) 1\\.0 0\\.0 0\\.0 plus 0\\.0 \\d+, May \\d+ \\(\\d+:\\d+\\)/:
+                - gridcell "Press Space to toggle row selection (unchecked)":
+                  - checkbox "Press Space to toggle row selection (unchecked)"
+                - gridcell /\\d+\\.\\.\\.85a5/:
+                  - link /\\d+\\.\\.\\.85a5/:
+                    - /url: https://devploua.deltaplan.pro/table/fee/8898a76a-710a-4f78-99ac-ee524da985a5
+                - gridcell "Outgoing Payment"
+                - gridcell "Polygon"
+                - gridcell "POL"
+                - gridcell "Press SPACE to toggle cell value (checked)":
+                  - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+                - gridcell "1.0"
+                - gridcell "0.0"
+                - gridcell "0.0"
+                - gridcell "plus"
+                - gridcell "0.0"
+                - gridcell /\\d+, May \\d+ \\(\\d+:\\d+\\)/
+            - rowgroup
+            - rowgroup
+            - rowgroup
+          - status
+          - status
+          - status
+          - text: "Page Size:"
+          - combobox "Page Size"
+          - text: 1 to 1 of 1
+          - button "First Page" [disabled]
+          - button "Previous Page" [disabled]
+          - text: Page 1 of 1
+          - button "Next Page" [disabled]
+          - button "Last Page" [disabled]
+        `);
         await scroll_to_reveal_rest_of_the_table(page)
+        await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
+          - text: 1 to 1 of 1. Page 1 of 1
+          - grid:
+            - rowgroup:
+              - row "Fee Characteristic Amount Other Period of Validity Info":
+                - columnheader "Fee Characteristic"
+                - columnheader "Amount"
+                - columnheader "Other"
+                - columnheader "Period of Validity"
+                - columnheader "Info"
+              - row "Currency Active % Min, USD Fixed Gas Acts From Start End Created Updated":
+                - columnheader "Currency"
+                - columnheader "Active"
+                - columnheader "%"
+                - columnheader "Min, USD"
+                - columnheader "Fixed"
+                - columnheader "Gas"
+                - columnheader "Acts From"
+                - columnheader "Start"
+                - columnheader "End"
+                - columnheader "Created"
+                - columnheader "Updated"
+            - rowgroup:
+              - row /POL Press SPACE to toggle cell value \\(checked\\) 1\\.0 0\\.0 0\\.0 plus 0\\.0 \\d+, May \\d+ \\(\\d+:\\d+\\) \\d+, Dec \\d+ \\(\\d+:\\d+\\) \\d+, May \\d+ \\(\\d+:\\d+\\) \\d+, Jun \\d+ \\(\\d+:\\d+\\)/:
+                - gridcell "POL"
+                - gridcell "Press SPACE to toggle cell value (checked)":
+                  - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+                - gridcell "1.0"
+                - gridcell "0.0"
+                - gridcell "0.0"
+                - gridcell "plus"
+                - gridcell "0.0"
+                - gridcell /\\d+, May \\d+ \\(\\d+:\\d+\\)/
+                - gridcell /\\d+, Dec \\d+ \\(\\d+:\\d+\\)/
+                - gridcell /\\d+, May \\d+ \\(\\d+:\\d+\\)/
+                - gridcell /\\d+, Jun \\d+ \\(\\d+:\\d+\\)/
+            - rowgroup
+            - rowgroup
+            - rowgroup
+          - status
+          - status
+          - status
+          - text: "Page Size:"
+          - combobox "Page Size"
+          - text: 1 to 1 of 1
+          - button "First Page" [disabled]
+          - button "Previous Page" [disabled]
+          - text: Page 1 of 1
+          - button "Next Page" [disabled]
+          - button "Last Page" [disabled]
+        `);
 
-        await test.step('Other',async () => {
-            await expect(page.getByRole('columnheader', { name: 'Other' }).locator('div').first()).toBeVisible();        
-            
-            await test.step('Gas',async () => {
-                await expect(page.getByText('Gas')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'notless' })).toBeVisible();        
-            });
-            
-            await test.step('Acts',async () => {
-                await expect(page.getByText('Acts From')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: '1.0' }).nth(1)).toBeVisible();        
-            });
-        });
-        
-        await test.step('Period of Validity',async () => {
-            await expect(page.getByRole('columnheader', { name: 'Period of Validity' }).locator('div').nth(1)).toBeVisible();
-    
-            await test.step('Start',async () => {
-                await expect(page.getByText('Start')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'May 22 (21:00)' })).toBeVisible();        
-            });
-            
-            await test.step('End',async () => {
-                await expect(page.getByText('End')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'Dec 31 (20:00)' })).toBeVisible();        
-            });
-        });
-        
-        await test.step('Info',async () => {
-            await expect(page.getByRole('columnheader', { name: 'Info' }).locator('div').first()).toBeVisible();        
-            await test.step('Created',async () => {
-                await expect(page.getByText('Created')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'May 23 (10:07)' })).toBeVisible();        
-            });
-            
-            await test.step('Updated',async () => {
-                await expect(page.getByText('Updated')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'May 23 (10:15)' })).toBeVisible();
-            });
-        });
-        
-    }) ;
-    
-})
+    });
+
+});

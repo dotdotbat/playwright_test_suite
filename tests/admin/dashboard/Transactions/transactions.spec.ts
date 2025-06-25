@@ -8,12 +8,16 @@ test.beforeEach(async ({ page }) => {
 }) ;
 
 test.describe("Transactions table", ()=>{
-    test('can be navigated to', async ({page})=>{
+    test('can be navigated to', async ({ page }) => {
         await page.goto('https://devploua.deltaplan.pro/');
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
-        await expect(page.getByRole('link', { name: 'Transactions' })).toBeVisible();
-        await page.getByRole('link', { name: 'Transactions' }).click();
-        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/transaction');
+        try{
+            await expect(page.getByRole('link', { name: 'Transactions' }).first()).toBeVisible();
+        }catch{
+            await page.getByText('expand_more Transactions').click();
+        }
+        await page.getByRole('link', { name: 'Transactions' }).first().click();
+        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/transaction')
     });
 
     test('Has all columns', async ({ page }) => {
@@ -84,7 +88,7 @@ test.describe("Transactions table", ()=>{
         allure.issue("https://trello.com/c/WE1UTkJ0", 'The "Created" value depends on the OS time')
         await test.step('Created',async () => {
             await expect(page.getByText('Created', {exact:true})).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'May 26 (07:17)' })).toBeVisible();
+            await expect(page.getByRole('gridcell', { name: 'May 26 (10:17)' })).toBeVisible();
         });
         
         

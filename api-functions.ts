@@ -15,6 +15,9 @@ export async function get_Bearer_token_from_context(context: BrowserContext) {
 
 
 export async function does_merchant_exist(page: Page, uuid: string) {
+    if(uuid == ''){
+        return false;
+    }
     const token = await get_Bearer_token_from_context(page.context());
     const res = await page.request.get(
         `https://devploua.deltaplan.pro/api/table/merchant/${uuid}`,
@@ -137,7 +140,7 @@ export async function does_merchant_with_title_exist(page: Page, title: string) 
 }
 
 export async function delete_all_merchants_with_title(page: Page, title: string) {
-    const reasonable_limit = 40
+    const reasonable_limit = 1111
     for (let i = 0; i < reasonable_limit; i++) {
         if (!(await does_merchant_with_title_exist(page, title))) {
             return
@@ -145,5 +148,4 @@ export async function delete_all_merchants_with_title(page: Page, title: string)
         const uuid = await get_first_merchant_by_title(page, title);
         await delete_merchant(page, uuid);
     }
-    expect(await does_merchant_with_title_exist(page,title)).toBe(false);
 }

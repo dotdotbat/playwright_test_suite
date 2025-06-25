@@ -24,17 +24,11 @@ test.describe("Blockchain table", ()=>{
 
     test('Has all columns', async ({ page }) => {        
         await test.step('Filter rows to entry with known values',async () => {
-            await expect_table_has_at_least_n_data_entries(2, page,1)
-            
-            await page.locator('div:nth-child(2) > .ag-header-cell-comp-wrapper > .ag-cell-label-container > span:nth-child(2) > .ag-icon').click();
-            await page.getByRole('textbox', { name: 'Filter Value' }).fill('Polygon');
-            
-            await page.locator('.ag-status-bar').click();
-            await expect_table_has_exactly_n_data_entries(1, page,1);
+            await page.goto("https://devploua.deltaplan.pro/table/blockchain?page=1&pageSize=25&filterModel%5Bid%5D%5BfilterType%5D=number&filterModel%5Bid%5D%5Btype%5D=equals&filterModel%5Bid%5D%5Bfilter%5D=8")
         });
 
         await test.step('Number',async ()=>{
-            await expect(page.getByText('#')).toBeVisible();
+            await expect(page.getByText('#', {exact:true})).toBeVisible();
             await expect(page.getByRole('link', { name: '8' })).toBeVisible();
         });
         
