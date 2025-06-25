@@ -25,7 +25,7 @@ test.describe("Navigation", () => {
   test('Top Up Balance', async ({ page }) => {
     await page.getByRole('link', { name: ' Top up balance' }).click();
     await expect(page.getByRole('heading')).toContainText('Top up balance');
-    await expect(page.getByRole('button', { name: 'Create inquiry' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Top up' })).toBeVisible();
   });
 
   test('Transactions Page', async ({ page }) => {
