@@ -74,7 +74,7 @@
         runTestsButton = document.getElementById('runTestsButton')
         function runTests() {
             runTestsButton.disabled = true;
-            output.value += '\n\nStarting tests...\n';
+            output.value += 'Starting tests...\n';
             const eventSource = new EventSource('/run-tests');
 
             eventSource.onmessage = (event) => {

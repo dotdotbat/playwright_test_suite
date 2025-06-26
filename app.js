@@ -69,10 +69,11 @@ let last_run_time = 0;
 
 
 app.get('/tests-status', (req, res)=> {
-    let when = "The last test run was " + moment(last_run_time).fromNow();
+    let when = "The last test run was"
     if(areTestsRunning){
-        when = "Tests started running " + moment(last_run_time).fromNow();
+        when = "Tests started running"
     }
+    when+=" " + moment(last_run_time).fromNow() + "\n\n";
     if (last_run_time == 0){
         when = ""
     }
