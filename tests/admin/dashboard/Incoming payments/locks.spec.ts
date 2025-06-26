@@ -35,12 +35,12 @@ test.describe("Incoming Payment Locks table", ()=>{
               - row "Trade Ecosystem":
                 - columnheader "Trade"
                 - columnheader "Ecosystem"
-              - row "UUID Type Merchant Shop Law type Wallet To Blockchain Currency Sum Reference":
+              - row "UUID Type Merchant Shop Law Type Wallet To Blockchain Currency Sum Reference":
                 - columnheader "UUID"
                 - columnheader "Type"
                 - columnheader "Merchant"
                 - columnheader "Shop"
-                - columnheader "Law type"
+                - columnheader "Law Type"
                 - columnheader "Wallet To"
                 - columnheader "Blockchain"
                 - columnheader "Currency"
