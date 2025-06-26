@@ -75,14 +75,14 @@ test.describe("Merchant", () => {
             - row /Created \\d+, May \\d+ \\(\\d+:\\d+\\)/:
               - cell "Created"
               - cell /\\d+, May \\d+ \\(\\d+:\\d+\\)/
-            - row /Updated \\d+, May \\d+ \\(\\d+:\\d+\\)/:
+            - row /Updated \\d+, Jun \\d+ \\(\\d+:\\d+\\)/:
               - cell "Updated"
-              - cell /\\d+, May \\d+ \\(\\d+:\\d+\\)/
+              - cell /\\d+, Jun \\d+ \\(\\d+:\\d+\\)/
           - button "Delete"
           - button "Deactivate"
           - link "Edit":
             - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057/edit
-          `);
+        `);
         
         //connected entities
         await expect(page.getByText('Related Data Alerts')).toMatchAriaSnapshot(`
@@ -203,7 +203,7 @@ test.describe("Merchant", () => {
               - cell "Add New":
                 - link "Add New":
                   - /url: https://devploua.deltaplan.pro/table/balance/new?subject=merchant&subject_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
-          `);
+        `);
 
     
 

@@ -33,18 +33,19 @@ test.describe("Outgoing Payments table", ()=>{
         });
         
         await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
+          - text: 1 to 1 of 1. Page 1 of 1
           - grid:
             - rowgroup:
               - row "Trade Ecosystem":
                 - columnheader "Trade"
                 - columnheader "Ecosystem"
-              - row "UUID Type Outgoing Registry Merchant Shop Law type Blockchain Currency Amount Fee":
+              - row "UUID Type Outgoing Registry Merchant Shop Law Type Blockchain Currency Amount Fee":
                 - columnheader "UUID"
                 - columnheader "Type"
                 - columnheader "Outgoing Registry"
                 - columnheader "Merchant"
                 - columnheader "Shop"
-                - columnheader "Law type"
+                - columnheader "Law Type"
                 - columnheader "Blockchain"
                 - columnheader "Currency"
                 - columnheader "Amount"
@@ -85,7 +86,7 @@ test.describe("Outgoing Payments table", ()=>{
           - text: Page 1 of 1
           - button "Next Page" [disabled]
           - button "Last Page" [disabled]
-          `);
+        `);
         
         await scroll_to_reveal_rest_of_the_table(page);
         await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
@@ -97,8 +98,8 @@ test.describe("Outgoing Payments table", ()=>{
                 - columnheader "Ecosystem"
                 - columnheader "Beneficiary"
                 - columnheader "Wallet"
-              - row "Law type Blockchain Currency Amount Fee Status Name Reference Address Country Address To Wallet From":
-                - columnheader "Law type"
+              - row "Law Type Blockchain Currency Amount Fee Status Name Reference Address Country Address To Wallet From":
+                - columnheader "Law Type"
                 - columnheader "Blockchain"
                 - columnheader "Currency"
                 - columnheader "Amount"

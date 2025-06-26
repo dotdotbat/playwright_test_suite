@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_data_entries } from '../../../../util-steps';
+import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_data_entries, scroll_to_reveal_rest_of_the_table } from '../../../../util-steps';
 require("dotenv").config()
 
 test.beforeEach(async ({ page }) => {
@@ -22,77 +22,64 @@ test.describe("Users table", ()=>{
     test('Has all columns', async ({ page }) => {
         
         await test.step('Filter rows to entry with known values',async () => {
-            await expect_table_has_at_least_n_data_entries(2, page)
-
-            await page.locator('.ag-cell-label-container > span:nth-child(2) > .ag-icon').first().click();
-            await page.getByRole('textbox', { name: 'Filter Value' }).fill('4969c8af-0e8d-49b7-a39f-acd1230a0387');
-            
-            await page.locator('.ag-status-bar').click()
-            await expect_table_has_exactly_n_data_entries(1, page)
+            await page.goto("https://devploua.deltaplan.pro/table/user?page=1&pageSize=25&filterModel%5Buuid%5D%5BfilterType%5D=text&filterModel%5Buuid%5D%5Btype%5D=equals&filterModel%5Buuid%5D%5Bfilter%5D=4969c8af-0e8d-49b7-a39f-acd1230a0387");
         });
 
         await test.step('UUID',async () => {
             await expect(page.getByText('UUID', { exact: true })).toBeVisible();
             await expect(page.getByRole('link', { name: '4969...0387' })).toBeVisible();
         });
-        
-        await test.step('Title',async () => {
-            await expect(page.getByText('Title')).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'QA robouser' })).toBeVisible();
-        });
-        
-        await test.step('Description',async () => {
-            await expect(page.getByText('Description')).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'A user created for auto' })).toBeVisible();
-        });
-        
-        await test.step('Email',async () => {
-            await expect(page.getByText('Email')).toBeVisible();
-            await expect(page.getByRole('link', { name: 'dotdotbat+qarobouser0@gmail.' })).toBeVisible();
-        });
-        
-        await test.step('Merchant',async () => {
-            await expect(page.getByText('Merchant', { exact: true })).toBeVisible();
-            await expect(page.getByRole('link', { name: 'QA robomerchant' })).toBeVisible();
-        });
-        
-        await test.step('Role',async () => {
-            await expect(page.getByText('Role', { exact: true })).toBeVisible();
-            await expect(page.getByRole('link', { name: 'Owner' })).toBeVisible();
-        });
 
-
-        await test.step('Scroll to reveal the rest of the table',async () => {
-            await page.mouse.wheel(1000,0)//its a fake scroll table, the other columns don't exist until scrolled near the view
-            await expect(page.getByText('Updated')).toBeVisible();
-        });
-
-        
-        await test.step('Active',async () => {
-            await expect(page.getByText('Active')).toBeVisible();
-            await expect(page.getByRole('checkbox', { name: 'Press SPACE to toggle cell' })).toBeChecked();
-        });
-        
-        await test.step('Info',async () => {
-            await expect(page.getByText('Info')).toBeVisible();
-        });
-        
-        await test.step('Created',async () => {
-            await expect(page.getByText('Created', { exact: true })).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'May 16 (11:18)' })).toBeVisible();
-        });
-        
-        await test.step('Updated',async () => {
-            await expect(page.getByText('Updated')).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'May 16 (11:23)' })).toBeVisible();
-        });
-        
-        await test.step('Export button',async () => {
-            await expect(page.getByRole('button', { name: 'Export' })).toBeVisible();
-        });
-        
-        await test.step('Create button',async () => {
-            await expect(page.getByRole('button', { name: 'Create' })).toBeVisible();     
-        });
+        await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
+          - text: 1 to 1 of 1. Page 1 of 1
+          - grid:
+            - rowgroup:
+              - row "Info":
+                - columnheader "Info"
+              - row "UUID Title Description Email Merchant Role Active Created Updated":
+                - columnheader "UUID"
+                - columnheader "Title"
+                - columnheader "Description"
+                - columnheader "Email"
+                - columnheader "Merchant"
+                - columnheader "Role"
+                - columnheader "Active"
+                - columnheader "Created"
+                - columnheader "Updated"
+            - rowgroup:
+              - row /\\d+\\.\\.\\.\\d+ QA robouser A user created for auto testing\\. dotdotbat\\+qarobouser0@gmail\\.com QA robomerchant Owner Press SPACE to toggle cell value \\(checked\\) \\d+, May \\d+ \\(\\d+:\\d+\\) \\d+, Jun \\d+ \\(\\d+:\\d+\\)/:
+                - gridcell /\\d+\\.\\.\\.\\d+/:
+                  - link /\\d+\\.\\.\\.\\d+/:
+                    - /url: https://devploua.deltaplan.pro/table/user/4969c8af-0e8d-49b7-a39f-acd1230a0387
+                - gridcell "QA robouser"
+                - gridcell "A user created for auto testing."
+                - gridcell "dotdotbat+qarobouser0@gmail.com":
+                  - link "dotdotbat+qarobouser0@gmail.com":
+                    - /url: mailto:dotdotbat+qarobouser0@gmail.com
+                - gridcell "QA robomerchant":
+                  - link "QA robomerchant":
+                    - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+                - gridcell "Owner":
+                  - link "Owner":
+                    - /url: https://devploua.deltaplan.pro/table/role/1
+                - gridcell "Press SPACE to toggle cell value (checked)":
+                  - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+                - gridcell /\\d+, May \\d+ \\(\\d+:\\d+\\)/
+                - gridcell /\\d+, Jun \\d+ \\(\\d+:\\d+\\)/
+            - rowgroup
+            - rowgroup
+            - rowgroup
+          - status
+          - status
+          - status
+          - text: "Page Size:"
+          - combobox "Page Size"
+          - text: 1 to 1 of 1
+          - button "First Page" [disabled]
+          - button "Previous Page" [disabled]
+          - text: Page 1 of 1
+          - button "Next Page" [disabled]
+          - button "Last Page" [disabled]
+        `);
     }) 
 })

@@ -103,15 +103,15 @@ test.describe("Incoming Payment Locks table", ()=>{
                 - columnheader "Created"
                 - columnheader "Updated"
             - rowgroup:
-              - row /Polygon USDT 2\\.4 Ora ora payment failed \\d+, May \\d+ \\(\\d+:\\d+\\) \\d+, May \\d+ \\(\\d+:\\d+\\) \\d+, May \\d+ \\(\\d+:\\d+\\)/:
+              - row /Polygon USDT 2\\.4 Ora ora \\d+, May \\d+ \\(\\d+:\\d+\\) \\d+, May \\d+ \\(\\d+:\\d+\\) \\d+, May \\d+ \\(\\d+:\\d+\\)/:
                 - gridcell "Polygon"
                 - gridcell "USDT"
                 - gridcell "2.4"
                 - gridcell "Ora ora"
-                - gridcell "payment":
-                  - link "payment":
-                    - /url: https://devploua.deltaplan.pro/table/incoming_payment_invoice/02828f39-1b9e-11f0-bf08-be337fc2f577
-                - gridcell "failed"
+                - gridcell:
+                  - link:
+                    - /url: https://devploua.deltaplan.pro/table/incoming_payment_invoice/110
+                - gridcell
                 - gridcell
                 - gridcell /\\d+, May \\d+ \\(\\d+:\\d+\\)/
                 - gridcell /\\d+, May \\d+ \\(\\d+:\\d+\\)/

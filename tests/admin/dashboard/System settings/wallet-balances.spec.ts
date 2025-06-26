@@ -33,18 +33,19 @@ test.describe("Wallet Balances table", ()=>{
         
 
         await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
+          - text: 1 to 1 of 1. Page 1 of 1
           - grid:
             - rowgroup:
               - row "Wallet Ecosystem":
                 - columnheader "Wallet"
                 - columnheader "Ecosystem"
-              - row "UUID Subject Wallet Wallet Address Law type Use type Blockchain Currency Sum Recounted":
+              - row "UUID Subject Wallet Address Law type Use Type Blockchain Currency Sum Recounted":
                 - columnheader "UUID"
                 - columnheader "Subject"
                 - columnheader "Wallet"
-                - columnheader "Wallet Address"
+                - columnheader "Address"
                 - columnheader "Law type"
-                - columnheader "Use type"
+                - columnheader "Use Type"
                 - columnheader "Blockchain"
                 - columnheader "Currency"
                 - columnheader "Sum"
@@ -82,60 +83,61 @@ test.describe("Wallet Balances table", ()=>{
           - text: Page 1 of 1
           - button "Next Page" [disabled]
           - button "Last Page" [disabled]
-          `);
+        `);
 
-          await scroll_to_reveal_rest_of_the_table(page);
+        await scroll_to_reveal_rest_of_the_table(page);
 
-          await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
-            - grid:
-              - rowgroup:
-                - row "Wallet Ecosystem":
-                  - columnheader "Wallet"
-                  - columnheader "Ecosystem"
-                - row "Wallet Wallet Address Law type Use type Blockchain Currency Sum Recounted Current Created":
-                  - columnheader "Wallet"
-                  - columnheader "Wallet Address"
-                  - columnheader "Law type"
-                  - columnheader "Use type"
-                  - columnheader "Blockchain"
-                  - columnheader "Currency"
-                  - columnheader "Sum"
-                  - columnheader "Recounted"
-                  - columnheader "Current"
-                  - columnheader "Created"
-              - rowgroup:
-                - row /TestEVM 0x359\\.\\.\\.FC1B7 Full System Hot Ethereum ETH \\d+\\.\\d+ unchecked unchecked \\d+, Jan \\d+ \\(\\d+:\\d+\\)/:
-                  - gridcell "TestEVM":
-                    - link "TestEVM":
-                      - /url: https://devploua.deltaplan.pro/table/wallet/402c9ea8-236a-4a9d-b8ce-b7e7c8b99e7f
-                  - gridcell "0x359...FC1B7":
-                    - link "0x359...FC1B7":
-                      - /url: https://etherscan.io/address/0x359D5c8cDA5fFB064502AaB477473BeE39eFC1B7
-                  - gridcell "Full"
-                  - gridcell "System Hot"
-                  - gridcell "Ethereum"
-                  - gridcell "ETH"
-                  - gridcell /\\d+\\.\\d+/
-                  - gridcell "unchecked":
-                    - checkbox "unchecked" [disabled]
-                  - gridcell "unchecked":
-                    - checkbox "unchecked" [disabled]
-                  - gridcell /\\d+, Jan \\d+ \\(\\d+:\\d+\\)/
-              - rowgroup
-              - rowgroup
-              - rowgroup
-            - status
-            - status
-            - status
-            - text: "Page Size:"
-            - combobox "Page Size"
-            - text: 1 to 1 of 1
-            - button "First Page" [disabled]
-            - button "Previous Page" [disabled]
-            - text: Page 1 of 1
-            - button "Next Page" [disabled]
-            - button "Last Page" [disabled]
-            `);
+        await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
+          - text: 1 to 1 of 1. Page 1 of 1
+          - grid:
+            - rowgroup:
+              - row "Wallet Ecosystem":
+                - columnheader "Wallet"
+                - columnheader "Ecosystem"
+              - row "Wallet Address Law type Use Type Blockchain Currency Sum Recounted Current Created":
+                - columnheader "Wallet"
+                - columnheader "Address"
+                - columnheader "Law type"
+                - columnheader "Use Type"
+                - columnheader "Blockchain"
+                - columnheader "Currency"
+                - columnheader "Sum"
+                - columnheader "Recounted"
+                - columnheader "Current"
+                - columnheader "Created"
+            - rowgroup:
+              - row /TestEVM 0x359\\.\\.\\.FC1B7 Full System Hot Ethereum ETH \\d+\\.\\d+ unchecked unchecked \\d+, Jan \\d+ \\(\\d+:\\d+\\)/:
+                - gridcell "TestEVM":
+                  - link "TestEVM":
+                    - /url: https://devploua.deltaplan.pro/table/wallet/402c9ea8-236a-4a9d-b8ce-b7e7c8b99e7f
+                - gridcell "0x359...FC1B7":
+                  - link "0x359...FC1B7":
+                    - /url: https://etherscan.io/address/0x359D5c8cDA5fFB064502AaB477473BeE39eFC1B7
+                - gridcell "Full"
+                - gridcell "System Hot"
+                - gridcell "Ethereum"
+                - gridcell "ETH"
+                - gridcell /\\d+\\.\\d+/
+                - gridcell "unchecked":
+                  - checkbox "unchecked" [disabled]
+                - gridcell "unchecked":
+                  - checkbox "unchecked" [disabled]
+                - gridcell /\\d+, Jan \\d+ \\(\\d+:\\d+\\)/
+            - rowgroup
+            - rowgroup
+            - rowgroup
+          - status
+          - status
+          - status
+          - text: "Page Size:"
+          - combobox "Page Size"
+          - text: 1 to 1 of 1
+          - button "First Page" [disabled]
+          - button "Previous Page" [disabled]
+          - text: Page 1 of 1
+          - button "Next Page" [disabled]
+          - button "Last Page" [disabled]
+        `);
             
             
     }) 
