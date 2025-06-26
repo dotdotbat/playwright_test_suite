@@ -1,18 +1,7 @@
-import { BrowserContext, Page } from "playwright";
+import { Page } from "playwright";
 import { expect } from "@playwright/test";
 
-export async function get_Bearer_token_from_context(context: BrowserContext) {
-    const storageState = await context.storageState();
-    const bearerTokenEntry = storageState.origins.find(
-        (originEntry) => originEntry.origin === "https://devploua.deltaplan.pro"
-    )?.localStorage.find((localStorageEntry) => localStorageEntry.name === "Bearer Token");
-
-    const bearerTokenValue = bearerTokenEntry?.value;
-
-    expect(bearerTokenValue).not.toBeUndefined();
-    return bearerTokenValue;
-}
-
+import { get_Bearer_token_from_context } from "../../../get_Bearer_token_from_context";
 
 export async function does_merchant_exist(page: Page, uuid: string) {
     if(uuid == ''){
@@ -44,23 +33,6 @@ interface MerchantParameters {
     token?: string;
 }
 
-export async function create_merchant(page: Page, merchant_parameters: MerchantParameters) {
-
-    let bearerToken = await get_Bearer_token_from_context(page.context());
-    bearerToken = String(bearerToken);
-    const parameters = {
-        ...merchant_parameters,
-        token: bearerToken
-    };
-    const response = await page.request.post(
-        `https://devploua.deltaplan.pro/api/table/merchant`,
-        {
-            params: parameters
-        }
-    );
-    return response;
-
-}
 
 
 export async function delete_merchant(page: Page, uuid: string) {
@@ -77,10 +49,21 @@ export async function delete_merchant(page: Page, uuid: string) {
     return response;
 }
 
-export async function create_merchant_and_get_uuid(page: Page, merchant_parameters: MerchantParameters) {
-    const response = await create_merchant(page, merchant_parameters);
+export async function create_merchant(page: Page, merchant_parameters: MerchantParameters) {
+    let bearerToken = await get_Bearer_token_from_context(page.context());
+    bearerToken = String(bearerToken);
+    const parameters = {
+        ...merchant_parameters,
+        token: bearerToken
+    };
+    const response = await page.request.post(
+        `https://devploua.deltaplan.pro/api/table/merchant`,
+        {
+            params: parameters
+        }
+    );
     const data = await response.json();
-    return String(data.id)
+    return String(data.id) //uuid
 }
 
 
@@ -148,4 +131,35 @@ export async function delete_all_merchants_with_title(page: Page, title: string)
         const uuid = await get_first_merchant_by_title(page, title);
         await delete_merchant(page, uuid);
     }
+}
+
+
+
+export async function is_merchant_active(page: Page, uuid: string) {
+    expect(uuid).not.toBe("");
+    const token = await get_Bearer_token_from_context(page.context());
+    const res = await page.request.get(
+        `https://devploua.deltaplan.pro/api/table/merchant/${uuid}`,
+        {
+            params: {
+                'token': String(token)
+            }
+        }
+    );
+    const data = await res.json();
+    return Boolean(data.entity.is_active);
+}
+export async function activate_merchant(page: Page, uuid: string, activate: boolean) {
+    let bearerToken = await get_Bearer_token_from_context(page.context());
+    bearerToken = String(bearerToken);
+    const response = await page.request.post(
+        `https://devploua.deltaplan.pro/api/table/merchant/${uuid}/activate`,
+        {
+            data: {
+                activate: activate,
+                token: bearerToken
+            }
+        }
+    );
+    return response;
 }

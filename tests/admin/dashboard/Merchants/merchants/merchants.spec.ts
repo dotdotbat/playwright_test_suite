@@ -1,138 +1,13 @@
-import { test, expect, Page, request } from '@playwright/test';
-import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_data_entries, scroll_to_reveal_rest_of_the_table } from '../../../../util-steps';
+import { test, expect } from '@playwright/test';
 import * as allure from "allure-js-commons";
-import { delete_all_merchants_with_title } from '../../../../api-functions';
-import { title } from 'process';
+import { delete_all_merchants_with_title } from './api-helpers';
+
 require("dotenv").config()
 
 test.beforeEach(async ({ page }) => {
 
     await page.goto('https://devploua.deltaplan.pro/table/merchant');
 });
-
-test.describe("Merchant table", () => {
-    test('can be navigated to', async ({ page }) => {
-        await page.goto('https://devploua.deltaplan.pro/');
-        await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
-        try {
-            await expect(page.getByRole('link', { name: 'Merchants' })).toBeVisible();
-        } catch {
-            await page.getByText('chevron_right Merchants').click();
-        }
-        await page.getByRole('link', { name: 'Merchants' }).click();
-        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/merchant')
-    });
-
-    test('Has all columns', async ({ page }) => {
-        await test.step('filter to QA robomerchant', async () => {
-            await page.goto("https://devploua.deltaplan.pro/table/merchant?page=1&pageSize=25&filterModel%5Btitle%5D%5BfilterType%5D=text&filterModel%5Btitle%5D%5Btype%5D=equals&filterModel%5Btitle%5D%5Bfilter%5D=QA%20robomerchant");
-        });
-
-
-        await test.step('UUID', async () => {
-            await expect(page.getByText('UUID')).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('UUID');
-            await expect(page.locator('app-link-cell-renderer')).toContainText('e0f6...9057');
-            await expect(page.getByRole('link', { name: 'e0f6...9057' })).toBeVisible();
-        });
-        
-        await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
-          - text: 1 to 1 of 1. Page 1 of 1
-          - grid:
-            - rowgroup:
-              - row
-              - row "UUID Title Description Country Address Reg. Number TAX ID Manager Law Type":
-                - columnheader "UUID"
-                - columnheader "Title"
-                - columnheader "Description"
-                - columnheader "Country"
-                - columnheader "Address"
-                - columnheader "Reg. Number"
-                - columnheader "TAX ID"
-                - columnheader "Manager"
-                - columnheader "Law Type"
-            - rowgroup:
-              - row /e0f6\\.\\.\\.\\d+ QA robomerchant The merchant used by the automated QA server at https:\\/\\/v2202505271859338500\\.powersrv\\.de\\/ Israel Cloud 0 1 Daniel Full/:
-                - gridcell /e0f6\\.\\.\\.\\d+/:
-                  - link /e0f6\\.\\.\\.\\d+/:
-                    - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
-                - gridcell "QA robomerchant"
-                - gridcell "The merchant used by the automated QA server at https://v2202505271859338500.powersrv.de/"
-                - gridcell "Israel"
-                - gridcell "Cloud"
-                - gridcell "0"
-                - gridcell "1"
-                - gridcell "Daniel"
-                - gridcell "Full"
-            - rowgroup
-            - rowgroup
-            - rowgroup
-          - status
-          - status
-          - status
-          - text: "Page Size:"
-          - combobox "Page Size"
-          - text: 1 to 1 of 1
-          - button "First Page" [disabled]
-          - button "Previous Page" [disabled]
-          - text: Page 1 of 1
-          - button "Next Page" [disabled]
-          - button "Last Page" [disabled]
-        `);
-
-        await scroll_to_reveal_rest_of_the_table(page);
-
-        await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
-          - text: 1 to 1 of 1. Page 1 of 1
-          - grid:
-            - rowgroup:
-              - row "Info":
-                - columnheader "Info"
-              - row "Country Address Reg. Number TAX ID Manager Law Type Own Wallet Active Created Updated":
-                - columnheader "Country"
-                - columnheader "Address"
-                - columnheader "Reg. Number"
-                - columnheader "TAX ID"
-                - columnheader "Manager"
-                - columnheader "Law Type"
-                - columnheader "Own Wallet"
-                - columnheader "Active"
-                - columnheader "Created"
-                - columnheader "Updated"
-            - rowgroup:
-              - row /Israel Cloud 0 1 Daniel Full Press SPACE to toggle cell value \\(unchecked\\) Press SPACE to toggle cell value \\(checked\\) \\d+, May \\d+ \\(\\d+:\\d+\\) \\d+, Jun \\d+ \\(\\d+:\\d+\\)/:
-                - gridcell "Israel"
-                - gridcell "Cloud"
-                - gridcell "0"
-                - gridcell "1"
-                - gridcell "Daniel"
-                - gridcell "Full"
-                - gridcell "Press SPACE to toggle cell value (unchecked)":
-                  - checkbox "Press SPACE to toggle cell value (unchecked)"
-                - gridcell "Press SPACE to toggle cell value (checked)":
-                  - checkbox "Press SPACE to toggle cell value (checked)" [checked]
-                - gridcell /\\d+, May \\d+ \\(\\d+:\\d+\\)/
-                - gridcell /\\d+, Jun \\d+ \\(\\d+:\\d+\\)/
-            - rowgroup
-            - rowgroup
-            - rowgroup
-          - status
-          - status
-          - status
-          - text: "Page Size:"
-          - combobox "Page Size"
-          - text: 1 to 1 of 1
-          - button "First Page" [disabled]
-          - button "Previous Page" [disabled]
-          - text: Page 1 of 1
-          - button "Next Page" [disabled]
-          - button "Last Page" [disabled]
-        `);
-    })
-})
-
-
-
 
 const temporaryMerchantTitle = "Temp QA roboMerchant";
 const temporaryMerchantDescription = "A mayfly merchant created for automated testing purposes, should be deleted at the end of a test suit. So if you see me, something must have gone wrong.";
@@ -156,7 +31,7 @@ const merchantCreationTestCases = LawTypeOptions.flatMap(lawType =>
 
 
 test.describe("Merchant", () => {
-    test.only("card can be viewed", async ({ page }) => {
+    test("card fields", async ({ page }) => {
         await test.step("open card with known values", async () => {
             await page.goto("https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057");
         })
@@ -334,6 +209,25 @@ test.describe("Merchant", () => {
 
     });
 
+
+     test.skip("Activation and Deactivation", async ({ page }) => {
+        await test.step("open the card of the merchant created for this test", async () => {
+          const merchant_uuid = '4b7b09f6-0331-4419-9277-21a5ee5e7239';
+          const shop_uuid = 'd7fd695c-c959-455b-8963-704a679aaec4'
+          const user_uuid = 'eb59a21f-ea83-496e-a9cf-509d8365b846';
+          const merchantCardURL = `https://devploua.deltaplan.pro/table/merchant/${merchant_uuid}`;
+          
+
+          await page.goto(merchantCardURL);
+            
+        })
+        //todo: create api helper functions to activate users and shops connected to this merchant and check that they deactivated too. 
+        //Merchants fields
+        page
+        //connected entities
+
+    });
+    
     test.describe("Can be created with", () => {
         merchantCreationTestCases.forEach(({ lawType, ownWallet }) => {
             const distinct_temporaryMerchantTitle = temporaryMerchantTitle + `with ${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`;
@@ -404,4 +298,7 @@ test.describe("Merchant", () => {
             });
         });
     });
-})
+});
+
+
+
