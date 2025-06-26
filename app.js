@@ -6,6 +6,7 @@ const app = express();
 const port = 3000;
 const basicAuth = require("express-basic-auth");
 const cron = require('node-cron');
+const moment = require("moment");
 
 app.use((req, res, next) => {
     console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
@@ -64,9 +65,21 @@ app.get('/', (req, res) => {
 let connections = [];
 let outputHistory = [];
 let areTestsRunning = false;
+let last_run_time = 0;
+
 
 app.get('/tests-status', (req, res)=> {
-    res.json({running:areTestsRunning});
+    let when = "The last test run was " + moment(last_run_time).fromNow();
+    if(areTestsRunning){
+        when = "Tests started running " + moment(last_run_time).fromNow();
+    }
+    if (last_run_time == 0){
+        when = ""
+    }
+    res.json({
+        running:areTestsRunning,
+        when:when
+    });
 });
 
 function sendEventToAll(data) {
@@ -111,6 +124,7 @@ function start_test_run(){
     }
 
     areTestsRunning = true;
+    last_run_time = Date.now()
 
     const testsRunTask = spawn('npx', ['playwright', 'test'], { 
         cwd: __dirname,

@@ -61,7 +61,10 @@
                 case 'TEST_COMPLETE':
                     return `\nTests completed with exit code ${data.code}\n`;
                 case 'REPORT_COMPLETE':
-                    return `TEST REPORT generated with exit code ${data.code} and IS READY TO BE VIEWED\n`;
+                    setTimeout(() => {
+                        viewReport();
+                    }, 10000);
+                    return `TEST REPORT generated with exit code ${data.code} and will be opened in 10 seconds\n`;
                 default://filtering out anything else
                     return '';
             }
@@ -71,14 +74,13 @@
         runTestsButton = document.getElementById('runTestsButton')
         function runTests() {
             runTestsButton.disabled = true;
-            output.value = 'Starting tests...\n';
+            output.value += '\n\nStarting tests...\n';
             const eventSource = new EventSource('/run-tests');
 
             eventSource.onmessage = (event) => {
                 const message = formatMessage(event);
                 if (message) {
                     output.value += message;
-                    console.log(isMouseOverOutputWindow(event))
                     if(document.activeElement !== output){
                         output.scrollTop = output.scrollHeight;  
                     }
@@ -99,9 +101,10 @@
             fetch('/tests-status')
                 .then(response => response.json())
                 .then(data => {
+                    output.value+=data.when;
                     if (data.running){
-                        runTests()//will connect to the already running tests session without starting a new one
-                    }
+                        runTests();//will connect to the already running tests session without starting a new one
+                    };
                 })
                 .catch(console.error)
         })
