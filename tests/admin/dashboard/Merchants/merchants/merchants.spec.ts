@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 import * as allure from "allure-js-commons";
-import { delete_all_merchants_with_title } from './api-helpers';
+import { create_merchant, delete_all_merchants_with_title, does_merchant_exist } from './api-helpers';
 
 require("dotenv").config()
 
 test.beforeEach(async ({ page }) => {
 
-    await page.goto('https://devploua.deltaplan.pro/table/merchant');
+  await page.goto('https://devploua.deltaplan.pro/table/merchant');
 });
 
 const temporaryMerchantTitle = "Temp QA roboMerchant";
@@ -23,21 +23,21 @@ const LawTypeOptions = ['Full', 'Partial'] //'Own', 'Card'];
 const OwnWalletOptions = [true, false];
 
 const merchantCreationTestCases = LawTypeOptions.flatMap(lawType =>
-    OwnWalletOptions.map(ownWallet => ({
-        lawType,
-        ownWallet,
-    }))
+  OwnWalletOptions.map(ownWallet => ({
+    lawType,
+    ownWallet,
+  }))
 );
 
 
 test.describe("Merchant", () => {
-    test("card fields", async ({ page }) => {
-        await test.step("open card with known values", async () => {
-            await page.goto("https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057");
-        })
+  test("card fields", async ({ page }) => {
+    await test.step("open card with known values", async () => {
+      await page.goto("https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057");
+    })
 
-        //Merchants fields
-        await expect(page.getByText('Qa Robomerchant(Merchant)UUID')).toMatchAriaSnapshot(`
+    //Merchants fields
+    await expect(page.getByText('Qa Robomerchant(Merchant)UUID')).toMatchAriaSnapshot(`
           - text: Qa Robomerchant (Merchant)
           - table:
             - row /UUID e0f63f86-c399-4d6a-\\d+-e0bfec7b9057/:
@@ -83,9 +83,9 @@ test.describe("Merchant", () => {
           - link "Edit":
             - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057/edit
         `);
-        
-        //connected entities
-        await expect(page.getByText('Related Data Alerts')).toMatchAriaSnapshot(`
+
+    //connected entities
+    await expect(page.getByText('Related Data Alerts')).toMatchAriaSnapshot(`
           - text: Related Data
           - table:
             - row "Alerts 0 items Add New":
@@ -205,99 +205,124 @@ test.describe("Merchant", () => {
                   - /url: https://devploua.deltaplan.pro/table/balance/new?subject=merchant&subject_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
         `);
 
-    
-
-    });
 
 
-     test.skip("Activation and Deactivation", async ({ page }) => {
-        await test.step("open the card of the merchant created for this test", async () => {
-          const merchant_uuid = '4b7b09f6-0331-4419-9277-21a5ee5e7239';
-          const shop_uuid = 'd7fd695c-c959-455b-8963-704a679aaec4'
-          const user_uuid = 'eb59a21f-ea83-496e-a9cf-509d8365b846';
-          const merchantCardURL = `https://devploua.deltaplan.pro/table/merchant/${merchant_uuid}`;
-          
-
-          await page.goto(merchantCardURL);
-            
-        })
-        //todo: create api helper functions to activate users and shops connected to this merchant and check that they deactivated too. 
-        //Merchants fields
-        page
-        //connected entities
-
-    });
-    
-    test.describe("Can be created with", () => {
-        merchantCreationTestCases.forEach(({ lawType, ownWallet }) => {
-            const distinct_temporaryMerchantTitle = temporaryMerchantTitle + `with ${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`;
-
-            test(`${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`, async ({ page }) => {
-                allure.parameter("Law type", lawType);
-                allure.parameter("Own Wallet", ownWallet.toString());
-                test.slow()
-                await delete_all_merchants_with_title(page, distinct_temporaryMerchantTitle)
-
-                await test.step('Click "Create" button', async () => {
-                    await page.getByRole('button', { name: 'Create' }).click();
-                });
-
-                await test.step('fill in details', async () => {
-                    await page.getByRole('textbox', { name: 'Title' }).fill(distinct_temporaryMerchantTitle);
-                    await page.getByRole('textbox', { name: 'Description' }).fill(temporaryMerchantDescription);
-                    await page.getByRole('combobox', { name: 'Country' }).click();
-                    await page.getByRole('option', { name: 'Cook Islands' }).click();
-
-                    await page.getByRole('textbox', { name: 'Address' }).fill(temporaryMerchantAddress);
-                    await page.getByRole('textbox', { name: 'Registration Number' }).fill(temporaryMerchantRegistrationNumber);
-                    await page.getByRole('textbox', { name: 'TAX ID' }).fill(temporaryMerchantTAXID);
-                    await page.getByRole('textbox', { name: 'Manager' }).fill(temporaryMerchantManager);
-
-                    await page.getByRole('combobox', { name: 'Law Type' }).click();
-                    await page.getByRole('option', { name: lawType }).click();
-
-                    await page.getByRole('switch', { name: 'Own Wallet' }).setChecked(ownWallet)
-
-                });
-
-                await test.step('click save button', async () => {
-                    await page.getByRole('button', { name: 'Save' }).click();
-                });
+  });
 
 
-                await test.step('Check entity card values', async () => {
-                    await expect(page.getByRole('cell', { name: 'UUID' })).toBeVisible();
-                    await expect(page.getByRole('cell', { name: 'Title', exact: true })).toBeVisible();
-                    await expect(page.locator('app-view-entity')).toContainText(distinct_temporaryMerchantTitle);
-                    await expect(page.getByRole('cell', { name: 'Description', exact: true })).toBeVisible();
-                    await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantDescription);
-                    await expect(page.getByRole('cell', { name: 'Country' })).toBeVisible();
-                    await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantCountry);
-                    await expect(page.getByRole('cell', { name: 'Address' })).toBeVisible();
-                    await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantAddress);
-                    await expect(page.getByRole('cell', { name: 'Registration Number' })).toBeVisible();
-                    await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantRegistrationNumber);
-                    await expect(page.getByRole('cell', { name: 'TAX ID' })).toBeVisible();
-                    await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantTAXID);
-                    await expect(page.getByRole('cell', { name: 'Manager' })).toBeVisible();
-                    await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantManager);
-                    await expect(page.getByRole('cell', { name: 'Law Type', exact: true })).toBeVisible();
-                    await expect(page.locator('app-view-entity')).toContainText(lawType);
-                    await expect(page.getByRole('cell', { name: 'Own Wallet', exact: true })).toBeVisible();
-                    const icontext = ownWallet ? 'done' : 'clear'
-                    await expect(page.locator('app-view-entity')).toContainText(icontext);
-                    //we are not gonna test for time values, as there isn't a nice way to do it.
-                    await expect(page.getByRole('cell', { name: 'Created', exact: true })).toBeVisible();
-                    await expect(page.getByRole('cell', { name: 'Updated', exact: true })).toBeVisible();
-                });
+  test.skip("Activation and Deactivation", async ({ page }) => {
+    await test.step("open the card of the merchant created for this test", async () => {
+      const merchant_uuid = '4b7b09f6-0331-4419-9277-21a5ee5e7239';
+      const shop_uuid = 'd7fd695c-c959-455b-8963-704a679aaec4'
+      const user_uuid = 'eb59a21f-ea83-496e-a9cf-509d8365b846';
+      const merchantCardURL = `https://devploua.deltaplan.pro/table/merchant/${merchant_uuid}`;
 
 
-                await test.step('delete the merchant', async () => {
-                    await delete_all_merchants_with_title(page, distinct_temporaryMerchantTitle);
-                });
-            });
+      await page.goto(merchantCardURL);
+
+    })
+    //todo: create api helper functions to activate users and shops connected to this merchant and check that they deactivated too. 
+    //Merchants fields
+    page
+    //connected entities
+
+  });
+
+  test.describe("Can be created with", () => {
+    merchantCreationTestCases.forEach(({ lawType, ownWallet }) => {
+      const distinct_temporaryMerchantTitle = temporaryMerchantTitle + `with ${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`;
+
+      test(`${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`, async ({ page }) => {
+        allure.parameter("Law type", lawType);
+        allure.parameter("Own Wallet", ownWallet.toString());
+        test.slow()
+        await delete_all_merchants_with_title(page, distinct_temporaryMerchantTitle)
+
+        await test.step('Click "Create" button', async () => {
+          await page.getByRole('button', { name: 'Create' }).click();
         });
+
+        await test.step('fill in details', async () => {
+          await page.getByRole('textbox', { name: 'Title' }).fill(distinct_temporaryMerchantTitle);
+          await page.getByRole('textbox', { name: 'Description' }).fill(temporaryMerchantDescription);
+          await page.getByRole('combobox', { name: 'Country' }).click();
+          await page.getByRole('option', { name: 'Cook Islands' }).click();
+
+          await page.getByRole('textbox', { name: 'Address' }).fill(temporaryMerchantAddress);
+          await page.getByRole('textbox', { name: 'Registration Number' }).fill(temporaryMerchantRegistrationNumber);
+          await page.getByRole('textbox', { name: 'TAX ID' }).fill(temporaryMerchantTAXID);
+          await page.getByRole('textbox', { name: 'Manager' }).fill(temporaryMerchantManager);
+
+          await page.getByRole('combobox', { name: 'Law Type' }).click();
+          await page.getByRole('option', { name: lawType }).click();
+
+          await page.getByRole('switch', { name: 'Own Wallet' }).setChecked(ownWallet)
+
+        });
+
+        await test.step('click save button', async () => {
+          await page.getByRole('button', { name: 'Save' }).click();
+        });
+
+
+        await test.step('Check entity card values', async () => {
+          await expect(page.getByRole('cell', { name: 'UUID' })).toBeVisible();
+          await expect(page.getByRole('cell', { name: 'Title', exact: true })).toBeVisible();
+          await expect(page.locator('app-view-entity')).toContainText(distinct_temporaryMerchantTitle);
+          await expect(page.getByRole('cell', { name: 'Description', exact: true })).toBeVisible();
+          await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantDescription);
+          await expect(page.getByRole('cell', { name: 'Country' })).toBeVisible();
+          await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantCountry);
+          await expect(page.getByRole('cell', { name: 'Address' })).toBeVisible();
+          await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantAddress);
+          await expect(page.getByRole('cell', { name: 'Registration Number' })).toBeVisible();
+          await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantRegistrationNumber);
+          await expect(page.getByRole('cell', { name: 'TAX ID' })).toBeVisible();
+          await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantTAXID);
+          await expect(page.getByRole('cell', { name: 'Manager' })).toBeVisible();
+          await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantManager);
+          await expect(page.getByRole('cell', { name: 'Law Type', exact: true })).toBeVisible();
+          await expect(page.locator('app-view-entity')).toContainText(lawType);
+          await expect(page.getByRole('cell', { name: 'Own Wallet', exact: true })).toBeVisible();
+          const icontext = ownWallet ? 'done' : 'clear'
+          await expect(page.locator('app-view-entity')).toContainText(icontext);
+          //we are not gonna test for time values, as there isn't a nice way to do it.
+          await expect(page.getByRole('cell', { name: 'Created', exact: true })).toBeVisible();
+          await expect(page.getByRole('cell', { name: 'Updated', exact: true })).toBeVisible();
+        });
+
+
+        await test.step('delete the merchant', async () => {
+          await delete_all_merchants_with_title(page, distinct_temporaryMerchantTitle);
+        });
+      });
     });
+  });
+
+  test("can be deleted", async ({ page }) => {
+    const test_title = "Doomed merchant created only to be deleted"
+    const merchant_parameters = {
+      "title": test_title,
+      "description": "created via the core API",
+      "country_id": 17,
+      "address": "Did you know",
+      "registration_number": "that the is_paying_from_own_wallet",
+      "sin": "doesn't accept booleans?",
+      "manager": "Well I did not",
+      "law_type": "card",
+      "is_paying_from_own_wallet": 1,
+      "is_active": 0,
+    };
+    const uuid = await create_merchant(page, merchant_parameters);
+    await page.goto(`https://devploua.deltaplan.pro/table/merchant/${uuid}`)
+    expect(await does_merchant_exist(page, uuid)).toBeTruthy();
+    page.once('dialog', dialog => {
+      console.log(`Dialog message: ${dialog.message()}`);
+      dialog.accept().catch(() => {});
+    });
+    await page.getByRole('button', { name: 'Delete' }).click();
+    expect(await does_merchant_exist(page, uuid)).toBeFalsy();
+  })
 });
 
 
