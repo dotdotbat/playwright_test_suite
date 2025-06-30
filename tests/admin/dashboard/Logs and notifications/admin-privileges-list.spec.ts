@@ -22,43 +22,53 @@ test.describe("Admin Rights table", ()=>{
 
     test('Has all columns', async ({ page }) => {        
         await test.step('Filter rows to entry with known values',async () => {
-            await expect_table_has_at_least_n_data_entries(2, page,1)
-
-            await page.locator('div:nth-child(2) > .ag-header-cell-comp-wrapper > .ag-cell-label-container > span:nth-child(2) > .ag-icon').click();
-            await page.getByRole('textbox', { name: 'Filter Value' }).fill('admin_privileges_list');
-            
-            await page.locator('.ag-status-bar').click();
-            await expect_table_has_exactly_n_data_entries(1, page,1);
+            await page.goto("https://devploua.deltaplan.pro/table/admin_privileges_list?page=1&pageSize=25&filterModel%5Btitle%5D%5BfilterType%5D=text&filterModel%5Btitle%5D%5Btype%5D=equals&filterModel%5Btitle%5D%5Bfilter%5D=admin_privileges_list");
         });
         
         await test.step('Number',async () => {
             await expect(page.getByText('#', { exact: true })).toBeVisible();
-            await expect(page.getByRole('link', { name: '2', exact:true })).toBeVisible();
+            await expect(page.getByRole('gridcell', { name: '2', exact: true }).getByRole('link')).toBeVisible();
         });
         
-        await test.step('Title',async () => {
-            await expect(page.getByText('Title', { exact: true })).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'admin_privileges_list' })).toBeVisible();
-        });
-            
-        await test.step('Description',async () => {
-            await expect(page.getByText('Description')).toBeVisible();
-            await expect(page.getByRole('gridcell').filter({ hasText: /^$/ })).toBeVisible();
-        });
+        await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
+          - text: 1 to 1 of 1. Page 1 of 1
+          - grid:
+            - rowgroup:
+              - row "# Title Description Readable Writeable Active":
+                - columnheader "#"
+                - columnheader "Title"
+                - columnheader "Description"
+                - columnheader "Readable"
+                - columnheader "Writeable"
+                - columnheader "Active"
+            - rowgroup:
+              - row "2 admin_privileges_list checked unchecked checked":
+                - gridcell "2":
+                  - link "2":
+                    - /url: https://devploua.deltaplan.pro/table/admin_privileges_list/2
+                - gridcell "admin_privileges_list"
+                - gridcell
+                - gridcell "checked":
+                  - checkbox "checked" [checked] [disabled]
+                - gridcell "unchecked":
+                  - checkbox "unchecked" [disabled]
+                - gridcell "checked":
+                  - checkbox "checked" [checked] [disabled]
+            - rowgroup
+            - rowgroup
+            - rowgroup
+          - status
+          - status
+          - status
+          - text: "Page Size:"
+          - combobox "Page Size"
+          - text: 1 to 1 of 1
+          - button "First Page" [disabled]
+          - button "Previous Page" [disabled]
+          - text: Page 1 of 1
+          - button "Next Page" [disabled]
+          - button "Last Page" [disabled]
+        `);
         
-        await test.step('Readable',async () => {
-            await expect(page.getByText('Readable')).toBeVisible();
-            await expect(page.getByRole('checkbox').first()).toBeChecked();
-        });
-        
-        await test.step('Writeable',async () => {
-            await expect(page.getByText('Writeable')).toBeVisible();
-            await expect(page.getByRole('checkbox').nth(1)).not.toBeChecked();
-        });
-        
-        await test.step('Active',async () => {
-            await expect(page.getByText('Active')).toBeVisible();
-            await expect(page.getByRole('checkbox').last()).toBeChecked();
-        });
     }) 
 })

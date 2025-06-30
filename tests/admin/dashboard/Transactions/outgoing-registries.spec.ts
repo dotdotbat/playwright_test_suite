@@ -22,13 +22,7 @@ test.describe("Outgoing Registeries table", ()=>{
         });
         
         await test.step('Filter rows to entry with known values',async () => {
-            await expect_table_has_at_least_n_data_entries(2, page)
-            
-            await page.locator('div:nth-child(2) > .ag-header-cell-comp-wrapper > .ag-cell-label-container > span:nth-child(2) > .ag-icon').click();
-            await page.getByRole('textbox', { name: 'Filter Value' }).fill('QA Roboregistery');
-            
-            await page.locator('.ag-status-bar').click()
-            await expect_table_has_exactly_n_data_entries(1, page)
+            await page.goto("https://devploua.deltaplan.pro/table/outgoing_registry?page=1&pageSize=25&filterModel%5Btitle%5D%5BfilterType%5D=text&filterModel%5Btitle%5D%5Btype%5D=equals&filterModel%5Btitle%5D%5Bfilter%5D=QA%20Roboregistery&sortModel%5B0%5D%5BcolId%5D=title&sortModel%5B0%5D%5Bsort%5D=desc");
         });
         
         
@@ -37,55 +31,62 @@ test.describe("Outgoing Registeries table", ()=>{
             await expect(page.getByRole('link', { name: '5c0b...6ace' })).toBeVisible();
         });
         
-        await test.step('Title',async ()=>{
-            await expect(page.getByText('Title',{exact:true})).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'QA Roboregistery' })).toBeVisible();
-        });
+        await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot(`
+          - text: 1 to 1 of 1. Page 1 of 1
+          - grid:
+            - rowgroup:
+              - row "Trade Info":
+                - columnheader "Trade"
+                - columnheader "Info"
+              - row "UUID Title Merchant Shop Law type Payments Strict Valid Created Updated":
+                - columnheader "UUID"
+                - columnheader "Title"
+                - columnheader "Merchant"
+                - columnheader "Shop"
+                - columnheader "Law type"
+                - columnheader "Payments"
+                - columnheader "Strict"
+                - columnheader "Valid"
+                - columnheader "Created"
+                - columnheader "Updated"
+            - rowgroup:
+              - row /5c0b\\.\\.\\.6ace QA Roboregistery QA robomerchant QA roboshop Full 2 Press SPACE to toggle cell value \\(unchecked\\) Press SPACE to toggle cell value \\(checked\\) \\d+, May \\d+ \\(\\d+:\\d+\\) \\d+, May \\d+ \\(\\d+:\\d+\\)/:
+                - gridcell "5c0b...6ace":
+                  - link "5c0b...6ace":
+                    - /url: https://devploua.deltaplan.pro/table/outgoing_registry/5c0b2827-7232-48f3-ac46-85ca7b096ace
+                - gridcell "QA Roboregistery"
+                - gridcell "QA robomerchant":
+                  - link "QA robomerchant":
+                    - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+                - gridcell "QA roboshop":
+                  - link "QA roboshop":
+                    - /url: https://devploua.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
+                - gridcell "Full"
+                - gridcell "2":
+                  - link "2":
+                    - /url: https://devploua.deltaplan.pro/table/outgoing_payment?filterModel%5Boutgoing_registry_id%5D%5BfilterType%5D=text&filterModel%5Boutgoing_registry_id%5D%5Btype%5D=equals&filterModel%5Boutgoing_registry_id%5D%5Bfilter%5D=5c0b2827-7232-48f3-ac46-85ca7b096ace
+                - gridcell "Press SPACE to toggle cell value (unchecked)":
+                  - checkbox "Press SPACE to toggle cell value (unchecked)"
+                - gridcell "Press SPACE to toggle cell value (checked)":
+                  - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+                - gridcell /\\d+, May \\d+ \\(\\d+:\\d+\\)/
+                - gridcell /\\d+, May \\d+ \\(\\d+:\\d+\\)/
+            - rowgroup
+            - rowgroup
+            - rowgroup
+          - status
+          - status
+          - status
+          - text: "Page Size:"
+          - combobox "Page Size"
+          - text: 1 to 1 of 1
+          - button "First Page" [disabled]
+          - button "Previous Page" [disabled]
+          - text: Page 1 of 1
+          - button "Next Page" [disabled]
+          - button "Last Page" [disabled]
+        `)
         
-        await test.step('Trade',async ()=>{
-            await expect(page.getByText('Trade')).toBeVisible();
-            
-            await test.step('Merchant',async ()=>{
-                await expect(page.getByText('Merchant', { exact: true })).toBeVisible();
-                await expect(page.getByRole('link', { name: 'QA robomerchant' })).toBeVisible();
-            });
-            
-            await test.step('Shop',async ()=>{
-                await expect(page.getByText('Shop', { exact: true })).toBeVisible();
-                await expect(page.getByRole('link', { name: 'QA roboshop' })).toBeVisible();
-            });
-        });
-        
-        await test.step('Payments',async ()=>{
-            await expect(page.getByText('Payments', { exact: true })).toBeVisible();
-            await expect(page.getByRole('link', { name: '2', exact:true })).toBeVisible();
-        });
-        
-        await test.step('Strict',async ()=>{
-            await expect(page.getByText('Strict')).toBeVisible();
-            await expect(page.getByRole('checkbox', { name: 'Press SPACE to toggle cell value (unchecked)' })).toBeVisible();
-            await expect(page.getByRole('checkbox', { name: 'Press SPACE to toggle cell value (unchecked)' })).not.toBeChecked();
-        });
-        
-        await test.step('Valid',async ()=>{
-            await expect(page.getByText('Valid')).toBeVisible();
-            await expect(page.getByRole('checkbox', { name: 'Press SPACE to toggle cell value (checked)' })).toBeVisible();
-            await expect(page.getByRole('checkbox', { name: 'Press SPACE to toggle cell value (checked)' })).toBeChecked();
-        });
-        
-        await test.step('Info',async ()=>{
-            await expect(page.getByText('Info')).toBeVisible();
-            
-            await test.step('Created',async ()=>{
-                await expect(page.getByText('Created')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'May 26 (05:39)' }).first()).toBeVisible();
-            });
-            
-            await test.step('Updated',async ()=>{
-                await expect(page.getByText('Updated')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'May 26 (05:39)' }).nth(1)).toBeVisible();
-            });
-        });
 
     }) 
 })
