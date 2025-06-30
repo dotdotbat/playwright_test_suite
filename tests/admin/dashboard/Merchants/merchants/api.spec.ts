@@ -1,6 +1,7 @@
 require("dotenv").config()
-import test, { expect } from 'playwright/test';
+import test, { expect, Browser } from 'playwright/test';
 import { create_merchant, does_merchant_exist, delete_merchant, get_first_merchant_by_title as get_uuid_of_first_merchant_by_title, delete_all_merchants_with_title, does_merchant_with_title_exist, is_merchant_active, activate_merchant } from './api-helpers';
+import { beforeEach } from 'node:test';
 
 const merchant_parameters = {
   "title": "api test",
@@ -14,6 +15,7 @@ const merchant_parameters = {
   "is_paying_from_own_wallet": 1,
   "is_active": 0,
 };
+
 test.describe("API", () => {
 
   test('creation', async ({ page }) => {
@@ -99,8 +101,3 @@ test.describe("API", () => {
  
 });
 
-test.afterAll("Merchant API tests teardown", async ({page})=> {
-  await page.goto("https://devploua.deltaplan.pro/table/merchant");
-  await expect(page).toHaveURL("https://devploua.deltaplan.pro/table/merchant");
-  await delete_all_merchants_with_title(page, merchant_parameters.title)
-})

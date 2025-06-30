@@ -74,6 +74,7 @@ export default defineConfig({
       testDir:"tests/admin/dashboard",
 
     },
+    {name:"swagger", testMatch:"swagger.spec.ts"},
 
   ],
 
