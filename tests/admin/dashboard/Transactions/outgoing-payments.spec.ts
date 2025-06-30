@@ -39,13 +39,13 @@ test.describe("Outgoing Payments table", ()=>{
               - row "Trade Ecosystem":
                 - columnheader "Trade"
                 - columnheader "Ecosystem"
-              - row "UUID Type Outgoing Registry Merchant Shop Law Type Blockchain Currency Amount Fee":
+              - row "UUID Type Outgoing Registry Merchant Shop Law type Blockchain Currency Amount Fee":
                 - columnheader "UUID"
                 - columnheader "Type"
                 - columnheader "Outgoing Registry"
                 - columnheader "Merchant"
                 - columnheader "Shop"
-                - columnheader "Law Type"
+                - columnheader "Law type"
                 - columnheader "Blockchain"
                 - columnheader "Currency"
                 - columnheader "Amount"
@@ -98,8 +98,8 @@ test.describe("Outgoing Payments table", ()=>{
                 - columnheader "Ecosystem"
                 - columnheader "Beneficiary"
                 - columnheader "Wallet"
-              - row "Law Type Blockchain Currency Amount Fee Status Name Reference Address Country Address To Wallet From":
-                - columnheader "Law Type"
+              - row "Law type Blockchain Currency Amount Fee Status Name Reference Address Country Address To Wallet From":
+                - columnheader "Law type"
                 - columnheader "Blockchain"
                 - columnheader "Currency"
                 - columnheader "Amount"

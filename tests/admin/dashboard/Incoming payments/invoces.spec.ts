@@ -35,13 +35,13 @@ test.describe("Incoming Payment Invoices table", ()=>{
               - row "Trade Ecosystem":
                 - columnheader "Trade"
                 - columnheader "Ecosystem"
-              - row "UUID Type Description Merchant Shop Law Type Wallet Blockchain Currency":
+              - row "UUID Type Description Merchant Shop Law type Wallet Blockchain Currency":
                 - columnheader "UUID"
                 - columnheader "Type"
                 - columnheader "Description"
                 - columnheader "Merchant"
                 - columnheader "Shop"
-                - columnheader "Law Type"
+                - columnheader "Law type"
                 - columnheader "Wallet"
                 - columnheader "Blockchain"
                 - columnheader "Currency"
@@ -89,8 +89,8 @@ test.describe("Incoming Payment Invoices table", ()=>{
                 - columnheader "Trade"
                 - columnheader "Ecosystem"
                 - columnheader "Fee"
-              - row "Law Type Wallet Blockchain Currency Sum Fee Sum Percent Notless Fix Reference Scope Status":
-                - columnheader "Law Type"
+              - row "Law type Wallet Blockchain Currency Sum Fee Sum Percent Notless Fix Reference Scope Status":
+                - columnheader "Law type"
                 - columnheader "Wallet"
                 - columnheader "Blockchain"
                 - columnheader "Currency"

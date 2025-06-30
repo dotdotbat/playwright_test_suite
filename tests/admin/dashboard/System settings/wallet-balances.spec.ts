@@ -39,13 +39,13 @@ test.describe("Wallet Balances table", ()=>{
               - row "Wallet Ecosystem":
                 - columnheader "Wallet"
                 - columnheader "Ecosystem"
-              - row "UUID Subject Wallet Address Law type Use Type Blockchain Currency Sum Recounted":
+              - row "UUID Subject Wallet Wallet Address Law type Use type Blockchain Currency Sum Recounted":
                 - columnheader "UUID"
                 - columnheader "Subject"
                 - columnheader "Wallet"
-                - columnheader "Address"
+                - columnheader "Wallet Address"
                 - columnheader "Law type"
-                - columnheader "Use Type"
+                - columnheader "Use type"
                 - columnheader "Blockchain"
                 - columnheader "Currency"
                 - columnheader "Sum"
@@ -94,11 +94,11 @@ test.describe("Wallet Balances table", ()=>{
               - row "Wallet Ecosystem":
                 - columnheader "Wallet"
                 - columnheader "Ecosystem"
-              - row "Wallet Address Law type Use Type Blockchain Currency Sum Recounted Current Created":
+              - row "Wallet Wallet Address Law type Use type Blockchain Currency Sum Recounted Current Created":
                 - columnheader "Wallet"
-                - columnheader "Address"
+                - columnheader "Wallet Address"
                 - columnheader "Law type"
-                - columnheader "Use Type"
+                - columnheader "Use type"
                 - columnheader "Blockchain"
                 - columnheader "Currency"
                 - columnheader "Sum"

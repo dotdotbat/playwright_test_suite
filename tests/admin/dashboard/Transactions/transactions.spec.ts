@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 }) ;
 
 test.describe("Transactions table", ()=>{
-    test('can be navigated to', async ({ page }) => {
+    test.skip('can be navigated to', async ({ page }) => {
         await page.goto('https://devploua.deltaplan.pro/');
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
         try{

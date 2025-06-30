@@ -96,10 +96,11 @@ test.describe("API", () => {
     await delete_merchant(page, uuid);
   });
 
-  // test("update", async ({page})=>{
-  //     const creation_response = await create_merchant(merchant_parameters);
-  //     const uuid = creation_response.entity.uuid;//or something 
-  //     const updated_merchant_parameters = {...merchant_parameters}
-  ////but actually change something 
-  // });
+ 
 });
+
+test.afterAll("Merchant API tests teardown", async ({page})=> {
+  await page.goto("https://devploua.deltaplan.pro/table/merchant");
+  await expect(page).toHaveURL("https://devploua.deltaplan.pro/table/merchant");
+  await delete_all_merchants_with_title(page, merchant_parameters.title)
+})
