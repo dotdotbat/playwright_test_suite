@@ -1,0 +1,41 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row
+    - row "UUID Title Description Country Address Reg. Number TAX ID Manager Law Type":
+      - columnheader "UUID"
+      - columnheader "Title"
+      - columnheader "Description"
+      - columnheader "Country"
+      - columnheader "Address"
+      - columnheader "Reg. Number"
+      - columnheader "TAX ID"
+      - columnheader "Manager"
+      - columnheader "Law Type"
+  - rowgroup:
+    - row /e0f6\.\.\.\d+ QA robomerchant The merchant used by the automated QA server at https:\/\/v2202505271859338500\.powersrv\.de\/ Israel Cloud 0 1 Daniel Full/:
+      - gridcell /e0f6\.\.\.\d+/:
+        - link /e0f6\.\.\.\d+/:
+          - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+      - gridcell "QA robomerchant"
+      - gridcell "The merchant used by the automated QA server at https://v2202505271859338500.powersrv.de/"
+      - gridcell "Israel"
+      - gridcell "Cloud"
+      - gridcell "0"
+      - gridcell "1"
+      - gridcell "Daniel"
+      - gridcell "Full"
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

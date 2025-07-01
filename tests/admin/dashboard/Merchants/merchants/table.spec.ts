@@ -14,7 +14,7 @@ test.describe("Merchant table", () => {
     await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/merchant');
   });
 
-  test('Has all columns', async ({ page }) => {
+  test.skip('Has all columns', async ({ page }) => {
     await test.step('filter to QA robomerchant', async () => {
       await page.goto("https://devploua.deltaplan.pro/table/merchant?page=1&pageSize=25&filterModel%5Btitle%5D%5BfilterType%5D=text&filterModel%5Btitle%5D%5Btype%5D=equals&filterModel%5Btitle%5D%5Bfilter%5D=QA%20robomerchant");
     });
