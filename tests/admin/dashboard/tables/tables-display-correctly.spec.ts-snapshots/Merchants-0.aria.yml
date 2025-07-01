@@ -2,13 +2,13 @@
 - grid:
   - rowgroup:
     - row
-    - row "UUID Title Description Country Address Reg. Number TAX ID Manager Law Type":
-      - columnheader "UUID"
+    - row "ID Title Dscription Country Address Reg. number TAX ID Manager Law Type":
+      - columnheader "ID"
       - columnheader "Title"
-      - columnheader "Description"
+      - columnheader "Dscription"
       - columnheader "Country"
       - columnheader "Address"
-      - columnheader "Reg. Number"
+      - columnheader "Reg. mumber"
       - columnheader "TAX ID"
       - columnheader "Manager"
       - columnheader "Law Type"
