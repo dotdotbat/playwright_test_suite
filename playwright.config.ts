@@ -1,8 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
 require("dotenv").config()
-
-
-
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -24,6 +21,8 @@ export default defineConfig({
   retries: 1,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
+  updateSnapshots: process.env.IS_SERVER ? "none" : 'changed',
+  updateSourceMethod:'3way',
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ["line"],
