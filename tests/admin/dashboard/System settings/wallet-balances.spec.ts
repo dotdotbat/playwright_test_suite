@@ -34,13 +34,13 @@ test.describe("Wallet Balances table", ()=>{
               - row "Wallet Ecosystem":
                 - columnheader "Wallet"
                 - columnheader "Ecosystem"
-              - row "UUID Subject Wallet Wallet Address Law type Use type Blockchain Currency Sum Recounted":
+              - row "UUID Subject Wallet Address Law type Use Type Blockchain Currency Sum Recounted":
                 - columnheader "UUID"
                 - columnheader "Subject"
                 - columnheader "Wallet"
-                - columnheader "Wallet Address"
+                - columnheader "Address"
                 - columnheader "Law type"
-                - columnheader "Use type"
+                - columnheader "Use Type"
                 - columnheader "Blockchain"
                 - columnheader "Currency"
                 - columnheader "Sum"
@@ -49,7 +49,7 @@ test.describe("Wallet Balances table", ()=>{
               - row /a5a8\\.\\.\\.f577 wallet_api TestEVM 0x359\\.\\.\\.FC1B7 Full System Hot Ethereum ETH \\d+\\.\\d+ unchecked/:
                 - gridcell "a5a8...f577":
                   - link "a5a8...f577":
-                    - /url: https://devploua.deltaplan.pro/table/wallet_balance/a5a86923-d995-11ef-883f-be337fc2f577
+                    - /url: https://devploua.deltaplan.pro/table/balance/a5a86923-d995-11ef-883f-be337fc2f577
                 - gridcell "wallet_api"
                 - gridcell "TestEVM":
                   - link "TestEVM":
@@ -89,11 +89,11 @@ test.describe("Wallet Balances table", ()=>{
               - row "Wallet Ecosystem":
                 - columnheader "Wallet"
                 - columnheader "Ecosystem"
-              - row "Wallet Wallet Address Law type Use type Blockchain Currency Sum Recounted Current Created":
+              - row "Wallet Address Law type Use Type Blockchain Currency Sum Recounted Current Created":
                 - columnheader "Wallet"
-                - columnheader "Wallet Address"
+                - columnheader "Address"
                 - columnheader "Law type"
-                - columnheader "Use type"
+                - columnheader "Use Type"
                 - columnheader "Blockchain"
                 - columnheader "Currency"
                 - columnheader "Sum"

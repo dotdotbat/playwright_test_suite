@@ -34,72 +34,72 @@ test.describe("Shop", () => {
 
     const shop_uuid = await get_first_shop_by_title(page, shop_title)
     await expect(page.getByText(shop_title + '(Shop)UUID')).toMatchAriaSnapshot(`
-          - text: Mayfly Qa Roboshop Created For A Creation Test (Shop)
-          - table:
-            - row "UUID ${shop_uuid}":
-              - cell "UUID"
-              - cell "${shop_uuid}"
-            - row "Title Mayfly QA roboshop created for a creation test":
-              - cell "Title"
-              - cell "Mayfly QA roboshop created for a creation test"
-            - row "Description This shop exists only a few moments and then should be deleted.":
-              - cell "Description"
-              - cell "This shop exists only a few moments and then should be deleted."
-            - row "Merchant QA robomerchant":
-              - cell "Merchant"
-              - cell "QA robomerchant":
-                - link "QA robomerchant":
-                  - /url: https://devploua.deltaplan.pro/manage/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
-            - row "URL https://hello.com":
-              - cell "URL"
-              - cell "https://hello.com":
-                - link "https://hello.com":
-                  - /url: https://hello.com
-            - row "Callback URL https://callback.com":
-              - cell "Callback URL"
-              - cell "https://callback.com":
-                - link "https://callback.com":
-                  - /url: https://callback.com
-            - row "Success URL https://success.com":
-              - cell "Success URL"
-              - cell "https://success.com":
-                - link "https://success.com":
-                  - /url: https://success.com
-            - row "Fail URL https://fail.com":
-              - cell "Fail URL"
-              - cell "https://fail.com":
-                - link "https://fail.com":
-                  - /url: https://fail.com
-            - row "Outgoing API Key outg********nput":
-              - cell "Outgoing API Key"
-              - cell "outg********nput"
-            - row "Incoming API Key inco********nput":
-              - cell "Incoming API Key"
-              - cell "inco********nput"
-            - row /Payment Amount Tolerance \\d+\\.\\d+/:
-              - cell "Payment Amount Tolerance"
-              - cell /\\d+\\.\\d+/
-            - row "General API Key gene********nput":
-              - cell "General API Key"
-              - cell "gene********nput"
-            - row "Moderation Pending":
-              - cell "Moderation"
-              - cell "Pending"
-            - row "Change moderation Set new Moderation status Pending":
-              - cell "Change moderation"
-              - cell "Set new Moderation status Pending":
-                - combobox "Set new Moderation status Pending"
-            - row /Created \\d+, Jun \\d+ \\(\\d+:\\d+\\)/:
-              - cell "Created"
-              - cell /\\d+, Jun \\d+ \\(\\d+:\\d+\\)/
-            - row /Updated \\d+, Jun \\d+ \\(\\d+:\\d+\\)/:
-              - cell "Updated"
-              - cell /\\d+, Jun \\d+ \\(\\d+:\\d+\\)/
-          - button "Delete"
-          - button "Deactivate"
-          - link "Edit":
-            - /url: https://devploua.deltaplan.pro/table/shop/${shop_uuid}/edit
-        `)
+      - text: Mayfly Qa Roboshop Created For A Creation Test (Shop)
+      - table:
+        - row "UUID ${shop_uuid}":
+          - cell "UUID"
+          - cell "${shop_uuid}"
+        - row "Title Mayfly QA roboshop created for a creation test":
+          - cell "Title"
+          - cell "Mayfly QA roboshop created for a creation test"
+        - row "Description This shop exists only a few moments and then should be deleted.":
+          - cell "Description"
+          - cell "This shop exists only a few moments and then should be deleted."
+        - row "Merchant QA robomerchant":
+          - cell "Merchant"
+          - cell "QA robomerchant":
+            - link "QA robomerchant":
+              - /url: https://devploua.deltaplan.pro/manage/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+        - row "URL https://hello.com":
+          - cell "URL"
+          - cell "https://hello.com":
+            - link "https://hello.com":
+              - /url: https://hello.com
+        - row "Callback URL https://callback.com":
+          - cell "Callback URL"
+          - cell "https://callback.com":
+            - link "https://callback.com":
+              - /url: https://callback.com
+        - row "Success URL https://success.com":
+          - cell "Success URL"
+          - cell "https://success.com":
+            - link "https://success.com":
+              - /url: https://success.com
+        - row "Fail URL https://fail.com":
+          - cell "Fail URL"
+          - cell "https://fail.com":
+            - link "https://fail.com":
+              - /url: https://fail.com
+        - row "Outgoing API Key outg********nput":
+          - cell "Outgoing API Key"
+          - cell "outg********nput"
+        - row "Incoming API Key inco********nput":
+          - cell "Incoming API Key"
+          - cell "inco********nput"
+        - row /Payment Amount Tolerance \\d+\\.\\d+/:
+          - cell "Payment Amount Tolerance"
+          - cell /\\d+\\.\\d+/
+        - row "General API Key gene********nput":
+          - cell "General API Key"
+          - cell "gene********nput"
+        - row "Moderation Pending":
+          - cell "Moderation"
+          - cell "Pending"
+        - row "Change moderation Set new Moderation status Pending":
+          - cell "Change moderation"
+          - cell "Set new Moderation status Pending":
+            - combobox "Set new Moderation status Pending"
+        - row /Created \\d+, Jul \\d+ \\(\\d+:\\d+\\)/:
+          - cell "Created"
+          - cell /\\d+, Jul \\d+ \\(\\d+:\\d+\\)/
+        - row /Updated \\d+, Jul \\d+ \\(\\d+:\\d+\\)/:
+          - cell "Updated"
+          - cell /\\d+, Jul \\d+ \\(\\d+:\\d+\\)/
+      - button "Delete"
+      - button "Deactivate"
+      - link "Edit":
+        - /url: https://devploua.deltaplan.pro/table/shop/${shop_uuid}/edit
+    `)
 
     expect(await does_shop_with_title_exist(page, shop_title)).toBeTruthy();
 
