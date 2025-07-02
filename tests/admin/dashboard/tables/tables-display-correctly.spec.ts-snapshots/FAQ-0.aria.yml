@@ -1,0 +1,45 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "Info":
+      - columnheader "Info"
+    - row "# Title Description URL Priority Language Law Type Active Created Updated":
+      - columnheader "#"
+      - columnheader "Title"
+      - columnheader "Description"
+      - columnheader "URL"
+      - columnheader "Priority"
+      - columnheader "Language"
+      - columnheader "Law Type"
+      - columnheader "Active"
+      - columnheader "Created"
+      - columnheader "Updated"
+  - rowgroup:
+    - row /1 What is DeltaPlan\? DeltaPlan is a service for creating outgoing and incoming payments in crypto currencies\. about 1 English All Press SPACE to toggle cell value \(checked\) \d+, Oct \d+ \(\d+:\d+\) \d+, Apr \d+ \(\d+:\d+\)/:
+      - gridcell "1":
+        - link "1":
+          - /url: https://devploua.deltaplan.pro/table/faq/1
+      - gridcell "What is DeltaPlan?"
+      - gridcell "DeltaPlan is a service for creating outgoing and incoming payments in crypto currencies."
+      - gridcell "about"
+      - gridcell "1"
+      - gridcell "English"
+      - gridcell "All"
+      - gridcell "Press SPACE to toggle cell value (checked)":
+        - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+      - gridcell /\d+, Oct \d+ \(\d+:\d+\)/
+      - gridcell /\d+, Apr \d+ \(\d+:\d+\)/
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

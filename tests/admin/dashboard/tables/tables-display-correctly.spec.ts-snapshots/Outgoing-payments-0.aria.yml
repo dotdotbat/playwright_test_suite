@@ -1,0 +1,53 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "Trade Ecosystem":
+      - columnheader "Trade"
+      - columnheader "Ecosystem"
+    - row "UUID Type Outgoing Registry Merchant Shop Law Type Blockchain Currency Amount Fee":
+      - columnheader "UUID"
+      - columnheader "Type"
+      - columnheader "Outgoing Registry"
+      - columnheader "Merchant"
+      - columnheader "Shop"
+      - columnheader "Law Type"
+      - columnheader "Blockchain"
+      - columnheader "Currency"
+      - columnheader "Amount"
+      - columnheader "Fee"
+  - rowgroup:
+    - row "73d3...9bce Outgoing Payment QA Roboregistery QA robomerchant QA roboshop Full Polygon USDT 2 withdrawal":
+      - gridcell "73d3...9bce":
+        - link "73d3...9bce":
+          - /url: https://devploua.deltaplan.pro/table/outgoing_payment/73d3a550-879b-4458-b250-af1591829bce
+      - gridcell "Outgoing Payment"
+      - gridcell "QA Roboregistery":
+        - link "QA Roboregistery":
+          - /url: https://devploua.deltaplan.pro/table/outgoing_registry/5c0b2827-7232-48f3-ac46-85ca7b096ace
+      - gridcell "QA robomerchant":
+        - link "QA robomerchant":
+          - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+      - gridcell "QA roboshop":
+        - link "QA roboshop":
+          - /url: https://devploua.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
+      - gridcell "Full"
+      - gridcell "Polygon"
+      - gridcell "USDT"
+      - gridcell "2"
+      - gridcell "withdrawal":
+        - link "withdrawal":
+          - /url: https://devploua.deltaplan.pro/table/tariff/037dac43-c42c-4282-87e1-d16750fc0377
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

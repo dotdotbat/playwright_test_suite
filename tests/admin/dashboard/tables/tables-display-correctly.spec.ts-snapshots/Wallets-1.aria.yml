@@ -1,0 +1,47 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "Info":
+      - columnheader "Info"
+    - row "Moderation Blockchain Merchant Shop IDs Address Incoming Priority Outgoing Priority Active Created Updated":
+      - columnheader "Moderation"
+      - columnheader "Blockchain"
+      - columnheader "Merchant"
+      - columnheader "Shop IDs"
+      - columnheader "Address"
+      - columnheader "Incoming Priority"
+      - columnheader "Outgoing Priority"
+      - columnheader "Active"
+      - columnheader "Created"
+      - columnheader "Updated"
+  - rowgroup:
+    - row /not_needed Polygon QA robomerchant somek\.\.\.dress 4 3 Press SPACE to toggle cell value \(checked\) \d+, May \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\)/:
+      - gridcell "not_needed"
+      - gridcell "Polygon"
+      - gridcell "QA robomerchant":
+        - link "QA robomerchant":
+          - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+      - gridcell
+      - gridcell "somek...dress":
+        - link "somek...dress":
+          - /url: https://polygonscan.com/address/somekindofaddress
+      - gridcell "4"
+      - gridcell "3"
+      - gridcell "Press SPACE to toggle cell value (checked)":
+        - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+      - gridcell /\d+, May \d+ \(\d+:\d+\)/
+      - gridcell /\d+, May \d+ \(\d+:\d+\)/
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

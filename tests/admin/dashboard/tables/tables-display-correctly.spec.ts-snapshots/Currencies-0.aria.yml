@@ -1,0 +1,33 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "# Title ISO Active Blockchains":
+      - columnheader "#"
+      - columnheader "Title"
+      - columnheader "ISO"
+      - columnheader "Active"
+      - columnheader "Blockchains"
+  - rowgroup:
+    - row "1 Tether USDT Press SPACE to toggle cell value (checked) USDT, USDC, NOT, ETH, CAD, BTC, TRX":
+      - gridcell "1":
+        - link "1":
+          - /url: https://devploua.deltaplan.pro/table/currency/1
+      - gridcell "Tether"
+      - gridcell "USDT"
+      - gridcell "Press SPACE to toggle cell value (checked)":
+        - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+      - gridcell "USDT, USDC, NOT, ETH, CAD, BTC, TRX"
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

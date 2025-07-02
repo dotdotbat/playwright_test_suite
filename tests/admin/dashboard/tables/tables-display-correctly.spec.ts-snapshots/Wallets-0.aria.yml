@@ -1,0 +1,43 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row
+    - row "UUID Title Description Law type Use type Moderation Blockchain Merchant Shop IDs":
+      - columnheader "UUID"
+      - columnheader "Title"
+      - columnheader "Description"
+      - columnheader "Law type"
+      - columnheader "Use type"
+      - columnheader "Moderation"
+      - columnheader "Blockchain"
+      - columnheader "Merchant"
+      - columnheader "Shop IDs"
+  - rowgroup:
+    - row "95f3...c07a QA robowallet payout A wallet created for automation QA purposes Full Merchant Payout not_needed Polygon QA robomerchant":
+      - gridcell "95f3...c07a":
+        - link "95f3...c07a":
+          - /url: https://devploua.deltaplan.pro/table/wallet/95f37487-79f5-403d-b56f-5c7a53f5c07a
+      - gridcell "QA robowallet payout"
+      - gridcell "A wallet created for automation QA purposes"
+      - gridcell "Full"
+      - gridcell "Merchant Payout"
+      - gridcell "not_needed"
+      - gridcell "Polygon"
+      - gridcell "QA robomerchant":
+        - link "QA robomerchant":
+          - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+      - gridcell
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

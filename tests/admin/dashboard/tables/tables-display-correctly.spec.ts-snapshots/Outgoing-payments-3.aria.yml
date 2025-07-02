@@ -1,0 +1,48 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "Wallet Fee Info":
+      - columnheader "Wallet"
+      - columnheader "Fee"
+      - columnheader "Info"
+    - row "Wallet From TX Sum Percent Notless Fix Reference Scope Start At Created Updated":
+      - columnheader "Wallet From"
+      - columnheader "TX"
+      - columnheader "Sum"
+      - columnheader "Percent"
+      - columnheader "Notless"
+      - columnheader "Fix"
+      - columnheader "Reference"
+      - columnheader "Scope"
+      - columnheader "Start At"
+      - columnheader "Created"
+      - columnheader "Updated"
+  - rowgroup:
+    - row /QA robowallet payout \d+\.\d+ 3 \d+\.\d+ \d+\.\d+ th@tstheproduct\.reference single \d+, May \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\)/:
+      - gridcell "QA robowallet payout":
+        - link "QA robowallet payout":
+          - /url: https://devploua.deltaplan.pro/table/wallet/95f37487-79f5-403d-b56f-5c7a53f5c07a
+      - gridcell
+      - gridcell /\d+\.\d+/
+      - gridcell "3"
+      - gridcell /\d+\.\d+/
+      - gridcell /\d+\.\d+/
+      - gridcell "th@tstheproduct.reference"
+      - gridcell "single"
+      - gridcell /\d+, May \d+ \(\d+:\d+\)/
+      - gridcell /\d+, May \d+ \(\d+:\d+\)/
+      - gridcell /\d+, May \d+ \(\d+:\d+\)/
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

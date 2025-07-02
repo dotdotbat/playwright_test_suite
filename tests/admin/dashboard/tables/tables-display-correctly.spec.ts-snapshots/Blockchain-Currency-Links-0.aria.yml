@@ -1,0 +1,44 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "# Blockchain Currency For Outgoing For Incoming Decimals Contract Address Native Active":
+      - columnheader "#"
+      - columnheader "Blockchain"
+      - columnheader "Currency"
+      - columnheader "For Outgoing"
+      - columnheader "For Incoming"
+      - columnheader "Decimals"
+      - columnheader "Contract Address"
+      - columnheader "Native"
+      - columnheader "Active"
+  - rowgroup:
+    - row /\d+ ETOZHECOIN \(Inactive\) USDT Press SPACE to toggle cell value \(unchecked\) Press SPACE to toggle cell value \(unchecked\) 1 https:\/\/Test_Shop_M\.com Press SPACE to toggle cell value \(unchecked\) Press SPACE to toggle cell value \(unchecked\)/:
+      - gridcell /\d+/:
+        - link /\d+/:
+          - /url: https://devploua.deltaplan.pro/table/blockchain_currency_link/23
+      - gridcell "ETOZHECOIN (Inactive)"
+      - gridcell "USDT"
+      - gridcell "Press SPACE to toggle cell value (unchecked)":
+        - checkbox "Press SPACE to toggle cell value (unchecked)"
+      - gridcell "Press SPACE to toggle cell value (unchecked)":
+        - checkbox "Press SPACE to toggle cell value (unchecked)"
+      - gridcell "1"
+      - gridcell "https://Test_Shop_M.com"
+      - gridcell "Press SPACE to toggle cell value (unchecked)":
+        - checkbox "Press SPACE to toggle cell value (unchecked)"
+      - gridcell "Press SPACE to toggle cell value (unchecked)":
+        - checkbox "Press SPACE to toggle cell value (unchecked)"
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

@@ -1,0 +1,37 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "# Title Description Readable Writeable Active":
+      - columnheader "#"
+      - columnheader "Title"
+      - columnheader "Description"
+      - columnheader "Readable"
+      - columnheader "Writeable"
+      - columnheader "Active"
+  - rowgroup:
+    - 'row /\d+ Robot Rights A fight lost before it even started\. Two questions remains: Who lost and who won\. Press SPACE to toggle cell value \(checked\) Press SPACE to toggle cell value \(unchecked\) Press SPACE to toggle cell value \(checked\)/':
+      - gridcell /\d+/:
+        - link /\d+/:
+          - /url: https://devploua.deltaplan.pro/table/user_privileges_list/18
+      - gridcell "Robot Rights"
+      - 'gridcell "A fight lost before it even started. Two questions remains: Who lost and who won."'
+      - gridcell "Press SPACE to toggle cell value (checked)":
+        - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+      - gridcell "Press SPACE to toggle cell value (unchecked)":
+        - checkbox "Press SPACE to toggle cell value (unchecked)"
+      - gridcell "Press SPACE to toggle cell value (checked)":
+        - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

@@ -1,0 +1,43 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "# Subject Subject ID Action Object Object ID Success Created":
+      - columnheader "#"
+      - columnheader "Subject"
+      - columnheader "Subject ID"
+      - columnheader "Action"
+      - columnheader "Object"
+      - columnheader "Object ID"
+      - columnheader "Success"
+      - columnheader "Created"
+  - rowgroup:
+    - row /\d+ admin QA roboadmin read authorization 0 checked \d+, May \d+ \(\d+:\d+\)/:
+      - gridcell /\d+/:
+        - link /\d+/:
+          - /url: https://devploua.deltaplan.pro/table/log/109805
+      - gridcell "admin"
+      - gridcell "QA roboadmin":
+        - link "QA roboadmin":
+          - /url: https://devploua.deltaplan.pro/table/admin/ae8cdc5f-030e-431e-8c6b-17ab7d84278c
+      - gridcell "read"
+      - gridcell "authorization"
+      - gridcell "0":
+        - link "0":
+          - /url: https://devploua.deltaplan.pro/table/authorization/0
+      - gridcell "checked":
+        - checkbox "checked" [checked] [disabled]
+      - gridcell /\d+, May \d+ \(\d+:\d+\)/
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

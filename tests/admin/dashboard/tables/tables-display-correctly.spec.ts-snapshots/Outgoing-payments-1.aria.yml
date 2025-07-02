@@ -1,0 +1,57 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "Trade Ecosystem Beneficiary Wallet":
+      - columnheader "Trade"
+      - columnheader "Ecosystem"
+      - columnheader "Beneficiary"
+      - columnheader "Wallet"
+    - row "Law Type Blockchain Currency Amount Fee Status Name Reference Address Country Address To Wallet From":
+      - columnheader "Law Type"
+      - columnheader "Blockchain"
+      - columnheader "Currency"
+      - columnheader "Amount"
+      - columnheader "Fee"
+      - columnheader "Status"
+      - columnheader "Name"
+      - columnheader "Reference"
+      - columnheader "Address"
+      - columnheader "Country"
+      - columnheader "Address To"
+      - columnheader "Wallet From"
+  - rowgroup:
+    - row /Full Polygon USDT 2 withdrawal created QA robobeneficiary refertomyshinymetal@s[\d,.]+[hmsp]+ Directly above the sewers of New York United States Direc\.\.\. York QA robowallet payout/:
+      - gridcell "Full"
+      - gridcell "Polygon"
+      - gridcell "USDT"
+      - gridcell "2"
+      - gridcell "withdrawal":
+        - link "withdrawal":
+          - /url: https://devploua.deltaplan.pro/table/tariff/037dac43-c42c-4282-87e1-d16750fc0377
+      - gridcell "created"
+      - gridcell "QA robobeneficiary"
+      - gridcell /refertomyshinymetal@s[\d,.]+[hmsp]+/:
+        - link /refertomyshinymetal@s[\d,.]+[hmsp]+/:
+          - /url: mailto:refertomyshinymetal@s.s
+      - gridcell "Directly above the sewers of New York"
+      - gridcell "United States"
+      - gridcell "Direc... York":
+        - link "Direc... York":
+          - /url: https://polygonscan.com/address/Directly below the sewers of New York
+      - gridcell "QA robowallet payout":
+        - link "QA robowallet payout":
+          - /url: https://devploua.deltaplan.pro/table/wallet/95f37487-79f5-403d-b56f-5c7a53f5c07a
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

@@ -1,0 +1,31 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "# Title ISO Active":
+      - columnheader "#"
+      - columnheader "Title"
+      - columnheader "ISO"
+      - columnheader "Active"
+  - rowgroup:
+    - row /\d+ United States us Press SPACE to toggle cell value \(checked\)/:
+      - gridcell /\d+/:
+        - link /\d+/:
+          - /url: https://devploua.deltaplan.pro/table/country/209
+      - gridcell "United States"
+      - gridcell "us"
+      - gridcell "Press SPACE to toggle cell value (checked)":
+        - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

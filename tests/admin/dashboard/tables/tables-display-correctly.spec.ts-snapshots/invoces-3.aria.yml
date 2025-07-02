@@ -1,0 +1,47 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "Related Info":
+      - columnheader "Related"
+      - columnheader "Info"
+    - row "Manual Payment Link Payment Lock Transaction From Address Received At Finish At Created Updated":
+      - columnheader "Manual"
+      - columnheader "Payment Link"
+      - columnheader "Payment Lock"
+      - columnheader "Transaction"
+      - columnheader "From Address"
+      - columnheader "Received At"
+      - columnheader "Finish At"
+      - columnheader "Created"
+      - columnheader "Updated"
+  - rowgroup:
+    - row /TOQOZB payment outgoing_payment \d+, Jul \d+ \(\d+:\d+\) \d+, Mar \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\)/:
+      - gridcell
+      - gridcell "TOQOZB":
+        - link "TOQOZB":
+          - /url: https://devploua.deltaplan.pro/table/incoming_payment_link/68bc5ecf-1159-11f0-8f41-be337fc2f577
+      - gridcell "payment":
+        - link "payment":
+          - /url: https://devploua.deltaplan.pro/table/incoming_payment_lock/020c0f90-214a-11f0-91b8-be337fc2f577
+      - gridcell "outgoing_payment":
+        - link "outgoing_payment":
+          - /url: https://devploua.deltaplan.pro/table/wallet_transaction/bcfdf2d1-d995-11ef-883f-be337fc2f577
+      - gridcell
+      - gridcell /\d+, Jul \d+ \(\d+:\d+\)/
+      - gridcell /\d+, Mar \d+ \(\d+:\d+\)/
+      - gridcell /\d+, May \d+ \(\d+:\d+\)/
+      - gridcell /\d+, May \d+ \(\d+:\d+\)/
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

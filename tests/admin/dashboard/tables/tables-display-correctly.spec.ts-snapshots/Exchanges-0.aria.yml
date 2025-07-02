@@ -1,0 +1,39 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "# Currency Main Currency Sum 1 Sum 2 Source Actual Created":
+      - columnheader "#"
+      - columnheader "Currency"
+      - columnheader "Main Currency"
+      - columnheader "Sum 1"
+      - columnheader "Sum 2"
+      - columnheader "Source"
+      - columnheader "Actual"
+      - columnheader "Created"
+  - rowgroup:
+    - row /1 ETH USDT \d+\.\d+ binance Press SPACE to toggle cell value \(checked\) \d+, Sep \d+ \(\d+:\d+\)/:
+      - gridcell "1":
+        - link "1":
+          - /url: https://devploua.deltaplan.pro/table/exchange/1
+      - gridcell "ETH"
+      - gridcell "USDT"
+      - gridcell /\d+\.\d+/
+      - gridcell
+      - gridcell "binance"
+      - gridcell "Press SPACE to toggle cell value (checked)":
+        - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+      - gridcell /\d+, Sep \d+ \(\d+:\d+\)/
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

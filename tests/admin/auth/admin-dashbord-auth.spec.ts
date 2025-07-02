@@ -1,4 +1,4 @@
-import { test as setup, expect } from '@playwright/test';
+import test, { test as setup, expect } from '@playwright/test';
 import path from 'path';
 import { generateOTP } from '../../../lib/helpers/otp';
 require('dotenv').config()
@@ -7,11 +7,12 @@ const authFile = path.join(__dirname, '../../../playwright/.auth/admin.json');
 setup.use({storageState:authFile})
 
 
+
 setup('authenticate', async ({ page }) => {
     const dashboard_username =      String(process.env.ADMIN_DASHBOARD_USERNAME);
     const dashboard_password =      String(process.env.ADMIN_DASHBOARD_PASSWORD);
     const otpKey =                  String(process.env.ADIMN_OTP_KEY);
-    
+    setup.slow();
     await setup.step('Enter page',async () => {
         await page.goto('https://devploua.deltaplan.pro/');
         await page.waitForLoadState('domcontentloaded');

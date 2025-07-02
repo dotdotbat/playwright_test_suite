@@ -1,0 +1,41 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "Decimals Minor Unit Address RegExp Explorer Wallet URL Explorer TX URL Block Confirmations Active Currencies":
+      - columnheader "Decimals"
+      - columnheader "Minor Unit"
+      - columnheader "Address RegExp"
+      - columnheader "Explorer Wallet URL"
+      - columnheader "Explorer TX URL"
+      - columnheader "Block Confirmations"
+      - columnheader "Active"
+      - columnheader "Currencies"
+  - rowgroup:
+    - 'row /\d+ wei \^0x\[a-fA-F0-9\]\{\d+\}\$ https:\/\/polygonscan\.com\/address\/\{%id%\} https:\/\/polygonscan\.com\/tx\/\{%id%\} 0 Press SPACE to toggle cell value \(checked\) POL, USDT, USDC/':
+      - gridcell /\d+/
+      - gridcell "wei"
+      - 'gridcell /\^0x\[a-fA-F0-9\]\{\d+\}\$/'
+      - 'gridcell "https://polygonscan.com/address/{%id%}"':
+        - 'link "https://polygonscan.com/address/{%id%}"':
+          - /url: "https://polygonscan.com/address/{%id%}"
+      - 'gridcell "https://polygonscan.com/tx/{%id%}"':
+        - 'link "https://polygonscan.com/tx/{%id%}"':
+          - /url: "https://polygonscan.com/tx/{%id%}"
+      - gridcell "0"
+      - gridcell "Press SPACE to toggle cell value (checked)":
+        - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+      - gridcell "POL, USDT, USDC"
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

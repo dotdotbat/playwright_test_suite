@@ -1,0 +1,42 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "# Title ISO Token Standard Compatibility Decimals Minor Unit Address RegExp Explorer Wallet URL":
+      - columnheader "#"
+      - columnheader "Title"
+      - columnheader "ISO"
+      - columnheader "Token Standard"
+      - columnheader "Compatibility"
+      - columnheader "Decimals"
+      - columnheader "Minor Unit"
+      - columnheader "Address RegExp"
+      - columnheader "Explorer Wallet URL"
+  - rowgroup:
+    - 'row /8 Polygon POL ERC-\d+ evm \d+ wei \^0x\[a-fA-F0-9\]\{\d+\}\$ https:\/\/polygonscan\.com\/address\/\{%id%\}/':
+      - gridcell "8":
+        - link "8":
+          - /url: https://devploua.deltaplan.pro/table/blockchain/8
+      - gridcell "Polygon"
+      - gridcell "POL"
+      - gridcell /ERC-\d+/
+      - gridcell "evm"
+      - gridcell /\d+/
+      - gridcell "wei"
+      - 'gridcell /\^0x\[a-fA-F0-9\]\{\d+\}\$/'
+      - 'gridcell "https://polygonscan.com/address/{%id%}"':
+        - 'link "https://polygonscan.com/address/{%id%}"':
+          - /url: "https://polygonscan.com/address/{%id%}"
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

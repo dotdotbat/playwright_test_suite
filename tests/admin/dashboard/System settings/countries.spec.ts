@@ -21,37 +21,4 @@ test.describe("Countries table", ()=>{
         await page.getByRole('link', { name: 'Countries' }).click();
         await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/country')
     });
-
-    test('Has all columns', async ({ page }) => {        
-        await test.step('Filter rows to entry with known values',async () => {
-            await expect_table_has_at_least_n_data_entries(2, page,1)
-            
-            await page.locator('div:nth-child(2) > .ag-header-cell-comp-wrapper > .ag-cell-label-container > span:nth-child(2) > .ag-icon').click();
-            await page.getByRole('textbox', { name: 'Filter Value' }).fill('cook');
-            
-            await page.locator('.ag-status-bar').click();
-            await expect_table_has_exactly_n_data_entries(1, page,1);
-        });
-        
-        await test.step('Number',async () => {
-            await expect(page.getByText('#')).toBeVisible();
-            await expect(page.getByRole('link', { name: '45' })).toBeVisible();
-        });
-        
-        await test.step('Title',async () => {
-            await expect(page.getByText('Title', { exact: true })).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'Cook Islands' })).toBeVisible();
-        });
-        
-        await test.step('ISO',async () => {
-            await expect(page.getByText('ISO')).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'ck', exact: true })).toBeVisible();
-        });
-        
-        await test.step('Active',async () => {
-            await expect(page.getByText('Active')).toBeVisible();
-            await expect(page.getByRole('checkbox', { name: 'Press SPACE to toggle cell' })).toBeChecked();
-        });
-     
-    }) 
 })

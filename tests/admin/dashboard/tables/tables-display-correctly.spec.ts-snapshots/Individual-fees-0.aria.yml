@@ -1,0 +1,55 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "Fee Characteristic Amount Other":
+      - columnheader "Fee Characteristic"
+      - columnheader "Amount"
+      - columnheader "Other"
+    - row "Column with Header Selection UUID Merchant Type Blockchain Currency Active % Min, USD Fixed Gas Acts From":
+      - columnheader "Column with Header Selection":
+        - checkbox "Column with Header Selection"
+      - columnheader "UUID"
+      - columnheader "Merchant"
+      - columnheader "Type"
+      - columnheader "Blockchain"
+      - columnheader "Currency"
+      - columnheader "Active"
+      - columnheader "%"
+      - columnheader "Min, USD"
+      - columnheader "Fixed"
+      - columnheader "Gas"
+      - columnheader "Acts From"
+  - rowgroup:
+    - row /Press Space to toggle row selection \(unchecked\) \d+\.\.\.85a5 Outgoing Payment Polygon POL Press SPACE to toggle cell value \(checked\) 1\.0 0\.0 0\.0 plus 0\.0/:
+      - gridcell "Press Space to toggle row selection (unchecked)":
+        - checkbox "Press Space to toggle row selection (unchecked)"
+      - gridcell /\d+\.\.\.85a5/:
+        - link /\d+\.\.\.85a5/:
+          - /url: https://devploua.deltaplan.pro/table/fee/8898a76a-710a-4f78-99ac-ee524da985a5
+      - gridcell:
+        - link:
+          - /url: https://devploua.deltaplan.pro/table/merchant/0
+      - gridcell "Outgoing Payment"
+      - gridcell "Polygon"
+      - gridcell "POL"
+      - gridcell "Press SPACE to toggle cell value (checked)":
+        - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+      - gridcell "1.0"
+      - gridcell "0.0"
+      - gridcell "0.0"
+      - gridcell "plus"
+      - gridcell "0.0"
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

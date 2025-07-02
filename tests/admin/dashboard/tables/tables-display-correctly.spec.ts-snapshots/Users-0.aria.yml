@@ -1,0 +1,49 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "Info":
+      - columnheader "Info"
+    - row "UUID Title Description Email Merchant Role Active Created Updated":
+      - columnheader "UUID"
+      - columnheader "Title"
+      - columnheader "Description"
+      - columnheader "Email"
+      - columnheader "Merchant"
+      - columnheader "Role"
+      - columnheader "Active"
+      - columnheader "Created"
+      - columnheader "Updated"
+  - rowgroup:
+    - row /\d+\.\.\.\d+ QA robouser A user created for auto testing\. dotdotbat\+qarobouser0@gmail\.com QA robomerchant Owner Press SPACE to toggle cell value \(checked\) \d+, May \d+ \(\d+:\d+\) \d+, Jun \d+ \(\d+:\d+\)/:
+      - gridcell /\d+\.\.\.\d+/:
+        - link /\d+\.\.\.\d+/:
+          - /url: https://devploua.deltaplan.pro/table/user/4969c8af-0e8d-49b7-a39f-acd1230a0387
+      - gridcell "QA robouser"
+      - gridcell "A user created for auto testing."
+      - gridcell "dotdotbat+qarobouser0@gmail.com":
+        - link "dotdotbat+qarobouser0@gmail.com":
+          - /url: mailto:dotdotbat+qarobouser0@gmail.com
+      - gridcell "QA robomerchant":
+        - link "QA robomerchant":
+          - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+      - gridcell "Owner":
+        - link "Owner":
+          - /url: https://devploua.deltaplan.pro/table/role/1
+      - gridcell "Press SPACE to toggle cell value (checked)":
+        - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+      - gridcell /\d+, May \d+ \(\d+:\d+\)/
+      - gridcell /\d+, Jun \d+ \(\d+:\d+\)/
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]
