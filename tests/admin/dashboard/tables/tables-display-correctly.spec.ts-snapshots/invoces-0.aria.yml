@@ -1,0 +1,49 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "Trade Ecosystem":
+      - columnheader "Trade"
+      - columnheader "Ecosystem"
+    - row "UUID Type Description Merchant Shop Law Type Wallet Blockchain Currency":
+      - columnheader "UUID"
+      - columnheader "Type"
+      - columnheader "Description"
+      - columnheader "Merchant"
+      - columnheader "Shop"
+      - columnheader "Law Type"
+      - columnheader "Wallet"
+      - columnheader "Blockchain"
+      - columnheader "Currency"
+  - rowgroup:
+    - row "e3b9...281e Incoming Payment An incoming payment invoice created for automatic QA testing purposes. QA robomerchant QA roboshop Full QA robowallet payout Polygon USDT":
+      - gridcell "e3b9...281e":
+        - link "e3b9...281e":
+          - /url: https://devploua.deltaplan.pro/table/incoming_payment_invoice/e3b91290-a769-414b-a288-c481031c281e
+      - gridcell "Incoming Payment"
+      - gridcell "An incoming payment invoice created for automatic QA testing purposes."
+      - gridcell "QA robomerchant":
+        - link "QA robomerchant":
+          - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+      - gridcell "QA roboshop":
+        - link "QA roboshop":
+          - /url: https://devploua.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
+      - gridcell "Full"
+      - gridcell "QA robowallet payout":
+        - link "QA robowallet payout":
+          - /url: https://devploua.deltaplan.pro/table/wallet/95f37487-79f5-403d-b56f-5c7a53f5c07a
+      - gridcell "Polygon"
+      - gridcell "USDT"
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

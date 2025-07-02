@@ -1,0 +1,32 @@
+- grid:
+  - rowgroup:
+    - row "Trade Ecosystem":
+      - columnheader "Trade"
+      - columnheader "Ecosystem"
+    - row "UUID Type Merchant Shop Law Type Wallet To Blockchain Currency Sum Reference":
+      - columnheader "UUID"
+      - columnheader "Type"
+      - columnheader "Merchant"
+      - columnheader "Shop"
+      - columnheader "Law Type"
+      - columnheader "Wallet To"
+      - columnheader "Blockchain"
+      - columnheader "Currency"
+      - columnheader "Sum"
+      - columnheader "Reference"
+  - rowgroup
+  - rowgroup:
+    - row "Loading"
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to ? of more
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of more
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

@@ -1,0 +1,37 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "# Title Description Readable Writeable Active":
+      - columnheader "#"
+      - columnheader "Title"
+      - columnheader "Description"
+      - columnheader "Readable"
+      - columnheader "Writeable"
+      - columnheader "Active"
+  - rowgroup:
+    - row "2 admin_privileges_list checked unchecked checked":
+      - gridcell "2":
+        - link "2":
+          - /url: https://devploua.deltaplan.pro/table/admin_privileges_list/2
+      - gridcell "admin_privileges_list"
+      - gridcell
+      - gridcell "checked":
+        - checkbox "checked" [checked] [disabled]
+      - gridcell "unchecked":
+        - checkbox "unchecked" [disabled]
+      - gridcell "checked":
+        - checkbox "checked" [checked] [disabled]
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

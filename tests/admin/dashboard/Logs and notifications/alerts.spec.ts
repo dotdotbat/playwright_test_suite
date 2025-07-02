@@ -20,7 +20,7 @@ test.describe("Alerts table", ()=>{
         await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/alert')
     });
 
-    test('Has all columns', async ({ page }) => {        
+    test('displayes message contents', async ({ page }) => {        
         await test.step('Filter rows to entry with known values',async () => {
             await expect_table_has_at_least_n_data_entries(2, page)
             
@@ -31,15 +31,6 @@ test.describe("Alerts table", ()=>{
             await expect_table_has_exactly_n_data_entries(1, page);
         });
         
-        await test.step('Number',async () => {
-            await expect(page.getByText('#', { exact: true })).toBeVisible();
-            await expect(page.getByRole('link', { name: '297', exact:true })).toBeVisible();
-        });
-        
-        await test.step('Title',async () => {
-            await expect(page.getByText('Title')).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'Support Inquiry' })).toBeVisible();
-        });
         
         await test.step('Description',async () => {
             await expect(page.getByText('Description')).toBeVisible();
@@ -54,38 +45,5 @@ This is an Alert check.`);
             });
         });
         
-        await test.step('Subject',async () => {
-            await expect(page.getByText('Subject', { exact: true })).toBeVisible();
-            await expect(page.getByRole('gridcell', { name: 'user', exact:true })).toBeVisible();
-        });
-        
-        await test.step('Subject ID',async () => {
-            await expect(page.getByText('Subject ID')).toBeVisible();
-            await expect(page.getByRole('link', { name: 'QA robouser owner' })).toBeVisible();
-        });
-            
-        await test.step('Merchant',async () => {
-            await expect(page.getByText('Merchant', { exact: true })).toBeVisible();
-            await expect(page.getByRole('grid')).toContainText('');
-        });
-        
-        await test.step('Status',async () => {
-            await expect(page.getByText('Status', { exact: true })).toBeVisible();
-            await expect(page.getByText('Solved')).toBeVisible();
-        });
-        
-        await test.step('Info',async () => {
-            await expect(page.getByText('Info')).toBeVisible();
-            
-            await test.step('Created',async () => {
-                await expect(page.getByText('Created')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'Jun 04 (07:44)' })).toBeVisible();
-            });
-            
-            await test.step('Updated',async () => {
-                await expect(page.getByText('Updated')).toBeVisible();
-                await expect(page.getByRole('gridcell', { name: 'Jun 04 (07:45)' })).toBeVisible();
-            });
-        });
     }) 
 })

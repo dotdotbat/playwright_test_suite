@@ -1,0 +1,47 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "Info":
+      - columnheader "Info"
+    - row "Payment Amount Tolerance URL Callback URL Success URL Fail URL Active Created Updated":
+      - columnheader "Payment Amount Tolerance"
+      - columnheader "URL"
+      - columnheader "Callback URL"
+      - columnheader "Success URL"
+      - columnheader "Fail URL"
+      - columnheader "Active"
+      - columnheader "Created"
+      - columnheader "Updated"
+  - rowgroup:
+    - row /1 https:\/\/v2202505271859338500\.powersrv\.de\/ https:\/\/v2202505271859338500\.powersrv\.de\/callback https:\/\/v2202505271859338500\.powersrv\.de\/success https:\/\/v2202505271859338500\.powersrv\.de\/fail Press SPACE to toggle cell value \(checked\) \d+, May \d+ \(\d+:\d+\) \d+, Jun \d+ \(\d+:\d+\)/:
+      - gridcell "1"
+      - gridcell "https://v2202505271859338500.powersrv.de/":
+        - link "https://v2202505271859338500.powersrv.de/":
+          - /url: https://v2202505271859338500.powersrv.de/
+      - gridcell "https://v2202505271859338500.powersrv.de/callback":
+        - link "https://v2202505271859338500.powersrv.de/callback":
+          - /url: https://v2202505271859338500.powersrv.de/callback
+      - gridcell "https://v2202505271859338500.powersrv.de/success":
+        - link "https://v2202505271859338500.powersrv.de/success":
+          - /url: https://v2202505271859338500.powersrv.de/success
+      - gridcell "https://v2202505271859338500.powersrv.de/fail":
+        - link "https://v2202505271859338500.powersrv.de/fail":
+          - /url: https://v2202505271859338500.powersrv.de/fail
+      - gridcell "Press SPACE to toggle cell value (checked)":
+        - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+      - gridcell /\d+, May \d+ \(\d+:\d+\)/
+      - gridcell /\d+, Jun \d+ \(\d+:\d+\)/
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

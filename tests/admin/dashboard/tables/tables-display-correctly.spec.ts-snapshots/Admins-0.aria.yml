@@ -1,0 +1,43 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "Info":
+      - columnheader "Info"
+    - row "UUID Title Description Email Privileges Active Created Updated":
+      - columnheader "UUID"
+      - columnheader "Title"
+      - columnheader "Description"
+      - columnheader "Email"
+      - columnheader "Privileges"
+      - columnheader "Active"
+      - columnheader "Created"
+      - columnheader "Updated"
+  - rowgroup:
+    - row /ae8c\.\.\.278c QA roboadmin This time with write rights\. dotdotbat\+qaroboadmin@gmail\.com JSON Press SPACE to toggle cell value \(checked\) \d+, May \d+ \(\d+:\d+\) \d+, Jun \d+ \(\d+:\d+\)/:
+      - gridcell "ae8c...278c":
+        - link "ae8c...278c":
+          - /url: https://devploua.deltaplan.pro/table/admin/ae8cdc5f-030e-431e-8c6b-17ab7d84278c
+      - gridcell "QA roboadmin"
+      - gridcell "This time with write rights."
+      - gridcell "dotdotbat+qaroboadmin@gmail.com":
+        - link "dotdotbat+qaroboadmin@gmail.com":
+          - /url: mailto:dotdotbat+qaroboadmin@gmail.com
+      - gridcell "JSON"
+      - gridcell "Press SPACE to toggle cell value (checked)":
+        - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+      - gridcell /\d+, May \d+ \(\d+:\d+\)/
+      - gridcell /\d+, Jun \d+ \(\d+:\d+\)/
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

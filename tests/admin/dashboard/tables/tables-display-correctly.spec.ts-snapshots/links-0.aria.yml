@@ -1,0 +1,51 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "Trade Ecosystem":
+      - columnheader "Trade"
+      - columnheader "Ecosystem"
+    - row "UUID Title Description Merchant Shop Law Type Payments Url Blockchain":
+      - columnheader "UUID"
+      - columnheader "Title"
+      - columnheader "Description"
+      - columnheader "Merchant"
+      - columnheader "Shop"
+      - columnheader "Law Type"
+      - columnheader "Payments"
+      - columnheader "Url"
+      - columnheader "Blockchain"
+  - rowgroup:
+    - row /8c02[\d,.]+[bkmBKM]+ QA robopayment link A payment link created for QA automation\. QA robomerchant QA roboshop Full 0 qa_robopayment_link Polygon/:
+      - gridcell /8c02[\d,.]+[bkmBKM]+/:
+        - link /8c02[\d,.]+[bkmBKM]+/:
+          - /url: https://devploua.deltaplan.pro/table/incoming_payment_link/8c02fd64-91f0-42e3-8e22-36ef7e90273b
+      - gridcell "QA robopayment link"
+      - gridcell "A payment link created for QA automation."
+      - gridcell "QA robomerchant":
+        - link "QA robomerchant":
+          - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+      - gridcell "QA roboshop":
+        - link "QA roboshop":
+          - /url: https://devploua.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
+      - gridcell "Full"
+      - gridcell "0":
+        - link "0":
+          - /url: https://devploua.deltaplan.pro/table/incoming_payment_invoice?filterModel%5Bincoming_payment_link_id%5D%5BfilterType%5D=text&filterModel%5Bincoming_payment_link_id%5D%5Btype%5D=equals&filterModel%5Bincoming_payment_link_id%5D%5Bfilter%5D=8c02fd64-91f0-42e3-8e22-36ef7e90273b
+      - gridcell "qa_robopayment_link":
+        - link "qa_robopayment_link":
+          - /url: qa_robopayment_link
+      - gridcell "Polygon"
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

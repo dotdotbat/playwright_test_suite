@@ -1,0 +1,45 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row
+    - row "UUID Title Description Merchant Moderation Payment Amount Tolerance URL Callback URL":
+      - columnheader "UUID"
+      - columnheader "Title"
+      - columnheader "Description"
+      - columnheader "Merchant"
+      - columnheader "Moderation"
+      - columnheader "Payment Amount Tolerance"
+      - columnheader "URL"
+      - columnheader "Callback URL"
+  - rowgroup:
+    - row "3f7f...0bdd QA roboshop shop used for automated testing by the server at https://v2202505271859338500.powersrv.de/ QA robomerchant not_needed 1 https://v2202505271859338500.powersrv.de/ https://v2202505271859338500.powersrv.de/callback":
+      - gridcell "3f7f...0bdd":
+        - link "3f7f...0bdd":
+          - /url: https://devploua.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
+      - gridcell "QA roboshop"
+      - gridcell "shop used for automated testing by the server at https://v2202505271859338500.powersrv.de/"
+      - gridcell "QA robomerchant":
+        - link "QA robomerchant":
+          - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+      - gridcell "not_needed"
+      - gridcell "1"
+      - gridcell "https://v2202505271859338500.powersrv.de/":
+        - link "https://v2202505271859338500.powersrv.de/":
+          - /url: https://v2202505271859338500.powersrv.de/
+      - gridcell "https://v2202505271859338500.powersrv.de/callback":
+        - link "https://v2202505271859338500.powersrv.de/callback":
+          - /url: https://v2202505271859338500.powersrv.de/callback
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

@@ -1,0 +1,41 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "Info":
+      - columnheader "Info"
+    - row "# Title Description Priority Privileges Active Created Updated":
+      - columnheader "#"
+      - columnheader "Title"
+      - columnheader "Description"
+      - columnheader "Priority"
+      - columnheader "Privileges"
+      - columnheader "Active"
+      - columnheader "Created"
+      - columnheader "Updated"
+  - rowgroup:
+    - row /\d+ Robot Role created for automatic QA testing\. 3 Press SPACE to toggle cell value \(unchecked\) \d+, May \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\)/:
+      - gridcell /\d+/:
+        - link /\d+/:
+          - /url: https://devploua.deltaplan.pro/table/role/10
+      - gridcell "Robot"
+      - gridcell "Role created for automatic QA testing."
+      - gridcell "3"
+      - gridcell
+      - gridcell "Press SPACE to toggle cell value (unchecked)":
+        - checkbox "Press SPACE to toggle cell value (unchecked)"
+      - gridcell /\d+, May \d+ \(\d+:\d+\)/
+      - gridcell /\d+, May \d+ \(\d+:\d+\)/
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

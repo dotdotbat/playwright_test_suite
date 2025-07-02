@@ -1,0 +1,45 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "Ecosystem Info":
+      - columnheader "Ecosystem"
+      - columnheader "Info"
+    - row "Blockchain Currency Sum Reference Invoice Inv. Status TX Finish At Created Updated":
+      - columnheader "Blockchain"
+      - columnheader "Currency"
+      - columnheader "Sum"
+      - columnheader "Reference"
+      - columnheader "Invoice"
+      - columnheader "Inv. Status"
+      - columnheader "TX"
+      - columnheader "Finish At"
+      - columnheader "Created"
+      - columnheader "Updated"
+  - rowgroup:
+    - row /Polygon USDT 2\.4 Ora ora \d+, May \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\)/:
+      - gridcell "Polygon"
+      - gridcell "USDT"
+      - gridcell "2.4"
+      - gridcell "Ora ora"
+      - gridcell:
+        - link:
+          - /url: https://devploua.deltaplan.pro/table/incoming_payment_invoice/110
+      - gridcell
+      - gridcell
+      - gridcell /\d+, May \d+ \(\d+:\d+\)/
+      - gridcell /\d+, May \d+ \(\d+:\d+\)/
+      - gridcell /\d+, May \d+ \(\d+:\d+\)/
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]
