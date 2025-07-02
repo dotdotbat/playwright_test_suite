@@ -4,11 +4,6 @@ import * as allure from "allure-js-commons";
 
 require("dotenv").config()
 
-test.beforeEach(async ({ page }) => {
-
-    await page.goto('https://devploua.deltaplan.pro/table/wallet_balance');
-}) ;
-
 test.describe("Wallet Balances table", ()=>{
     test('can be navigated to', async ({page})=>{
         await page.goto('https://devploua.deltaplan.pro/');

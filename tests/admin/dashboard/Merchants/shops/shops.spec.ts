@@ -2,11 +2,6 @@ import { test, expect } from '@playwright/test';
 import { create_shop, delete_all_shops_with_title, delete_shop, does_shop_exist, does_shop_with_title_exist, get_first_shop_by_title } from './api-helpers';
 require("dotenv").config()
 
-test.beforeEach(async ({ page }) => {
-
-  await page.goto('https://devploua.deltaplan.pro/table/shop');
-});
-
 test.describe("Shop", () => {
   test("can be created", async ({ page }) => {
     // test.slow();

@@ -4,11 +4,6 @@ import { create_merchant, delete_all_merchants_with_title, does_merchant_exist }
 
 require("dotenv").config()
 
-test.beforeEach(async ({ page }) => {
-
-  await page.goto('https://devploua.deltaplan.pro/table/merchant');
-});
-
 const temporaryMerchantTitle = "Temp QA roboMerchant";
 const temporaryMerchantDescription = "A mayfly merchant created for automated testing purposes, should be deleted at the end of a test suit. So if you see me, something must have gone wrong.";
 const temporaryMerchantCountry = 'Cook Islands';
@@ -237,7 +232,7 @@ test.describe("Merchant", () => {
         allure.parameter("Own Wallet", ownWallet.toString());
         test.slow()
         await delete_all_merchants_with_title(page, distinct_temporaryMerchantTitle)
-
+        await page.goto("https://devploua.deltaplan.pro/table/merchant");
         await test.step('Click "Create" button', async () => {
           await page.getByRole('button', { name: 'Create' }).click();
         });

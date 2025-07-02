@@ -2,10 +2,6 @@ import { test, expect } from '@playwright/test';
 import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_data_entries } from '../../../../util-steps';
 require("dotenv").config()
 
-test.beforeEach(async ({ page }) => {
-
-    await page.goto('https://devploua.deltaplan.pro/table/blockchain_currency_link');
-});
 
 test.describe("Blockchain Currency links table", () => {
     test('can be navigated to', async ({ page }) => {

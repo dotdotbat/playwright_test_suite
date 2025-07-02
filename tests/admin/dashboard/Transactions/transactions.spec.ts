@@ -3,10 +3,6 @@ import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_da
 import * as allure from "allure-js-commons";
 require("dotenv").config()
 
-test.beforeEach(async ({ page }) => {
-    await page.goto('https://devploua.deltaplan.pro/table/transaction');
-}) ;
-
 test.describe("Transactions table", ()=>{
     test.skip('can be navigated to', async ({ page }) => {
         await page.goto('https://devploua.deltaplan.pro/');
