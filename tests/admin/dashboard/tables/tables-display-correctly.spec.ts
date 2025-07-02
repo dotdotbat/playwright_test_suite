@@ -135,6 +135,11 @@ test.describe("table of", () => {
             filterURL: "https://devploua.deltaplan.pro/table/log?page=1&pageSize=25&filterModel%5Bid%5D%5BfilterType%5D=number&filterModel%5Bid%5D%5Btype%5D=equals&filterModel%5Bid%5D%5Bfilter%5D=109805",
             table_width_in_scrolls: 1,
         },
+        {
+            tableTitle: 'Outgoing Registeries',
+            filterURL: "https://devploua.deltaplan.pro/table/outgoing_registry?page=1&pageSize=25&filterModel%5Btitle%5D%5BfilterType%5D=text&filterModel%5Btitle%5D%5Btype%5D=equals&filterModel%5Btitle%5D%5Bfilter%5D=QA%20Roboregistery&sortModel%5B0%5D%5BcolId%5D=title&sortModel%5B0%5D%5Bsort%5D=desc",
+            table_width_in_scrolls: 1,
+        },
     ].forEach(({ tableTitle, filterURL, table_width_in_scrolls, is_slow_loading_table = false }) => {
 
         test(`${tableTitle} values`, async ({ page }) => {

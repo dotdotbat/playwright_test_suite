@@ -1,0 +1,55 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "Fee Characteristic Amount Other":
+      - columnheader "Fee Characteristic"
+      - columnheader "Amount"
+      - columnheader "Other"
+    - row "Column with Header Selection UUID Merchant Type Blockchain Currency Active % Min, USD Fixed Gas Acts From":
+      - columnheader "Column with Header Selection":
+        - checkbox "Column with Header Selection"
+      - columnheader "UUID"
+      - columnheader "Merchant"
+      - columnheader "Type"
+      - columnheader "Blockchain"
+      - columnheader "Currency"
+      - columnheader "Active"
+      - columnheader "%"
+      - columnheader "Min, USD"
+      - columnheader "Fixed"
+      - columnheader "Gas"
+      - columnheader "Acts From"
+  - rowgroup:
+    - row /Press Space to toggle row selection \(unchecked\) cdbc\.\.\.72fd Test_Merchant_M Outgoing Payment 0 0 Press SPACE to toggle cell value \(unchecked\) \d+\.\d+ \d+\.\d+ \d+\.\d+ none \d+\.\d+/:
+      - gridcell "Press Space to toggle row selection (unchecked)":
+        - checkbox "Press Space to toggle row selection (unchecked)"
+      - gridcell "cdbc...72fd":
+        - link "cdbc...72fd":
+          - /url: https://devploua.deltaplan.pro/table/fee/cdbc6530-bd12-437a-abca-37217f3a72fd
+      - gridcell "Test_Merchant_M":
+        - link "Test_Merchant_M":
+          - /url: https://devploua.deltaplan.pro/table/merchant/5cbab18d-1b08-4d8a-b20b-97ef1dac18d8
+      - gridcell "Outgoing Payment"
+      - gridcell "0"
+      - gridcell "0"
+      - gridcell "Press SPACE to toggle cell value (unchecked)":
+        - checkbox "Press SPACE to toggle cell value (unchecked)"
+      - gridcell /\d+\.\d+/
+      - gridcell /\d+\.\d+/
+      - gridcell /\d+\.\d+/
+      - gridcell "none"
+      - gridcell /\d+\.\d+/
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]

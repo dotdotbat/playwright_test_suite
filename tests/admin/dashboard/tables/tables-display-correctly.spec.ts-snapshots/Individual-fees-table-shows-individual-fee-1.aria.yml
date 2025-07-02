@@ -1,0 +1,49 @@
+- text: 1 to 1 of 1. Page 1 of 1
+- grid:
+  - rowgroup:
+    - row "Fee Characteristic Amount Other Period of Validity Info":
+      - columnheader "Fee Characteristic"
+      - columnheader "Amount"
+      - columnheader "Other"
+      - columnheader "Period of Validity"
+      - columnheader "Info"
+    - row "Currency Active % Min, USD Fixed Gas Acts From Start End Created Updated":
+      - columnheader "Currency"
+      - columnheader "Active"
+      - columnheader "%"
+      - columnheader "Min, USD"
+      - columnheader "Fixed"
+      - columnheader "Gas"
+      - columnheader "Acts From"
+      - columnheader "Start"
+      - columnheader "End"
+      - columnheader "Created"
+      - columnheader "Updated"
+  - rowgroup:
+    - row /0 Press SPACE to toggle cell value \(unchecked\) \d+\.\d+ \d+\.\d+ \d+\.\d+ none \d+\.\d+ \d+, Apr \d+ \(\d+:\d+\) \d+, Apr \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\)/:
+      - gridcell "0"
+      - gridcell "Press SPACE to toggle cell value (unchecked)":
+        - checkbox "Press SPACE to toggle cell value (unchecked)"
+      - gridcell /\d+\.\d+/
+      - gridcell /\d+\.\d+/
+      - gridcell /\d+\.\d+/
+      - gridcell "none"
+      - gridcell /\d+\.\d+/
+      - gridcell /\d+, Apr \d+ \(\d+:\d+\)/
+      - gridcell
+      - gridcell /\d+, Apr \d+ \(\d+:\d+\)/
+      - gridcell /\d+, May \d+ \(\d+:\d+\)/
+  - rowgroup
+  - rowgroup
+  - rowgroup
+- status
+- status
+- status
+- text: "Page Size:"
+- combobox "Page Size"
+- text: 1 to 1 of 1
+- button "First Page" [disabled]
+- button "Previous Page" [disabled]
+- text: Page 1 of 1
+- button "Next Page" [disabled]
+- button "Last Page" [disabled]
