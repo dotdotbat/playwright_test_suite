@@ -18,6 +18,7 @@ test.describe("Blockchain Currency links table", () => {
     });
 
     test('Has a contract address value', async ({ page }) => {
+        await page.goto('https://devploua.deltaplan.pro/table/blockchain_currency_link');
         await test.step('contract address', async () => {
             await expect(page.getByText('Contract Address')).toBeVisible();
             await expect(page.getByRole('gridcell', { name: 'https://Test_Shop_M.com' })).toBeVisible();

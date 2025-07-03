@@ -9,7 +9,5 @@ test.describe("Outgoing Registeries table", ()=>{
         await expect(page.getByRole('link', { name: 'Outgoing Registries' })).toBeVisible();
         await page.getByRole('link', { name: 'Outgoing Registries' }).click();
         await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/outgoing_registry');
-    });
-
-    
+    });    
 })

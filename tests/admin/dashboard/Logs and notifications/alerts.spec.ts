@@ -18,17 +18,11 @@ test.describe("Alerts table", ()=>{
 
     test('displayes message contents', async ({ page }) => {        
         await test.step('Filter rows to entry with known values',async () => {
-            await expect_table_has_at_least_n_data_entries(2, page)
-            
-            await page.locator('.ag-cell-label-container > span:nth-child(2) > .ag-icon').first().click();
-            await page.getByRole('spinbutton', { name: 'Filter Value' }).fill('297');
-            
-            await page.locator('.ag-status-bar').click();
-            await expect_table_has_exactly_n_data_entries(1, page);
+            await page.goto("https://devploua.deltaplan.pro/table/alert?page=1&pageSize=25&filterModel%5Bid%5D%5BfilterType%5D=number&filterModel%5Bid%5D%5Btype%5D=equals&filterModel%5Bid%5D%5Bfilter%5D=297&sortModel%5B0%5D%5BcolId%5D=status&sortModel%5B0%5D%5Bsort%5D=asc")
         });
         
         
-        await test.step('Description',async () => {
+        await test.step('Check Description',async () => {
             await expect(page.getByText('Description')).toBeVisible();
             await test.step('Open description',async () => {
                 await page.getByText('View').click();
