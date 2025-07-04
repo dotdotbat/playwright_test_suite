@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import * as os from "node:os";
 require("dotenv").config()
 /**
  * Read environment variables from file.
@@ -31,6 +32,12 @@ export default defineConfig({
       {
         resultsDir: "allure-results",
         suiteTitle: false,
+        environmentInfo: {
+          os_platform: os.platform(),
+          os_release: os.release(),
+          os_version: os.version(),
+          node_version: process.version,
+        },
       },
     ],
   ],

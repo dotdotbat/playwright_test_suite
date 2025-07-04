@@ -1,6 +1,6 @@
 import test, { expect } from 'playwright/test';
 import { scroll_to_reveal_rest_of_the_table } from '../../../../util-steps';
-import { title } from 'process';
+import * as allure from "allure-js-commons";
 
 test.describe("table of", () => {
 
@@ -143,6 +143,8 @@ test.describe("table of", () => {
     ].forEach(({ tableTitle, filterURL, table_width_in_scrolls, is_slow_loading_table = false }) => {
 
         test(`${tableTitle} values`, async ({ page }) => {
+            allure.parameter("Table Title", tableTitle);
+            
             if(is_slow_loading_table){
                 test.slow();
             }
