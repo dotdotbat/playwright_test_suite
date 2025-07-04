@@ -31,7 +31,9 @@ test.describe("API", () => {
     expect(deletion_response.ok()).toBeTruthy();
     expect(await does_merchant_exist(page, uuid)).not.toBeTruthy();
   });
-  test('existance check', async ({ page }) => {
+  test('existance check',{
+    tag:"@smoke"
+  }, async ({ page }) => {
     const nonesenseUUID = 'this-uuid-should-not-get-a-merchant';
     expect(await does_merchant_exist(page, nonesenseUUID)).toBeFalsy();
     const QARoboMerchantUUID = 'e0f63f86-c399-4d6a-8506-e0bfec7b9057';

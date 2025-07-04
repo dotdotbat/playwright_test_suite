@@ -2,7 +2,9 @@ import test, { expect } from 'playwright/test';
 import { scroll_to_reveal_rest_of_the_table } from '../../../../../util-steps';
 
 test.describe("Merchant table", () => {
-  test('can be navigated to', async ({ page }) => {
+  test('can be navigated to',{
+    tag:"@smoke"
+  }, async ({ page }) => {
     await page.goto('https://devploua.deltaplan.pro/');
     await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
     try {

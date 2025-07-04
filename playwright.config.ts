@@ -68,7 +68,7 @@ export default defineConfig({
       testDir:"tests/client/dashboard",
     },
     {
-      name: 'Admin Dashboard',
+      name: 'Admin Dashboard smoke',
       use: {  
         storageState:"playwright/.auth/admin.json",
         httpCredentials:{
@@ -77,6 +77,19 @@ export default defineConfig({
         },
       },
       dependencies: ['admin setup'],
+      testDir: "tests/admin/dashboard",
+      grep:/@smoke/,
+    },
+    {
+      name: 'Admin Dashboard',
+      use: {  
+        storageState:"playwright/.auth/admin.json",
+        httpCredentials:{
+          username:String(process.env.HTTP_POPUP_USERNAME),
+          password:String(process.env.HTTP_POPUP_PASSWORD)
+        },
+      },
+      dependencies: ['Admin Dashboard smoke'],
       testDir:"tests/admin/dashboard",
 
     },

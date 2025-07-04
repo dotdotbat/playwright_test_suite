@@ -3,7 +3,9 @@ import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_da
 require("dotenv").config()
 
 test.describe("Shops table", () => {
-    test('can be navigated to', async ({ page }) => {
+    test('can be navigated to',{
+        tag:"@smoke"
+    }, async ({ page }) => {
         await page.goto('https://devploua.deltaplan.pro/');
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
         try {

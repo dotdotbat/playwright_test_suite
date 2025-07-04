@@ -12,7 +12,7 @@ setup('authenticate', async ({ page }) => {
     const dashboard_username =      String(process.env.ADMIN_DASHBOARD_USERNAME);
     const dashboard_password =      String(process.env.ADMIN_DASHBOARD_PASSWORD);
     const otpKey =                  String(process.env.ADIMN_OTP_KEY);
-    setup.slow();
+    
     await setup.step('Enter page',async () => {
         await page.goto('https://devploua.deltaplan.pro/');
         await page.waitForLoadState('domcontentloaded');
@@ -21,9 +21,10 @@ setup('authenticate', async ({ page }) => {
     try{
         //can we see the main page as if we are logged in?
         await setup.step('Auth status check',async () => {
-            await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible({timeout:10000})
+            await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible({timeout:8000})
         });
     }catch{
+        setup.slow();
         await setup.step('Logged out status confirmation',async () => {
             await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
         });
@@ -39,7 +40,7 @@ setup('authenticate', async ({ page }) => {
         });
     }
     await setup.step('login status confirmation',async () => {
-        await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible({timeout:10000});
     });
     
     await setup.step('Ensure +0 timezone',async () => {
