@@ -4,8 +4,8 @@
     - row "Related Info":
       - columnheader "Related"
       - columnheader "Info"
-    - row "Manual Payment Link Payment Lock Transaction From Address Received At Finish At Created Updated":
-      - columnheader "Manual"
+    - row "Tags Payment Link Payment Lock Transaction From Address Received At Finish At Created Updated":
+      - columnheader "Tags"
       - columnheader "Payment Link"
       - columnheader "Payment Lock"
       - columnheader "Transaction"
@@ -15,8 +15,8 @@
       - columnheader "Created"
       - columnheader "Updated"
   - rowgroup:
-    - row /TOQOZB payment outgoing_payment \d+, Jul \d+ \(\d+:\d+\) \d+, Mar \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\)/:
-      - gridcell
+    - row /— TOQOZB payment outgoing_payment \d+, Jul \d+ \(\d+:\d+\) \d+, Mar \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\)/:
+      - gridcell "—"
       - gridcell "TOQOZB":
         - link "TOQOZB":
           - /url: https://devploua.deltaplan.pro/table/incoming_payment_link/68bc5ecf-1159-11f0-8f41-be337fc2f577

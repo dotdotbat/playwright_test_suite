@@ -26,7 +26,11 @@ const merchantCreationTestCases = LawTypeOptions.flatMap(lawType =>
 
 
 test.describe("Merchant", () => {
-  test("card fields", async ({ page }) => {
+  test.fail("card fields", async ({ page }) => {
+    allure.issue(
+      "https://trello.com/c/nkk9wbSl",
+      "поломка ссылки на транзакции мерчанта из карточки мерчанта"
+    )
     await test.step("open card with known values", async () => {
       await page.goto("https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057");
     })

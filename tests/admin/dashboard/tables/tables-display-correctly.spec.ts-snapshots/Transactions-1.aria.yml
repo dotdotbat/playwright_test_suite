@@ -4,9 +4,7 @@
     - row "Trade Ecosystem":
       - columnheader "Trade"
       - columnheader "Ecosystem"
-    - row "Subject ID Merchant Shop Law Type Blockchain Currency Amount TX Manual Created":
-      - columnheader "Subject ID"
-      - columnheader "Merchant"
+    - row "Shop Law Type Blockchain Currency Amount TX Manual Tags Created":
       - columnheader "Shop"
       - columnheader "Law Type"
       - columnheader "Blockchain"
@@ -14,15 +12,10 @@
       - columnheader "Amount"
       - columnheader "TX"
       - columnheader "Manual"
+      - columnheader "Tags"
       - columnheader "Created"
   - rowgroup:
-    - row /payment QA robomerchant QA roboshop Full Polygon USDT \d+\.\d+ \d+, May \d+ \(\d+:\d+\)/:
-      - gridcell "payment":
-        - link "payment":
-          - /url: https://devploua.deltaplan.pro/table/outgoing_payment/76c5686b-d861-11ef-883f-be337fc2f577
-      - gridcell "QA robomerchant":
-        - link "QA robomerchant":
-          - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+    - row /QA roboshop Full Polygon USDT \d+\.\d+ — \d+, May \d+ \(\d+:\d+\)/:
       - gridcell "QA roboshop":
         - link "QA roboshop":
           - /url: https://devploua.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
@@ -32,6 +25,7 @@
       - gridcell /\d+\.\d+/
       - gridcell
       - gridcell
+      - gridcell "—"
       - gridcell /\d+, May \d+ \(\d+:\d+\)/
   - rowgroup
   - rowgroup

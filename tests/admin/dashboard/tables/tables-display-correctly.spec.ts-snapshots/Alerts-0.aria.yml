@@ -1,35 +1,34 @@
 - text: 1 to 1 of 1. Page 1 of 1
 - grid:
   - rowgroup:
-    - row "Info":
-      - columnheader "Info"
-    - row "# Title Description Subject Subject ID Merchant Status Created Updated":
+    - row
+    - row "# Subject Subject ID Title Description Subject Subject ID Merchant Status":
       - columnheader "#"
+      - columnheader "Subject"
+      - columnheader "Subject ID"
       - columnheader "Title"
       - columnheader "Description"
       - columnheader "Subject"
       - columnheader "Subject ID"
       - columnheader "Merchant"
       - columnheader "Status"
-      - columnheader "Created"
-      - columnheader "Updated"
   - rowgroup:
-    - row /Solved \d+ Support Inquiry View user QA robouser owner \d+, Jun \d+ \(\d+:\d+\) \d+, Jun \d+ \(\d+:\d+\)/:
+    - row /Solved \d+ user QA robouser owner Support Inquiry View user 89512f\.\.\.a7f11b/:
       - gridcell "Solved"
       - gridcell /\d+/:
         - link /\d+/:
           - /url: https://devploua.deltaplan.pro/table/alert/297
-      - gridcell "Support Inquiry"
-      - gridcell "View"
       - gridcell "user"
       - gridcell "QA robouser owner":
         - link "QA robouser owner":
           - /url: https://devploua.deltaplan.pro/table/user/89512fa3-c6ff-42c1-b84f-6c10b4a7f11b
+      - gridcell "Support Inquiry"
+      - gridcell "View"
+      - gridcell "user"
+      - gridcell "89512f...a7f11b"
       - gridcell:
         - link:
           - /url: https://devploua.deltaplan.pro/table/merchant/0
-      - gridcell /\d+, Jun \d+ \(\d+:\d+\)/
-      - gridcell /\d+, Jun \d+ \(\d+:\d+\)/
   - rowgroup
   - rowgroup
   - rowgroup

@@ -4,7 +4,7 @@
     - row "Fee Related":
       - columnheader "Fee"
       - columnheader "Related"
-    - row "Notless Fix Reference Scope Status Treatment Manual Payment Link Payment Lock Transaction From Address Received At":
+    - row "Notless Fix Reference Scope Status Treatment Manual Tags Payment Link Payment Lock Transaction From Address":
       - columnheader "Notless"
       - columnheader "Fix"
       - columnheader "Reference"
@@ -12,13 +12,13 @@
       - columnheader "Status"
       - columnheader "Treatment"
       - columnheader "Manual"
+      - columnheader "Tags"
       - columnheader "Payment Link"
       - columnheader "Payment Lock"
       - columnheader "Transaction"
       - columnheader "From Address"
-      - columnheader "Received At"
   - rowgroup:
-    - row /\d+\.\d+ \d+\.\d+ oxford link failed TOQOZB payment outgoing_payment \d+, Jul \d+ \(\d+:\d+\)/:
+    - row /\d+\.\d+ \d+\.\d+ oxford link failed — TOQOZB payment outgoing_payment/:
       - gridcell /\d+\.\d+/
       - gridcell /\d+\.\d+/
       - gridcell "oxford"
@@ -26,6 +26,7 @@
       - gridcell "failed"
       - gridcell
       - gridcell
+      - gridcell "—"
       - gridcell "TOQOZB":
         - link "TOQOZB":
           - /url: https://devploua.deltaplan.pro/table/incoming_payment_link/68bc5ecf-1159-11f0-8f41-be337fc2f577
@@ -36,7 +37,6 @@
         - link "outgoing_payment":
           - /url: https://devploua.deltaplan.pro/table/wallet_transaction/bcfdf2d1-d995-11ef-883f-be337fc2f577
       - gridcell
-      - gridcell /\d+, Jul \d+ \(\d+:\d+\)/
   - rowgroup
   - rowgroup
   - rowgroup
