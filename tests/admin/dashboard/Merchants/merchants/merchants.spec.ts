@@ -26,11 +26,8 @@ const merchantCreationTestCases = LawTypeOptions.flatMap(lawType =>
 
 
 test.describe("Merchant", () => {
-  test.fail("card fields", async ({ page }) => {
-    allure.issue(
-      "https://trello.com/c/nkk9wbSl",
-      "поломка ссылки на транзакции мерчанта из карточки мерчанта"
-    )
+  test("card fields", async ({ page }) => {
+    
     await test.step("open card with known values", async () => {
       await page.goto("https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057");
     })
@@ -196,15 +193,13 @@ test.describe("Merchant", () => {
             - row /Balances \\d+ items Add New/:
               - cell "Balances":
                 - link "Balances":
-                  - /url: https://devploua.deltaplan.pro/table/balance?subject=merchant&subject_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: https://devploua.deltaplan.pro/table/balance/merchant?filterModel%5Bsubject_id%5D%5BfilterType%5D=text&filterModel%5Bsubject_id%5D%5Btype%5D=equals&filterModel%5Bsubject_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
               - cell /\\d+ items/
               - cell
               - cell "Add New":
                 - link "Add New":
                   - /url: https://devploua.deltaplan.pro/table/balance/new?subject=merchant&subject_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
         `);
-
-
 
   });
 

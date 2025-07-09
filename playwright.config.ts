@@ -89,7 +89,7 @@ export default defineConfig({
           password:String(process.env.HTTP_POPUP_PASSWORD)
         },
       },
-      dependencies: ['Admin Dashboard smoke'],
+      dependencies: process.env.IS_SERVER ? ['Admin Dashboard smoke'] : [],
       testDir:"tests/admin/dashboard",
 
     },
