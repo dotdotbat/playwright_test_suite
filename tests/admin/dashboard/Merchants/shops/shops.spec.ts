@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { create_shop, delete_all_shops_with_title, delete_shop, does_shop_exist, does_shop_with_title_exist, get_first_shop_by_title } from './api-helpers';
+import { create_entity, delete_all_entities_with_title, delete_entity, does_entity_exist, does_entity_with_title_exist, get_first_entity_by_title } from '../../api-helpers';
 require("dotenv").config()
-
+const entityType = "shop";
 test.describe("Shop", () => {
   test("can be created", async ({ page }) => {
     // test.slow();
     const shop_title = 'Mayfly QA roboshop created for a creation test';
-    await delete_all_shops_with_title(page, shop_title);
+    await delete_all_entities_with_title(page, entityType, shop_title);
     await page.goto("https://devploua.deltaplan.pro/table/shop");
     await page.getByRole('button', { name: 'Create' }).click();
     await test.step("fill the fields in", async () => {
@@ -32,7 +32,7 @@ test.describe("Shop", () => {
 
     await page.getByRole('button', { name: 'Save' }).click();
 
-    const shop_uuid = await get_first_shop_by_title(page, shop_title)
+    const shop_uuid = await get_first_entity_by_title(page, entityType, shop_title)
     await expect(page.getByText(shop_title + '(Shop)UUID')).toMatchAriaSnapshot(`
       - text: Mayfly Qa Roboshop Created For A Creation Test (Shop)
       - table:
@@ -101,17 +101,13 @@ test.describe("Shop", () => {
         - /url: https://devploua.deltaplan.pro/table/shop/${shop_uuid}/edit
     `)
 
-    expect(await does_shop_with_title_exist(page, shop_title)).toBeTruthy();
-
-    await delete_shop(page, shop_uuid)
-
-    expect(await does_shop_with_title_exist(page, shop_title)).toBeFalsy();
-
+    expect(await does_entity_with_title_exist(page, entityType, shop_title)).toBeTruthy();
+    await delete_entity(page, entityType, shop_uuid)
   })
 
   test("can be deleted", async ({ page }) => {
     const shop_title = "deletion testing shop";
-    await delete_all_shops_with_title(page, shop_title);
+    await delete_all_entities_with_title(page, entityType, shop_title);
     const shop_parameters = {
       "title": shop_title,
       "description": "this shop was created for testing shop deletion and should not exist for long",
@@ -127,16 +123,15 @@ test.describe("Shop", () => {
       "moderation": "not_needed",
       "is_active": false,
     };
-    const shop_uuid = await create_shop(page, shop_parameters);
-    expect(await does_shop_exist(page, shop_uuid)).toBeTruthy();
+    const shop_uuid = await create_entity(page, entityType, shop_parameters);
+    expect(await does_entity_exist(page, entityType, shop_uuid)).toBeTruthy();
     await page.goto("https://devploua.deltaplan.pro/table/shop/" + shop_uuid)
     page.once('dialog', dialog => {
       console.log(`Dialog message: ${dialog.message()}`);
       dialog.accept()//.catch(() => {});
     });
     await page.getByRole('button', { name: 'Delete' }).click();
-    expect(await does_shop_exist(page, shop_uuid)).toBeFalsy();
-    
+    expect(await does_entity_exist(page, entityType, shop_uuid)).toBeFalsy();
   })
 })
 
