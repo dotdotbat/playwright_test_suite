@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import {create_standard_entity_with_title, delete_all_entities_with_title, delete_entity, does_entity_exist, does_entity_with_title_exist, get_first_entity_by_title } from '../../api-helpers';
+import { create_standard_entity_with_title, delete_all_entities_with_title, delete_entity, does_entity_exist, does_entity_with_title_exist, get_first_entity_by_title, is_entity_active } from '../../api-helpers';
 require("dotenv").config()
 const entityType = "shop";
 test.describe("Shop", () => {
@@ -118,5 +118,22 @@ test.describe("Shop", () => {
     await page.getByRole('button', { name: 'Delete' }).click();
     expect(await does_entity_exist(page, entityType, shop_uuid)).toBeFalsy();
   })
+
+  test(`Shop Activation and Deactivation`, async ({ page }) => {
+    const test_title = "temp shop for activation and deactivation tests"
+    const uuid = await create_standard_entity_with_title(page, "shop", test_title);
+
+    await test.step("open the card of the shop created for this test", async () => {
+      await page.goto(`https://devploua.deltaplan.pro/table/shop/${uuid}`);
+    })
+
+    expect(await is_entity_active(page, "shop", uuid), { message: "Created shop should be active" }).toBeTruthy();
+    await page.getByRole('button', { name: 'Deactivate' }).click();
+    expect(await is_entity_active(page, "shop", uuid)).toBeFalsy();
+    await expect(page.getByRole('button', { name: 'Activate' })).toBeVisible();
+    await page.getByRole('button', { name: 'Activate' }).click();
+    expect(await is_entity_active(page, "shop", uuid)).toBeTruthy();
+    await delete_entity(page, "shop", uuid);
+  });
 })
 
