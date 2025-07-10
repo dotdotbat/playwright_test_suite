@@ -126,7 +126,6 @@ test.describe("Shop", () => {
     await test.step("open the card of the shop created for this test", async () => {
       await page.goto(`https://devploua.deltaplan.pro/table/shop/${uuid}`);
     })
-
     expect(await is_entity_active(page, "shop", uuid), { message: "Created shop should be active" }).toBeTruthy();
     await page.getByRole('button', { name: 'Deactivate' }).click();
     expect(await is_entity_active(page, "shop", uuid)).toBeFalsy();

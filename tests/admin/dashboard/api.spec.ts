@@ -14,6 +14,11 @@ const testCases = [
       uuid: '3f7fbd16-8c63-443e-8142-05e5be2c0bdd',
       title: 'QA roboshop'
     }
+  },{testedEntityType: 'user',
+    sampleEntity: {
+      uuid: '4969c8af-0e8d-49b7-a39f-acd1230a0387',
+      title: 'QA robouser'
+    }
   },
 ] as const;
 
