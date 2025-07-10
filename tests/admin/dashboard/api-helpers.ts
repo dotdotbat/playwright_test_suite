@@ -269,3 +269,11 @@ export async function create_standard_entity_with_title(
     const uuid =  await create_entity(page, type, entity_creation_parameters);
     return uuid;
 }
+
+export async function gotoEntityCard(
+    page:Page,
+    type:EntityType,
+    uuid:string
+){
+    await page.goto(`https://devploua.deltaplan.pro/table/${type}/${uuid}`);
+}
