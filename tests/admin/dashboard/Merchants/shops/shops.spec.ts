@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { create_entity, delete_all_entities_with_title, delete_entity, does_entity_exist, does_entity_with_title_exist, get_first_entity_by_title } from '../../api-helpers';
+import {create_standard_entity_with_title, delete_all_entities_with_title, delete_entity, does_entity_exist, does_entity_with_title_exist, get_first_entity_by_title } from '../../api-helpers';
 require("dotenv").config()
 const entityType = "shop";
 test.describe("Shop", () => {
@@ -108,22 +108,7 @@ test.describe("Shop", () => {
   test("can be deleted", async ({ page }) => {
     const shop_title = "deletion testing shop";
     await delete_all_entities_with_title(page, entityType, shop_title);
-    const shop_parameters = {
-      "title": shop_title,
-      "description": "this shop was created for testing shop deletion and should not exist for long",
-      "merchant_id": "e0f63f86-c399-4d6a-8506-e0bfec7b9057",
-      "url": "https://url.com",
-      "callback_url": "https://callback.com",
-      "success_url": "https://success.com",
-      "fail_url": "https://fail.com",
-      "outgoing_api_key": "outapi",
-      "incoming_api_key": "inapi",
-      "payment_tolerance": 0.04,
-      "general_api_key": "genapi",
-      "moderation": "not_needed",
-      "is_active": false,
-    };
-    const shop_uuid = await create_entity(page, entityType, shop_parameters);
+    const shop_uuid = await create_standard_entity_with_title(page, entityType, shop_title);
     expect(await does_entity_exist(page, entityType, shop_uuid)).toBeTruthy();
     await page.goto("https://devploua.deltaplan.pro/table/shop/" + shop_uuid)
     page.once('dialog', dialog => {

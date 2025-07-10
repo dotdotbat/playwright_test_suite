@@ -205,7 +205,7 @@ interface MerchantParameters {
 
 type entityCreationParameters = ShopParameters | MerchantParameters;
 
-export async function create_entity(
+async function create_entity(
   page: Page,
   type: EntityType,
   params: entityCreationParameters
@@ -226,4 +226,46 @@ export async function create_entity(
   );
   const data = await response.json();
   return String(data.id); // uuid
+}
+const creation_parameters = {
+  'merchant': {
+    "title": "api test",
+    "description": "These merchants should be created and deleted for testing purposes, they should not exist for long",
+    "country_id": 17,
+    "address": "localhost",
+    "registration_number": "2",
+    "sin": "curiosity",
+    "manager": "Daniel",
+    "law_type": "card",
+    "is_paying_from_own_wallet": 1,
+    "is_active": 0,
+  },
+  'shop': {
+    "title": "temporary shop",
+    "description": "this shop was created for autotesting purposes and should not exist for long",
+    "merchant_id": "e0f63f86-c399-4d6a-8506-e0bfec7b9057",
+    "url": "https://url.com",
+    "callback_url": "https://callback.com",
+    "success_url": "https://success.com",
+    "fail_url": "https://fail.com",
+    "outgoing_api_key": "outapi",
+    "incoming_api_key": "incapi",
+    "payment_tolerance": 0.04,
+    "general_api_key": "genapi",
+    "moderation": "not_needed",
+    "is_active": false,
+  }
+}
+
+export async function create_standard_entity_with_title(
+    page:Page,
+    type:EntityType,
+    title:string
+):Promise<string> {
+    const entity_creation_parameters = {
+        ...creation_parameters[type],
+        title:title
+    }
+    const uuid =  await create_entity(page, type, entity_creation_parameters);
+    return uuid;
 }

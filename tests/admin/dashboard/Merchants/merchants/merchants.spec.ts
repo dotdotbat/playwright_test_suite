@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import * as allure from "allure-js-commons";
-import { create_entity, delete_all_entities_with_title, delete_entity, does_entity_exist, is_entity_active } from '../../api-helpers';
+import {create_standard_entity_with_title, delete_all_entities_with_title, delete_entity, does_entity_exist, is_entity_active } from '../../api-helpers';
 require("dotenv").config()
 
 const temporaryMerchantTitle = "Temp QA roboMerchant";
@@ -205,19 +205,7 @@ test.describe("Merchant", () => {
 
   test("Activation and Deactivation", async ({ page }) => {
     const test_title = "temp merchant for activation and deactivation tests"
-    const merchant_parameters = {
-      "title": test_title,
-      "description": "created via the admin API",
-      "country_id": 17,
-      "address": "Did you know",
-      "registration_number": "that the is_paying_from_own_wallet",
-      "sin": "doesn't accept booleans?",
-      "manager": "Well I did not",
-      "law_type": "card",
-      "is_paying_from_own_wallet": 1,
-      "is_active": 0,
-    };
-    const uuid = await create_entity(page, "merchant", merchant_parameters);
+    const uuid = await create_standard_entity_with_title(page, "merchant", test_title);
 
 
     await test.step("open the card of the merchant created for this test", async () => {
@@ -305,20 +293,8 @@ test.describe("Merchant", () => {
   });
 
   test("can be deleted", async ({ page }) => {
-    const test_title = "Doomed merchant created only to be deleted"
-    const merchant_parameters = {
-      "title": test_title,
-      "description": "created via the core API",
-      "country_id": 17,
-      "address": "Did you know",
-      "registration_number": "that the is_paying_from_own_wallet",
-      "sin": "doesn't accept booleans?",
-      "manager": "Well I did not",
-      "law_type": "card",
-      "is_paying_from_own_wallet": 1,
-      "is_active": 0,
-    };
-    const uuid = await create_entity(page, "merchant", merchant_parameters);
+    const test_title = "Doomed merchant created only to be deleted";
+    const uuid = await create_standard_entity_with_title(page, "merchant", test_title);
     await page.goto(`https://devploua.deltaplan.pro/table/merchant/${uuid}`)
     expect(await does_entity_exist(page, "merchant", uuid)).toBeTruthy();
     page.once('dialog', dialog => {
