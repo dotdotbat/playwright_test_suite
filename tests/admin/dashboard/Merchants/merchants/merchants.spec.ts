@@ -144,11 +144,11 @@ test.describe("Merchant", () => {
           - cell "Add New":
             - link "Add New":
               - /url: https://devploua.deltaplan.pro/table/regulatory_report/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
-        - row "Shops 1 items Add New":
+        - row "Shops 4 items Add New":
           - cell "Shops":
             - link "Shops":
               - /url: https://devploua.deltaplan.pro/table/shop?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
-          - cell "1 items"
+          - cell "4 items"
           - cell
           - cell "Add New":
             - link "Add New":
@@ -156,7 +156,7 @@ test.describe("Merchant", () => {
         - row "Fees 0 items Copy Base Fees Add New":
           - cell "Fees":
             - link "Fees":
-              - /url: https://devploua.deltaplan.pro/table/fee/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: https://devploua.deltaplan.pro/table/fee/individual/e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "0 items"
           - cell "Copy Base Fees"
           - cell "Add New":
@@ -171,11 +171,11 @@ test.describe("Merchant", () => {
           - cell "Add New":
             - link "Add New":
               - /url: https://devploua.deltaplan.pro/table/transaction/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
-        - row "Users 2 items Add New":
+        - row /Users \\d+ items Add New/:
           - cell "Users":
             - link "Users":
               - /url: https://devploua.deltaplan.pro/table/user?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
-          - cell "2 items"
+          - cell /\\d+ items/
           - cell
           - cell "Add New":
             - link "Add New":

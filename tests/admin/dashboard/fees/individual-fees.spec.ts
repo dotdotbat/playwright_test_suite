@@ -10,6 +10,6 @@ test.describe("Individual fees table", ()=>{
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
         await expect(page.getByRole('link', { name: 'individual fees' })).toBeVisible();
         await page.getByRole('link', { name: 'individual fees' }).click();
-        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/fee')
+        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/fee/individual')
     });
 })
