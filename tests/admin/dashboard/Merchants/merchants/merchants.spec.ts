@@ -25,7 +25,7 @@ const merchantCreationTestCases = LawTypeOptions.flatMap(lawType =>
 
 
 test.describe("Merchant", () => {
-  test("card fields", async ({ page }) => {
+  test("card fields", async ({ page, request}) => {
     
     await test.step("open card with known values", async () => {
       await page.goto("https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057");
@@ -203,33 +203,33 @@ test.describe("Merchant", () => {
   });
 
 
-  test.skip("merchant Activation and Deactivation cascade", async ({ page }) => {
+  test.skip("merchant Activation and Deactivation cascade", async ({ page, request}) => {
     const test_title = "temp merchant for activation and deactivation tests"
-    const uuid = await create_standard_entity_with_title(page, "merchant", test_title);
+    const uuid = await create_standard_entity_with_title(request, "merchant", test_title);
 
 
     await test.step("open the card of the merchant created for this test", async () => {
       await page.goto(`https://devploua.deltaplan.pro/table/merchant/${uuid}`);
     })
 
-    expect(await is_entity_active(page, "merchant", uuid), { message: "Created merchant should be active" }).toBeTruthy();
+    expect(await is_entity_active(request, "merchant", uuid), { message: "Created merchant should be active" }).toBeTruthy();
     await page.getByRole('button', { name: 'Deactivate' }).click();
-    expect(await is_entity_active(page, "merchant", uuid)).toBeFalsy();
+    expect(await is_entity_active(request, "merchant", uuid)).toBeFalsy();
     await expect(page.getByRole('button', { name: 'Activate' })).toBeVisible();
     await page.getByRole('button', { name: 'Activate' }).click();
-    expect(await is_entity_active(page, "merchant", uuid)).toBeTruthy();
-    await delete_entity(page, "merchant", uuid);
+    expect(await is_entity_active(request, "merchant", uuid)).toBeTruthy();
+    await delete_entity(request, "merchant", uuid);
   });
 
   test.describe("Can be created with", () => {
     merchantCreationTestCases.forEach(({ lawType, ownWallet }) => {
       const distinct_temporaryMerchantTitle = temporaryMerchantTitle + `with ${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`;
 
-      test(`${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`, async ({ page }) => {
+      test(`${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`, async ({ page, request}) => {
         allure.parameter("Law type", lawType);
         allure.parameter("Own Wallet", ownWallet.toString());
         test.slow()
-        await delete_all_entities_with_title(page, "merchant", distinct_temporaryMerchantTitle);
+        await delete_all_entities_with_title(request, "merchant", distinct_temporaryMerchantTitle);
         await page.goto("https://devploua.deltaplan.pro/table/merchant");
         await test.step('Click "Create" button', async () => {
           await page.getByRole('button', { name: 'Create' }).click();
@@ -286,23 +286,23 @@ test.describe("Merchant", () => {
 
 
         await test.step('delete the merchant', async () => {
-          await delete_all_entities_with_title(page, "merchant", distinct_temporaryMerchantTitle);
+          await delete_all_entities_with_title(request, "merchant", distinct_temporaryMerchantTitle);
         });
       });
     });
   });
 
-  test("can be deleted", async ({ page }) => {
+  test("can be deleted", async ({ page, request}) => {
     const test_title = "Doomed merchant created only to be deleted";
-    const uuid = await create_standard_entity_with_title(page, "merchant", test_title);
+    const uuid = await create_standard_entity_with_title(request, "merchant", test_title);
     await page.goto(`https://devploua.deltaplan.pro/table/merchant/${uuid}`)
-    expect(await does_entity_exist(page, "merchant", uuid)).toBeTruthy();
+    expect(await does_entity_exist(request, "merchant", uuid)).toBeTruthy();
     page.once('dialog', dialog => {
       console.log(`Dialog message: ${dialog.message()}`);
       dialog.accept().catch(() => { });
     });
     await page.getByRole('button', { name: 'Delete' }).click();
-    expect(await does_entity_exist(page, "merchant", uuid)).toBeFalsy();
+    expect(await does_entity_exist(request, "merchant", uuid)).toBeFalsy();
   })
 });
 

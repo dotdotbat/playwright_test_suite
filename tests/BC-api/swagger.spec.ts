@@ -16,7 +16,6 @@ test('root', async ({request})=>{
 })
 
 test('API health', async ({request})=>{
-   = await request.storageState({})
   const response = await request.get("https://devzapada.deltaplan.pro/health");
   expect(response.ok()).toBeTruthy();
 })

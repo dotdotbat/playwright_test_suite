@@ -20,9 +20,9 @@ test.describe("Users table", ()=>{
 });
 
 test.describe("User", ()=>{
-    test('can be created and deleted', async ({page})=>{
+    test('can be created and deleted', async ({page, request})=>{
         const test_title = 'Creation form filling test user';
-        await delete_all_entities_with_title(page, 'user', test_title);
+        await delete_all_entities_with_title(request, 'user', test_title);
         
         await test.step('open create user dialog', async () => {
             await page.goto("https://devploua.deltaplan.pro/table/user/new");
@@ -42,8 +42,8 @@ test.describe("User", ()=>{
         await test.step('save', async () => {
             await page.getByRole('button', { name: 'Save' }).click();
         });
-        expect(await does_entity_with_title_exist(page,'user', test_title)).toBe(true);
-        await delete_all_entities_with_title(page, 'user', test_title);
+        expect(await does_entity_with_title_exist(request,'user', test_title)).toBe(true);
+        await delete_all_entities_with_title(request, 'user', test_title);
 
         page.once('dialog', dialog => {
           console.log(`Dialog message: ${dialog.message()}`);

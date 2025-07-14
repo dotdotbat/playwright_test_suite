@@ -3,10 +3,10 @@ import { create_standard_entity_with_title, delete_all_entities_with_title, dele
 require("dotenv").config()
 const entityType = "shop";
 test.describe("Shop", () => {
-  test("can be created", async ({ page }) => {
+  test("can be created", async ({ page, request }) => {
     // test.slow();
     const shop_title = 'Mayfly QA roboshop created for a creation test';
-    await delete_all_entities_with_title(page, entityType, shop_title);
+    await delete_all_entities_with_title(request, entityType, shop_title);
     await page.goto("https://devploua.deltaplan.pro/table/shop");
     await page.getByRole('button', { name: 'Create' }).click();
     await test.step("fill the fields in", async () => {
@@ -32,7 +32,7 @@ test.describe("Shop", () => {
 
     await page.getByRole('button', { name: 'Save' }).click();
 
-    const shop_uuid = await get_first_entity_by_title(page, entityType, shop_title)
+    const shop_uuid = await get_first_entity_by_title(request, entityType, shop_title)
     await expect(page.getByText(shop_title + '(Shop)UUID')).toMatchAriaSnapshot(`
       - text: Mayfly Qa Roboshop Created For A Creation Test (Shop)
       - table:
@@ -101,38 +101,38 @@ test.describe("Shop", () => {
         - /url: https://devploua.deltaplan.pro/table/shop/${shop_uuid}/edit
     `)
 
-    expect(await does_entity_with_title_exist(page, entityType, shop_title)).toBeTruthy();
-    await delete_entity(page, entityType, shop_uuid)
+    expect(await does_entity_with_title_exist(request, entityType, shop_title)).toBeTruthy();
+    await delete_entity(request, entityType, shop_uuid)
   })
 
-  test("can be deleted", async ({ page }) => {
+  test("can be deleted", async ({ page, request }) => {
     const shop_title = "deletion testing shop";
-    await delete_all_entities_with_title(page, entityType, shop_title);
-    const shop_uuid = await create_standard_entity_with_title(page, entityType, shop_title);
-    expect(await does_entity_exist(page, entityType, shop_uuid)).toBeTruthy();
+    await delete_all_entities_with_title(request, entityType, shop_title);
+    const shop_uuid = await create_standard_entity_with_title(request, entityType, shop_title);
+    expect(await does_entity_exist(request, entityType, shop_uuid)).toBeTruthy();
     await page.goto("https://devploua.deltaplan.pro/table/shop/" + shop_uuid)
     page.once('dialog', dialog => {
       console.log(`Dialog message: ${dialog.message()}`);
       dialog.accept()//.catch(() => {});
     });
     await page.getByRole('button', { name: 'Delete' }).click();
-    expect(await does_entity_exist(page, entityType, shop_uuid)).toBeFalsy();
+    expect(await does_entity_exist(request, entityType, shop_uuid)).toBeFalsy();
   })
 
-  test.skip(`Shop Activation and Deactivation cascade`, async ({ page }) => {
+  test.skip(`Shop Activation and Deactivation cascade`, async ({ page, request }) => {
     const test_title = "temp shop for activation and deactivation tests"
-    const uuid = await create_standard_entity_with_title(page, "shop", test_title);
+    const uuid = await create_standard_entity_with_title(request, "shop", test_title);
 
     await test.step("open the card of the shop created for this test", async () => {
       await page.goto(`https://devploua.deltaplan.pro/table/shop/${uuid}`);
     })
-    expect(await is_entity_active(page, "shop", uuid), { message: "Created shop should be active" }).toBeTruthy();
+    expect(await is_entity_active(request, "shop", uuid), { message: "Created shop should be active" }).toBeTruthy();
     await page.getByRole('button', { name: 'Deactivate' }).click();
-    expect(await is_entity_active(page, "shop", uuid)).toBeFalsy();
+    expect(await is_entity_active(request, "shop", uuid)).toBeFalsy();
     await expect(page.getByRole('button', { name: 'Activate' })).toBeVisible();
     await page.getByRole('button', { name: 'Activate' }).click();
-    expect(await is_entity_active(page, "shop", uuid)).toBeTruthy();
-    await delete_entity(page, "shop", uuid);
+    expect(await is_entity_active(request, "shop", uuid)).toBeTruthy();
+    await delete_entity(request, "shop", uuid);
   });
 })
 
