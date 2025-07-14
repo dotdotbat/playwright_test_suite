@@ -83,6 +83,7 @@ export default defineConfig({
     {
       name: 'Admin Dashboard',
       use: {  
+        baseURL:"https://devploua.deltaplan.pro/",
         storageState:"playwright/.auth/admin.json",
         httpCredentials:{
           username:String(process.env.HTTP_POPUP_USERNAME),
@@ -93,7 +94,12 @@ export default defineConfig({
       testDir:"tests/admin/dashboard",
 
     },
-    {name:"swagger", testMatch:"swagger.spec.ts"},
+    {name:"BC API", testDir:"tests/BC-api", use:{
+      baseURL:"https://devzapada.deltaplan.pro",
+      extraHTTPHeaders:{
+        'x-api-key':String(process.env.BC_API_KEY),
+      }
+    }},
 
   ],
 

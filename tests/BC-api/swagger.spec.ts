@@ -10,8 +10,14 @@ test('UI availability', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'transactions', exact: true })).toBeVisible();
 });
 
-test('API health', async ({page})=>{
-  const response = await page.request.get("https://devzapada.deltaplan.pro/health");
+test('root', async ({request})=>{
+  const response = await request.get("/");
+  expect(response.ok()).toBeTruthy();
+})
+
+test('API health', async ({request})=>{
+   = await request.storageState({})
+  const response = await request.get("https://devzapada.deltaplan.pro/health");
   expect(response.ok()).toBeTruthy();
 })
 

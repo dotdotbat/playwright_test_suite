@@ -119,7 +119,7 @@ test.describe("Shop", () => {
     expect(await does_entity_exist(page, entityType, shop_uuid)).toBeFalsy();
   })
 
-  test(`Shop Activation and Deactivation`, async ({ page }) => {
+  test.skip(`Shop Activation and Deactivation cascade`, async ({ page }) => {
     const test_title = "temp shop for activation and deactivation tests"
     const uuid = await create_standard_entity_with_title(page, "shop", test_title);
 

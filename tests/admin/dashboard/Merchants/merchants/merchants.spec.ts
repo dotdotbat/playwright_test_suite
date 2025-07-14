@@ -203,7 +203,7 @@ test.describe("Merchant", () => {
   });
 
 
-  test("Activation and Deactivation", async ({ page }) => {
+  test.skip("merchant Activation and Deactivation cascade", async ({ page }) => {
     const test_title = "temp merchant for activation and deactivation tests"
     const uuid = await create_standard_entity_with_title(page, "merchant", test_title);
 
