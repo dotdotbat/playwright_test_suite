@@ -116,7 +116,7 @@ test.describe("table of", () => {
             table_width_in_scrolls: 2,
         },
         {
-            tableTitle: 'Wallet Balances', is_slow_loading_table : true, //too slow, its easier to maintain a separate test
+            tableTitle: 'Wallet Balances', is_slow_loading_table : true, //so slow, I made an exception in the loop code
             filterURL: "https://devploua.deltaplan.pro/table/wallet_balance?page=1&pageSize=25&filterModel%5Buuid%5D%5BfilterType%5D=text&filterModel%5Buuid%5D%5Btype%5D=contains&filterModel%5Buuid%5D%5Bfilter%5D=a5a86923-d995-11ef-883f-be337fc2f577",
             table_width_in_scrolls: 2,
         },
