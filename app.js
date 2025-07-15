@@ -7,6 +7,7 @@ const port = 3000;
 const basicAuth = require("express-basic-auth");
 const cron = require('node-cron');
 const moment = require("moment");
+const fs = require('fs');
 
 app.use((req, res, next) => {
     console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
@@ -29,9 +30,9 @@ app.get('/callback', (req, res) => {
 });
 
 username = process.env.QA_DASHBOARD_USERNAME
-pswd = process.env.QA_DASHBOARD_PASSWORD 
+pswd = process.env.QA_DASHBOARD_PASSWORD
 
-if(!username){
+if (!username) {
     console.error(`No credentials are in .env file. 
         Please create a .env file at the root of the project
         and set QA_DASHBOARD_USERNAME and QA_DASHBOARD_PASSWORD
@@ -46,7 +47,7 @@ if(!username){
 }
 app.use(
     basicAuth({
-        users: {[username]:pswd},
+        users: { [username]: pswd },
         challenge: true,
         unauthorizedResponse:
             "Unauthorized access. Please provide valid credentials.",
@@ -68,18 +69,18 @@ let areTestsRunning = false;
 let last_run_time = 0;
 
 
-app.get('/tests-status', (req, res)=> {
+app.get('/tests-status', (req, res) => {
     let when = "The last test run was"
-    if(areTestsRunning){
+    if (areTestsRunning) {
         when = "Tests started running"
     }
-    when+=" " + moment(last_run_time).fromNow() + "\n\n";
-    if (last_run_time == 0){
+    when += " " + moment(last_run_time).fromNow() + "\n\n";
+    if (last_run_time == 0) {
         when = ""
     }
     res.json({
-        running:areTestsRunning,
-        when:when
+        running: areTestsRunning,
+        when: when
     });
 });
 
@@ -89,7 +90,7 @@ function sendEventToAll(data) {
     connections.forEach(connection => {
         try {
             connection.write(eventData);
-        } catch (error){
+        } catch (error) {
             console.error('Error writing to connection:', error)
             console.log("Destroying the connection:", connection)
             connection.destroy()
@@ -119,15 +120,15 @@ function close_connections_and_reset_state() {
 }
 
 
-function start_test_run(){
-    if(areTestsRunning){
+function start_test_run() {
+    if (areTestsRunning) {
         return; // no need to start them again
     }
 
     areTestsRunning = true;
     last_run_time = Date.now()
 
-    const testsRunTask = spawn('npx', ['playwright', 'test'], { 
+    const testsRunTask = spawn('npx', ['playwright', 'test'], {
         cwd: __dirname,
         shell: true
     });
@@ -144,9 +145,19 @@ function start_test_run(){
     testsRunTask.on('close', (code) => {
         sendEventToAll({ type: 'TEST_COMPLETE', code: code });
         //tests completed, so we can start generating the report
-        
+        const reportDir = path.join(__dirname, 'allure-report');
+        const resultsDir = path.join(__dirname, 'allure-results');
+        const reportHistory = path.join(reportDir, 'history');
+        const resultsHistory = path.join(resultsDir, 'history');
+        if (fs.existsSync(reportHistory)) {
+            if (fs.existsSync(resultsHistory)) {
+                fs.rmSync(resultsHistory, { recursive: true, force: true });
+            }
+            fs.renameSync(reportHistory, resultsHistory);
+        }
+
         let npx_command = ['allure', 'generate', '--clean']
-        
+
         const reportGenerationTask = spawn('npx', npx_command, {
             cwd: __dirname,
             shell: true
@@ -154,7 +165,7 @@ function start_test_run(){
 
         reportGenerationTask.stdout.on('data', (data) => handleOutput(data, 'REPORT_OUTPUT'));
         reportGenerationTask.stderr.on('data', (data) => handleOutput(data, 'REPORT_OUTPUT'));
-    
+
         reportGenerationTask.on('close', (code) => {
             sendEventToAll({ type: 'REPORT_COMPLETE', code: code });
             close_connections_and_reset_state();
@@ -164,20 +175,20 @@ function start_test_run(){
 }
 
 app.get('/run-tests', (req, res) => {
-    if (!areTestsRunning){
+    if (!areTestsRunning) {
         close_connections_and_reset_state()
     }
     addConnection(res)
-    if (!areTestsRunning){
+    if (!areTestsRunning) {
         start_test_run();
     }
 });
 
-if(Boolean(Number(process.env.CRON_ENABLED))){
+if (Boolean(Number(process.env.CRON_ENABLED))) {
     const SCHEDULE = process.env.CRON_SCHEDULE
-    cron.schedule(SCHEDULE, ()=>{
+    cron.schedule(SCHEDULE, () => {
         console.log("Cron job triggred")
-        if(!areTestsRunning){
+        if (!areTestsRunning) {
             start_test_run();
         }
     })
