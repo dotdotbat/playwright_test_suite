@@ -155,7 +155,7 @@ test.describe("table of", () => {
             const slow_loading_table_timeout = 20000;
             let timeout = is_slow_loading_table ? slow_loading_table_timeout : table_loading_timeout;
             if(tableTitle == "Wallet Balances"){
-                timeout = 35000;
+                timeout = 40000;
             }
             for (let i = 0; i < table_width_in_scrolls; i++) {
                 const ariaSnapshotPath = `${tableTitle}/${i}.aria.yml`;

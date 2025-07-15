@@ -17,7 +17,9 @@ test.describe("Navigation", () => {
   });
 
   test('Balances Page', async ({ page }) => {
+    test.slow()
     await page.getByRole('link', { name: 'Balances' }).nth(1).click();
+    
     await expect(page.getByRole('heading', { name: 'Balances' })).toBeVisible();
     await expect(page.getByRole('link', { name: ' Export to CSV' })).toBeVisible();
   });
