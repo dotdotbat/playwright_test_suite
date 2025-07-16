@@ -156,6 +156,7 @@ test.describe("table of", () => {
             let timeout = is_slow_loading_table ? slow_loading_table_timeout : table_loading_timeout;
             if(tableTitle == "Wallet Balances"){
                 timeout = 40000;
+                allure.issue("https://trello.com/c/stIIKUbH","фильтрация по uuid для wallet balances fees и некоторых других таблиц" )
             }
             for (let i = 0; i < table_width_in_scrolls; i++) {
                 const ariaSnapshotPath = `${tableTitle}/${i}.aria.yml`;
