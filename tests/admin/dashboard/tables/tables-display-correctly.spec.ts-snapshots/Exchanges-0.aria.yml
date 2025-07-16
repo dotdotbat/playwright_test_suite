@@ -11,14 +11,14 @@
       - columnheader "Actual"
       - columnheader "Created"
   - rowgroup:
-    - row /1 ETH USDT \d+\.\d+ binance Press SPACE to toggle cell value \(checked\) \d+, Sep \d+ \(\d+:\d+\)/:
+    - row /1 ETH USDT \d+\.\d+ 0 binance Press SPACE to toggle cell value \(checked\) \d+, Sep \d+ \(\d+:\d+\)/:
       - gridcell "1":
         - link "1":
           - /url: https://devploua.deltaplan.pro/table/exchange/1
       - gridcell "ETH"
       - gridcell "USDT"
       - gridcell /\d+\.\d+/
-      - gridcell
+      - gridcell "0"
       - gridcell "binance"
       - gridcell "Press SPACE to toggle cell value (checked)":
         - checkbox "Press SPACE to toggle cell value (checked)" [checked]

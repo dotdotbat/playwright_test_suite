@@ -1,14 +1,12 @@
-- text: 1 to 1 of 1. Page 1 of 1
 - grid:
   - rowgroup:
-    - row "Fee Characteristic Amount Other Period of Validity Info":
-      - columnheader "Fee Characteristic"
+    - row "Amount Other Period of Validity Info":
       - columnheader "Amount"
       - columnheader "Other"
       - columnheader "Period of Validity"
       - columnheader "Info"
-    - row "Currency Active % Min, USD Fixed Gas Acts From Start End Created Updated":
-      - columnheader "Currency"
+    - row "UUID Active % Min, USD Fixed Gas Acts From Start End Created Updated":
+      - columnheader "UUID"
       - columnheader "Active"
       - columnheader "%"
       - columnheader "Min, USD"
@@ -20,15 +18,17 @@
       - columnheader "Created"
       - columnheader "Updated"
   - rowgroup:
-    - row /POL Press SPACE to toggle cell value \(checked\) 1\.0 0\.0 0\.0 plus 0\.0 \d+, May \d+ \(\d+:\d+\) \d+, Dec \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\) \d+, Jun \d+ \(\d+:\d+\)/:
-      - gridcell "POL"
+    - row /\d+\.\.\.85a5 Press SPACE to toggle cell value \(checked\) 1 0 0 Plus 0 \d+, May \d+ \(\d+:\d+\) \d+, Dec \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\) \d+, Jun \d+ \(\d+:\d+\)/:
+      - gridcell /\d+\.\.\.85a5/:
+        - link /\d+\.\.\.85a5/:
+          - /url: https://devploua.deltaplan.pro/table/fee/8898a76a-710a-4f78-99ac-ee524da985a5
       - gridcell "Press SPACE to toggle cell value (checked)":
         - checkbox "Press SPACE to toggle cell value (checked)" [checked]
-      - gridcell "1.0"
-      - gridcell "0.0"
-      - gridcell "0.0"
-      - gridcell "plus"
-      - gridcell "0.0"
+      - gridcell "1"
+      - gridcell "0"
+      - gridcell "0"
+      - gridcell "Plus"
+      - gridcell "0"
       - gridcell /\d+, May \d+ \(\d+:\d+\)/
       - gridcell /\d+, Dec \d+ \(\d+:\d+\)/
       - gridcell /\d+, May \d+ \(\d+:\d+\)/
@@ -39,11 +39,3 @@
 - status
 - status
 - status
-- text: "Page Size:"
-- combobox "Page Size"
-- text: 1 to 1 of 1
-- button "First Page" [disabled]
-- button "Previous Page" [disabled]
-- text: Page 1 of 1
-- button "Next Page" [disabled]
-- button "Last Page" [disabled]

@@ -1,4 +1,3 @@
-- text: 1 to 1 of 1. Page 1 of 1
 - grid:
   - rowgroup:
     - row "Fee Characteristic Amount Other Period of Validity":
@@ -21,22 +20,22 @@
       - columnheader "Acts From"
       - columnheader "Start"
   - rowgroup:
-    - row /Press Space to toggle row selection \(unchecked\) \d+\.\.\.85a5 Outgoing Payment Polygon POL Press SPACE to toggle cell value \(checked\) 1\.0 0\.0 0\.0 plus 0\.0 \d+, May \d+ \(\d+:\d+\)/:
+    - row /Press Space to toggle row selection \(unchecked\) Outgoing Payment Polygon POL \d+\.\.\.85a5 Press SPACE to toggle cell value \(checked\) 1 0 0 Plus 0 \d+, May \d+ \(\d+:\d+\)/:
       - gridcell "Press Space to toggle row selection (unchecked)":
         - checkbox "Press Space to toggle row selection (unchecked)"
-      - gridcell /\d+\.\.\.85a5/:
-        - link /\d+\.\.\.85a5/:
-          - /url: https://devploua.deltaplan.pro/table/fee/8898a76a-710a-4f78-99ac-ee524da985a5
       - gridcell "Outgoing Payment"
       - gridcell "Polygon"
       - gridcell "POL"
+      - gridcell /\d+\.\.\.85a5/:
+        - link /\d+\.\.\.85a5/:
+          - /url: https://devploua.deltaplan.pro/table/fee/8898a76a-710a-4f78-99ac-ee524da985a5
       - gridcell "Press SPACE to toggle cell value (checked)":
         - checkbox "Press SPACE to toggle cell value (checked)" [checked]
-      - gridcell "1.0"
-      - gridcell "0.0"
-      - gridcell "0.0"
-      - gridcell "plus"
-      - gridcell "0.0"
+      - gridcell "1"
+      - gridcell "0"
+      - gridcell "0"
+      - gridcell "Plus"
+      - gridcell "0"
       - gridcell /\d+, May \d+ \(\d+:\d+\)/
   - rowgroup
   - rowgroup
@@ -44,11 +43,3 @@
 - status
 - status
 - status
-- text: "Page Size:"
-- combobox "Page Size"
-- text: 1 to 1 of 1
-- button "First Page" [disabled]
-- button "Previous Page" [disabled]
-- text: Page 1 of 1
-- button "Next Page" [disabled]
-- button "Last Page" [disabled]
