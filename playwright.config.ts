@@ -23,7 +23,7 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   updateSnapshots: process.env.IS_SERVER ? "none" : 'changed',
-  updateSourceMethod:'3way',
+  updateSourceMethod: '3way',
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ["line"],
@@ -44,62 +44,67 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    
+
     trace: 'on-first-retry',
     extraHTTPHeaders: {
-      'QA-auto-testing':'true'
+      'QA-auto-testing': 'true'
     },
-    browserName:'firefox'
+    browserName: 'firefox'
   },
   projects: [
-    { name: 'client setup', testDir:"tests/client/auth"},
-    { name: 'admin setup', testDir:"tests/admin/auth",
+    { name: 'client setup', testDir: "tests/client/auth" },
+    {
+      name: 'admin setup', testDir: "tests/admin/auth",
       use: {
-        httpCredentials:{
-          username:String(process.env.HTTP_POPUP_USERNAME),
-          password:String(process.env.HTTP_POPUP_PASSWORD)
+        httpCredentials: {
+          username: String(process.env.HTTP_POPUP_USERNAME),
+          password: String(process.env.HTTP_POPUP_PASSWORD)
         }
       }
     },
     {
       name: 'Client Dashboard',
-      use: {storageState:"playwright/.auth/user.json"},
+      use: { storageState: "playwright/.auth/user.json" },
       dependencies: ['client setup'],
-      testDir:"tests/client/dashboard",
+      testDir: "tests/client/dashboard",
     },
     {
       name: 'Admin Dashboard smoke',
-      use: {  
-        storageState:"playwright/.auth/admin.json",
-        httpCredentials:{
-          username:String(process.env.HTTP_POPUP_USERNAME),
-          password:String(process.env.HTTP_POPUP_PASSWORD)
+      use: {
+        storageState: "playwright/.auth/admin.json",
+        httpCredentials: {
+          username: String(process.env.HTTP_POPUP_USERNAME),
+          password: String(process.env.HTTP_POPUP_PASSWORD)
         },
       },
       dependencies: ['admin setup'],
       testDir: "tests/admin/dashboard",
-      grep:/@smoke/,
+      grep: /@smoke/,
     },
     {
       name: 'Admin Dashboard',
-      use: {  
-        baseURL:"https://devploua.deltaplan.pro/",
-        storageState:"playwright/.auth/admin.json",
-        httpCredentials:{
-          username:String(process.env.HTTP_POPUP_USERNAME),
-          password:String(process.env.HTTP_POPUP_PASSWORD)
+      use: {
+        baseURL: "https://devploua.deltaplan.pro/",
+        storageState: "playwright/.auth/admin.json",
+        httpCredentials: {
+          username: String(process.env.HTTP_POPUP_USERNAME),
+          password: String(process.env.HTTP_POPUP_PASSWORD)
         },
       },
-      dependencies: process.env.IS_SERVER ? ['Admin Dashboard smoke'] : [],
-      testDir:"tests/admin/dashboard",
-
+      testDir: "tests/admin/dashboard",
+      ...(process.env.IS_SERVER && {
+        dependencies: ['Admin Dashboard smoke'],
+        testIgnore: ["tests/admin/dashboard/api.spec.ts"],//its used only for test development
+      }),
     },
-    {name:"BC API", testDir:"tests/BC-api", use:{
-      baseURL:"https://devzapada.deltaplan.pro",
-      extraHTTPHeaders:{
-        'x-api-key':String(process.env.BC_API_KEY),
+    {
+      name: "BC API", testDir: "tests/BC-api", use: {
+        baseURL: "https://devzapada.deltaplan.pro",
+        extraHTTPHeaders: {
+          'x-api-key': String(process.env.BC_API_KEY),
+        }
       }
-    }},
+    },
 
   ],
 
