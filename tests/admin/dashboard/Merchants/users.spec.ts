@@ -42,14 +42,19 @@ test.describe("User", ()=>{
         await test.step('save', async () => {
             await page.getByRole('button', { name: 'Save' }).click();
         });
-        expect(await does_entity_with_title_exist(request,'user', test_title)).toBe(true);
-        await delete_all_entities_with_title(request, 'user', test_title);
-
+        
+        await expect(page).not.toHaveURL("https://devploua.deltaplan.pro/table/user/new");
+        expect(await does_entity_with_title_exist(request,'user', test_title), {message:"Expected the created user to exist in the database"}).toBe(true);
+        
         page.once('dialog', dialog => {
-          console.log(`Dialog message: ${dialog.message()}`);
-          dialog.accept().catch(() => {});
+            console.log(`Dialog message: ${dialog.message()}`);
+            dialog.accept().catch(() => {});
         });
         await page.getByRole('button', { name: 'Delete' }).click();
+        await expect(page).toHaveURL("https://devploua.deltaplan.pro/table/user");
+        expect(await does_entity_with_title_exist(request,'user', test_title), {message:"Expected the created user to no longer exist in the database after pressing the deletion button"}).toBe(true);
+
+        await delete_all_entities_with_title(request, 'user', test_title);
     })
     
     
