@@ -3,13 +3,13 @@ import * as allure from "allure-js-commons";
 import {create_standard_entity_with_title, delete_all_entities_with_title, delete_entity, does_entity_exist, is_entity_active } from '../../api-helpers';
 require("dotenv").config()
 
-const temporaryMerchantTitle = "Temp QA roboMerchant";
+const temporaryMerchantTitle = "Temporary merchant";
 const temporaryMerchantDescription = "A mayfly merchant created for automated testing purposes, should be deleted at the end of a test suit. So if you see me, something must have gone wrong.";
 const temporaryMerchantCountry = 'Cook Islands';
 const temporaryMerchantAddress = "somewhere on this planet";
 const temporaryMerchantRegistrationNumber = '421';
 const temporaryMerchantTAXID = '142';
-const temporaryMerchantManager = 'QA autotester';
+const temporaryMerchantManager = 'QA autotester (Daniel)';
 
 
 //only full and partial are actually used. 
@@ -284,7 +284,7 @@ test.describe("Merchant", () => {
           await expect(page.getByRole('cell', { name: 'Updated', exact: true })).toBeVisible();
         });
 
-
+        
         await test.step('delete the merchant', async () => {
           await delete_all_entities_with_title(request, "merchant", distinct_temporaryMerchantTitle);
         });
@@ -302,7 +302,8 @@ test.describe("Merchant", () => {
       dialog.accept().catch(() => { });
     });
     await page.getByRole('button', { name: 'Delete' }).click();
-    expect(await does_entity_exist(request, "merchant", uuid)).toBeFalsy();
+    await expect(page).toHaveURL("https://devploua.deltaplan.pro/table/merchant")
+    expect(await does_entity_exist(request, "merchant", uuid), {message:"deleted merchant still exists in the database"}).toBeFalsy();
   })
 });
 
