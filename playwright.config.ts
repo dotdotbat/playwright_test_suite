@@ -31,7 +31,7 @@ export default defineConfig({
       "allure-playwright",
       {
         resultsDir: "allure-results",
-        suiteTitle: false,
+        suiteTitle: true,
         environmentInfo: {
           os_platform: os.platform(),
           os_release: os.release(),
