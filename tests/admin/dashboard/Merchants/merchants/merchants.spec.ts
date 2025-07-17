@@ -1,6 +1,6 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, APIRequestContext, APIRequestContext } from '@playwright/test';
 import * as allure from "allure-js-commons";
-import { create_standard_entity_with_title, delete_all_entities_with_title, delete_entity, does_entity_exist, is_entity_active } from '../../api-helpers';
+import {create_standard_entity_with_title, delete_all_entities_with_title, delete_entity, does_entity_exist, does_entity_with_title_exist, is_entity_active } from '../../api-helpers';
 require("dotenv").config()
 
 const temporaryMerchantTitle = "Temporary merchant";
@@ -292,8 +292,28 @@ test.describe("Merchant", () => {
     });
   });
 
-  test("can be deleted", { tag: "@smoke" }, async ({ page, request }) => {
+  test("can be deleted if shops are deleted first",{tag:"@smoke"} ,async ({ page, request}) => {
     const test_title = "Doomed merchant created only to be deleted";
+    await delete_all_entities_with_title(request, 'merchant', test_title);
+    expect(await does_entity_with_title_exist(request, "merchant", test_title), {message:"test start condition could not be met"}).toBeFalsy();
+    const uuid = await create_standard_entity_with_title(request, "merchant", test_title);
+    await page.goto(`https://devploua.deltaplan.pro/table/merchant/${uuid}`)
+    expect(await does_entity_exist(request, "merchant", uuid)).toBeTruthy();
+    await delete_all_related_entities_of_type(request, 'merchant', uuid, 'shop');
+    expect(await get_related_entities_of_type(request, 'merchant', uuid, 'shop')).toHaveLength(0)
+    page.once('dialog', dialog => {
+      console.log(`Dialog message: ${dialog.message()}`);
+      dialog.accept().catch(() => { });
+    });
+    await page.getByRole('button', { name: 'Delete' }).click();
+    await expect(page).toHaveURL("https://devploua.deltaplan.pro/table/merchant")
+    expect(await does_entity_exist(request, "merchant", uuid), {message:"deleted merchant still exists in the database"}).toBeFalsy();
+  })
+
+  test("can't be deleted without deleting the merchant's shops first",async ({ page, request}) => {
+    const test_title = "Doomed merchant created only to be deleted";
+    await delete_all_entities_with_title(request, 'merchant', test_title);
+    expect(await does_entity_with_title_exist(request, "merchant", test_title), {message:"test start condition could not be met"}).toBeFalsy();
     const uuid = await create_standard_entity_with_title(request, "merchant", test_title);
     await page.goto(`https://devploua.deltaplan.pro/table/merchant/${uuid}`)
     expect(await does_entity_exist(request, "merchant", uuid)).toBeTruthy();
@@ -303,10 +323,10 @@ test.describe("Merchant", () => {
     });
     await page.getByRole('button', { name: 'Delete' }).click();
     await expect(page).toHaveURL("https://devploua.deltaplan.pro/table/merchant")
-    expect(await does_entity_exist(request, "merchant", uuid), { message: "deleted merchant still exists in the database" }).toBeFalsy();
-  });
-});
+    expect(await does_entity_exist(request, "merchant", uuid), {message:"deleted merchant still exists in the database"}).toBeFalsy();
+  })
 
+});
 
 
 
