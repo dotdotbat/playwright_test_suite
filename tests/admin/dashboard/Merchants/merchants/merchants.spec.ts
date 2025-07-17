@@ -1,6 +1,6 @@
-import { test, expect, APIRequestContext, APIRequestContext } from '@playwright/test';
+import { test, expect, APIRequestContext } from '@playwright/test';
 import * as allure from "allure-js-commons";
-import {create_standard_entity_with_title, delete_all_entities_with_title, delete_entity, does_entity_exist, does_entity_with_title_exist, is_entity_active } from '../../api-helpers';
+import {create_standard_entity_with_title, delete_all_entities_with_title, delete_all_related_entities_of_type, delete_entity, does_entity_exist, does_entity_with_title_exist, get_related_entities_of_type, is_entity_active } from '../../api-helpers';
 require("dotenv").config()
 
 const temporaryMerchantTitle = "Temporary merchant";
@@ -327,6 +327,5 @@ test.describe("Merchant", () => {
   })
 
 });
-
 
 
