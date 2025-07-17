@@ -292,7 +292,7 @@ test.describe("Merchant", () => {
     });
   });
 
-  test("can be deleted", async ({ page, request}) => {
+  test("can be deleted",{tag:"@smoke"} ,async ({ page, request}) => {
     const test_title = "Doomed merchant created only to be deleted";
     const uuid = await create_standard_entity_with_title(request, "merchant", test_title);
     await page.goto(`https://devploua.deltaplan.pro/table/merchant/${uuid}`)
