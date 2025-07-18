@@ -321,7 +321,7 @@ test.describe("Merchant", () => {
     { linkTitle: 'Balances', expectedText: 'Ethereum', entry_count: 2 },
     { linkTitle: 'Fees', expectedText: '12f4...98c9' },
   ];
-  test.describe.only("merchant card's links lead to filtered tables", () => {
+  test.describe.only("merchant card's links lead to filtered tables", {tag:"@dev"},() => {
     links_and_checks.forEach(({ linkTitle, expectedText, entry_count=1 }) => {
       test(`${linkTitle} link from merchant's card will lead to filtered tables`, async ({ page }) => {
         await test.step("open prepared merchant's card", async () => {

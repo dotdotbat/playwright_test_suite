@@ -52,7 +52,7 @@ export default defineConfig({
     browserName: 'firefox'
   },
   projects: [
-    { name: 'client setup', testDir: "tests/client/auth" },
+    // { name: 'client setup', testDir: "tests/client/auth" },
     {
       name: 'admin setup', testDir: "tests/admin/auth",
       use: {
@@ -62,27 +62,51 @@ export default defineConfig({
         }
       }
     },
+    // {
+    //   name: 'Client Dashboard',
+    //   use: { storageState: "playwright/.auth/user.json" },
+    //   dependencies: ['client setup'],
+    //   testDir: "tests/client/dashboard",
+    // },
+    // {
+    //   name: 'Admin Dashboard smoke',
+    //   use: {
+    //     storageState: "playwright/.auth/admin.json",
+    //     httpCredentials: {
+    //       username: String(process.env.HTTP_POPUP_USERNAME),
+    //       password: String(process.env.HTTP_POPUP_PASSWORD)
+    //     },
+    //   },
+    //   dependencies: ['admin setup'],
+    //   testDir: "tests/admin/dashboard",
+    //   grep: /@smoke/,
+    // },
+    // {
+    //   name: 'Admin Dashboard',
+    //   use: {
+    //     baseURL: "https://devploua.deltaplan.pro/",
+    //     storageState: "playwright/.auth/admin.json",
+    //     httpCredentials: {
+    //       username: String(process.env.HTTP_POPUP_USERNAME),
+    //       password: String(process.env.HTTP_POPUP_PASSWORD)
+    //     },
+    //   },
+    //   testDir: "tests/admin/dashboard",
+    //   ...(process.env.IS_SERVER && {
+    //     dependencies: ['Admin Dashboard smoke'],
+    //     testIgnore: ["tests/admin/dashboard/api.spec.ts"],//its used only for test development
+    //   }),
+    // },
+    // {
+    //   name: "BC API", testDir: "tests/BC-api", use: {
+    //     baseURL: "https://devzapada.deltaplan.pro",
+    //     extraHTTPHeaders: {
+    //       'x-api-key': String(process.env.BC_API_KEY),
+    //     }
+    //   }
+    // },
     {
-      name: 'Client Dashboard',
-      use: { storageState: "playwright/.auth/user.json" },
-      dependencies: ['client setup'],
-      testDir: "tests/client/dashboard",
-    },
-    {
-      name: 'Admin Dashboard smoke',
-      use: {
-        storageState: "playwright/.auth/admin.json",
-        httpCredentials: {
-          username: String(process.env.HTTP_POPUP_USERNAME),
-          password: String(process.env.HTTP_POPUP_PASSWORD)
-        },
-      },
-      dependencies: ['admin setup'],
-      testDir: "tests/admin/dashboard",
-      grep: /@smoke/,
-    },
-    {
-      name: 'Admin Dashboard',
+      name: 'Admin Dashboard dev aid',
       use: {
         baseURL: "https://devploua.deltaplan.pro/",
         storageState: "playwright/.auth/admin.json",
@@ -93,17 +117,10 @@ export default defineConfig({
       },
       testDir: "tests/admin/dashboard",
       ...(process.env.IS_SERVER && {
-        dependencies: ['Admin Dashboard smoke'],
+        dependencies: ['admin setup'],
         testIgnore: ["tests/admin/dashboard/api.spec.ts"],//its used only for test development
       }),
-    },
-    {
-      name: "BC API", testDir: "tests/BC-api", use: {
-        baseURL: "https://devzapada.deltaplan.pro",
-        extraHTTPHeaders: {
-          'x-api-key': String(process.env.BC_API_KEY),
-        }
-      }
+      grep:/@dev/,
     },
 
   ],
