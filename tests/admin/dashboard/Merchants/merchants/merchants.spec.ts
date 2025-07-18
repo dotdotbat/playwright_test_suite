@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import * as allure from "allure-js-commons";
-import {create_standard_entity_with_title, delete_all_entities_with_title, delete_entity, does_entity_exist, is_entity_active } from '../../api-helpers';
+import { create_standard_entity_with_title, delete_all_entities_with_title, delete_entity, does_entity_exist, is_entity_active } from '../../api-helpers';
 require("dotenv").config()
 
 const temporaryMerchantTitle = "Temporary merchant";
@@ -25,8 +25,8 @@ const merchantCreationTestCases = LawTypeOptions.flatMap(lawType =>
 
 
 test.describe("Merchant", () => {
-  test("card fields", async ({ page, request}) => {
-    
+  test("card fields", async ({ page, request }) => {
+
     await test.step("open card with known values", async () => {
       await page.goto("https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057");
     })
@@ -203,7 +203,7 @@ test.describe("Merchant", () => {
   });
 
 
-  test.skip("merchant Activation and Deactivation cascade", async ({ page, request}) => {
+  test.skip("merchant Activation and Deactivation cascade", async ({ page, request }) => {
     const test_title = "temp merchant for activation and deactivation tests"
     const uuid = await create_standard_entity_with_title(request, "merchant", test_title);
 
@@ -225,7 +225,7 @@ test.describe("Merchant", () => {
     merchantCreationTestCases.forEach(({ lawType, ownWallet }) => {
       const distinct_temporaryMerchantTitle = temporaryMerchantTitle + `with ${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`;
 
-      test(`${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`, async ({ page, request}) => {
+      test(`${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`, async ({ page, request }) => {
         allure.parameter("Law type", lawType);
         allure.parameter("Own Wallet", ownWallet.toString());
         test.slow()
@@ -284,7 +284,7 @@ test.describe("Merchant", () => {
           await expect(page.getByRole('cell', { name: 'Updated', exact: true })).toBeVisible();
         });
 
-        
+
         await test.step('delete the merchant', async () => {
           await delete_all_entities_with_title(request, "merchant", distinct_temporaryMerchantTitle);
         });
@@ -292,7 +292,7 @@ test.describe("Merchant", () => {
     });
   });
 
-  test("can be deleted",{tag:"@smoke"} ,async ({ page, request}) => {
+  test("can be deleted", { tag: "@smoke" }, async ({ page, request }) => {
     const test_title = "Doomed merchant created only to be deleted";
     const uuid = await create_standard_entity_with_title(request, "merchant", test_title);
     await page.goto(`https://devploua.deltaplan.pro/table/merchant/${uuid}`)
@@ -303,9 +303,19 @@ test.describe("Merchant", () => {
     });
     await page.getByRole('button', { name: 'Delete' }).click();
     await expect(page).toHaveURL("https://devploua.deltaplan.pro/table/merchant")
-    expect(await does_entity_exist(request, "merchant", uuid), {message:"deleted merchant still exists in the database"}).toBeFalsy();
-  })
+    expect(await does_entity_exist(request, "merchant", uuid), { message: "deleted merchant still exists in the database" }).toBeFalsy();
+  });
+
+  test("merchant card's links lead to filtered tables", async ({ page }) => {
+    await test.step("open prepared merchant's card", async () => {
+      await page.goto("https://devploua.deltaplan.pro/table/merchant/48b8c7c9-2dee-4b6d-96fa-ffb286e7d6b3");
+    });
+    
+    
+  });
+
 });
+
 
 
 
