@@ -60,14 +60,14 @@ export async function does_entity_exist(request: APIRequestContext, type: Entity
     return res.ok();
 }
 
-const deletion_blockers_for= {
+const deletion_blockers_for = {
     'merchant': ['shop'],
 } as const;
 
 export async function delete_entity(request: APIRequestContext, type: EntityType, uuid: string) {
     let bearerToken = await get_Bearer_token_from_context(request);
     bearerToken = String(bearerToken);
-    if (type in deletion_blockers_for){
+    if (type in deletion_blockers_for) {
         const types_of_entities_to_delete = deletion_blockers_for[type]
         await Promise.all(
             types_of_entities_to_delete.map(relatedEntityType => delete_all_related_entities_of_type(request, type, uuid, relatedEntityType))
@@ -270,9 +270,46 @@ export async function gotoEntityCard(
     await page.goto(`https://devploua.deltaplan.pro/table/${type}/${uuid}`);
 }
 
-export async function get_related_entities_of_type(request: APIRequestContext, entityType: EntityType, uuid: string, relatedEntityType: EntityType): Promise<any> {
-    throw new Error('Function not implemented.');
+export async function get_related_entities_of_type(
+    request: APIRequestContext,
+    entityType: EntityType,
+    uuid: string,
+    relatedEntityType: EntityType
+): Promise<string[]> {
+    // Only merchant → shop is supported for now
+    if (entityType !== 'merchant' || relatedEntityType !== 'shop') {
+        throw new Error(
+            `get_related_entities_of_type not implemented for ${entityType} → ${relatedEntityType}`
+        );
+    }
+
+    const bearerToken = String(await get_Bearer_token_from_context(request));
+    const queryParams = {
+        startRow: 0,
+        endRow: 100,
+        filterModel: {
+            merchant_id: {
+                filterType: 'text',
+                type: 'equals',
+                filter: uuid,
+            },
+        },
+        token: bearerToken,
+    };
+
+    const response = await request.post(
+        `https://devploua.deltaplan.pro/api/grid/${relatedEntityType}`,
+        { data: queryParams }
+    );
+    expect(response.ok()).toBe(true);
+
+    const data = await response.json();
+    const uuids = (data.rows || []).map((row: any) =>
+        String(row.uuid ?? row.id)
+    );
+    return uuids;
 }
+
 
 export async function delete_all_related_entities_of_type(request: APIRequestContext, entityType: EntityType, uuid: string, relatedEntityType: EntityType) {
     throw new Error('Function not implemented.');

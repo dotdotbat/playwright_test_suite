@@ -116,14 +116,17 @@ testCases.forEach(({ testedEntityType, sampleEntity }) => {
 });
 
 test.describe('related entities search', () => {
-  test('get related entities returns an empty list when no such entities exist', async ({request})=>{
-    const related_entities = get_related_entities_of_type(request, 'merchant', '4941e902-24b7-4495-8060-ac272825f591', 'user');
-    expect(related_entities).toHaveLength(0)
-  });
-  test('get related entities returns a list with a shop when the entity has a related shop', async ({request})=>{
-    const related_entities = get_related_entities_of_type(request, 'merchant', '7290794c-ae7e-4552-9fda-096982782140', 'shop');
-    expect(related_entities).toHaveLength(1);
-    const shop_uuid = related_entities[0];
-    expect(shop_uuid).toBe('065d7a2d-6409-44ea-b051-fb100cc567c0');
+  //temporary tests used for development, will be broken once the used merchants are deleted, either disable or change to other, immutable merchants. 
+  test.describe('merchants shops', () => {
+    test('get related entities returns an empty list when no such entities exist', async ({request})=>{
+      const related_entities = await get_related_entities_of_type(request, 'merchant', '4941e902-24b7-4495-8060-ac272825f591', 'shop');
+      expect(related_entities).toHaveLength(0)
+    });
+    test('get related entities returns a list with a shop when the entity has a related shop', async ({request})=>{
+      const related_entities = await get_related_entities_of_type(request, 'merchant', '7290794c-ae7e-4552-9fda-096982782140', 'shop');
+      expect(related_entities).toHaveLength(1);
+      const shop_uuid = related_entities[0];
+      expect(shop_uuid).toBe('065d7a2d-6409-44ea-b051-fb100cc567c0');
+    });
   });
 });
