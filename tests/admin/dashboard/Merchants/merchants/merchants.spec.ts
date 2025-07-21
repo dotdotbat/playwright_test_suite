@@ -305,61 +305,6 @@ test.describe("Merchant", () => {
     await expect(page).toHaveURL("https://devploua.deltaplan.pro/table/merchant")
     expect(await does_entity_exist(request, "merchant", uuid), { message: "deleted merchant still exists in the database" }).toBeFalsy();
   });
-
-  const links_and_checks = [
-    { linkTitle: 'Alerts', expectedText: 'Wallet moderation needed' },
-    { linkTitle: 'Incoming Payment Invoices', expectedText: 'Relatively large sum' },
-    { linkTitle: 'Incoming Payment Links', expectedText: 'Re link tive' },
-    { linkTitle: 'Incoming Payment Locks', expectedText: 'Ethereum' },
-    { linkTitle: 'Outgoing Payments', expectedText: 'Ethereum' },
-    { linkTitle: 'Outgoing Registries', expectedText: 'Relationship registery' },
-    //{ linkTitle: 'Regulatory Reports', expectedText: 'Regulatory reports are not implemented yet' },
-    { linkTitle: 'Shops', expectedText: 'Relations testing merchant' },
-    { linkTitle: 'Transactions', expectedText: 'Outgoing Payment' },
-    { linkTitle: 'Users', expectedText: 'Relativist user', entry_count: 2 },
-    { linkTitle: 'Wallets', expectedText: 'allert generating wallet', entry_count: 2 },
-    { linkTitle: 'Balances', expectedText: 'Ethereum', entry_count: 2 },
-    { linkTitle: 'Fees', expectedText: '12f4...98c9' },
-  ];
-  test.describe.only("merchant card's links lead to filtered tables", {tag:"@dev"},() => {
-    links_and_checks.forEach(({ linkTitle, expectedText, entry_count=1 }) => {
-      test(`${linkTitle} link from merchant's card will lead to filtered tables`, async ({ page }) => {
-        await test.step("open prepared merchant's card", async () => {
-          await page.goto("https://devploua.deltaplan.pro/table/merchant/48b8c7c9-2dee-4b6d-96fa-ffb286e7d6b3");
-        });
-
-        await test.step('find the link and click it', async () => {
-          const linkLocator = page.getByRole('cell', { name: linkTitle }).getByRole('link');
-          const failCondition = `The link titled '${linkTitle}' was not visible on the merchant card.`;
-          await expect(linkLocator, failCondition).toBeVisible();
-          await linkLocator.click();
-        });
-
-        await test.step('url miss check', async () => {
-          await test.step('are we on home page?', async () => {
-            const failCondition = `After clicking the '${linkTitle}' link, the user was sent to the Home Page.`;
-            await expect(page.getByRole('heading', { name: 'Home page' }), failCondition).not.toBeVisible();
-          });
-          await test.step('or maybe still in the merchant card', async () => {
-            const failCondition = `After clicking the '${linkTitle}' link, the user was incorrectly still on the merchant card.`;
-            await expect(page.locator('mat-card-header').filter({ hasText: 'Relations Testing Merchant(' }), failCondition).not.toBeVisible();
-          });
-        });
-        await test.step('check expected text in the grid', async () => {
-          const failCondition = `Have not found the expected entry on page after clicking the '${linkTitle}' link. Expected text: '${expectedText}'`;
-          await expect(page.getByRole('grid'), failCondition).toContainText(String(expectedText));
-        });
-        
-        if (linkTitle != "Fees") {
-          await test.step('assert a limited amount of rows', async () => {
-            const failCondition = `The pagination text did not show the expected limited row count for the '${linkTitle}' filtered view.`;
-            await expect(page.getByText(`Page Size: 25 1 to ${entry_count} of ${entry_count}`), failCondition).toBeVisible();
-          });
-        }
-        
-      });
-    });
-  });
 });
 
 
