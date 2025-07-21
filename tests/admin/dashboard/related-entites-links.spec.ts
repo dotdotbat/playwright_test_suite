@@ -47,10 +47,10 @@ const test_cases: { [key: string]: TestCase } = {
     }
 };
 
-test.describe('Entity card links checks', () => {
+test.describe.only('Entity card links checks', {tag:"@dev"}, () => {
     Object.entries(test_cases).forEach(([entityType, entityData]) => {
         const { url: prepated_entity_url, links } = entityData;
-        test.describe.only(`${entityType} card's links lead to filtered tables`, () => {
+        test.describe(`${entityType} card's links lead to filtered tables`, () => {
             Object.entries(links).forEach(([linkTitle, linkData]) => {
                 const { expectedText, entry_count = 1 } = linkData;
                 test(`${linkTitle} link from ${entityType}'s card will lead to filtered tables`, async ({ page }) => {
