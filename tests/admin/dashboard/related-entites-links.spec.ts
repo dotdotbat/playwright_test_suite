@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import * as allure from "allure-js-commons";
 
 type LinkData = {
     expectedText: string;
@@ -53,6 +54,8 @@ test.describe('Entity card links checks', () => {
             Object.entries(links).forEach(([linkTitle, linkData]) => {
                 const { expectedText, entry_count = 1 } = linkData;
                 test(`${linkTitle} link from ${entityType}'s card will lead to filtered tables`, async ({ page }) => {
+                    await allure.parameter('Entity type', entityType);
+                    await allure.parameter('link', linkTitle);
                     await test.step(`open prepared ${entityType}'s card`, async () => {
                         await page.goto(prepated_entity_url);
                     });
