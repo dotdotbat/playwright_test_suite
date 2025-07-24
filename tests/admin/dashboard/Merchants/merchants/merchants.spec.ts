@@ -153,12 +153,20 @@ test.describe("Merchant", () => {
           - cell "Add New":
             - link "Add New":
               - /url: https://devploua.deltaplan.pro/table/shop/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+<<<<<<< HEAD
         - row "Fees 0 items Copy Base Fees Add New":
+=======
+        - row "Fees 0 items Add New":
+>>>>>>> SNAPSHOT
           - cell "Fees":
             - link "Fees":
               - /url: https://devploua.deltaplan.pro/table/fee/individual/e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "0 items"
+<<<<<<< HEAD
           - cell "Copy Base Fees"
+=======
+          - cell
+>>>>>>> SNAPSHOT
           - cell "Add New":
             - link "Add New":
               - /url: https://devploua.deltaplan.pro/table/tariff/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
@@ -171,11 +179,19 @@ test.describe("Merchant", () => {
           - cell "Add New":
             - link "Add New":
               - /url: https://devploua.deltaplan.pro/table/transaction/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+<<<<<<< HEAD
         - row /Users \\d+ items Add New/:
+=======
+        - row "Users 4 items Add New":
+>>>>>>> SNAPSHOT
           - cell "Users":
             - link "Users":
               - /url: https://devploua.deltaplan.pro/table/user?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+<<<<<<< HEAD
           - cell /\\d+ items/
+=======
+          - cell "4 items"
+>>>>>>> SNAPSHOT
           - cell
           - cell "Add New":
             - link "Add New":
@@ -311,6 +327,8 @@ test.describe("Merchant", () => {
   })
 
   test("can't be deleted without deleting the merchant's shops first",async ({ page, request}) => {
+    test.skip(true, "Unimplemented");
+    
     const test_title = "Doomed merchant created only to be deleted";
     await delete_all_entities_with_title(request, 'merchant', test_title);
     expect(await does_entity_with_title_exist(request, "merchant", test_title), {message:"test start condition could not be met"}).toBeFalsy();

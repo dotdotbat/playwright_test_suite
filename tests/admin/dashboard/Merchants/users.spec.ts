@@ -23,6 +23,7 @@ test.describe("User", ()=>{
     test('can be created and deleted', async ({page, request})=>{
         const test_title = 'Creation form filling test user';
         await delete_all_entities_with_title(request, 'user', test_title);
+        expect(await does_entity_with_title_exist(request, 'user', test_title)).toBeFalsy();
         
         await test.step('open create user dialog', async () => {
             await page.goto("https://devploua.deltaplan.pro/table/user/new");
@@ -52,9 +53,8 @@ test.describe("User", ()=>{
         });
         await page.getByRole('button', { name: 'Delete' }).click();
         await expect(page).toHaveURL("https://devploua.deltaplan.pro/table/user");
-        expect(await does_entity_with_title_exist(request,'user', test_title), {message:"Expected the created user to no longer exist in the database after pressing the deletion button"}).toBe(true);
 
-        await delete_all_entities_with_title(request, 'user', test_title);
+        expect(await does_entity_with_title_exist(request,'user', test_title), {message:"Expected the created user to no longer exist in the database after pressing the deletion button"}).toBe(false);
     })
     
     
