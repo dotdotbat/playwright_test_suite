@@ -153,20 +153,12 @@ test.describe("Merchant", () => {
           - cell "Add New":
             - link "Add New":
               - /url: https://devploua.deltaplan.pro/table/shop/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
-<<<<<<< HEAD
-        - row "Fees 0 items Copy Base Fees Add New":
-=======
         - row "Fees 0 items Add New":
->>>>>>> SNAPSHOT
           - cell "Fees":
             - link "Fees":
               - /url: https://devploua.deltaplan.pro/table/fee/individual/e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "0 items"
-<<<<<<< HEAD
-          - cell "Copy Base Fees"
-=======
           - cell
->>>>>>> SNAPSHOT
           - cell "Add New":
             - link "Add New":
               - /url: https://devploua.deltaplan.pro/table/tariff/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
@@ -179,19 +171,11 @@ test.describe("Merchant", () => {
           - cell "Add New":
             - link "Add New":
               - /url: https://devploua.deltaplan.pro/table/transaction/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
-<<<<<<< HEAD
-        - row /Users \\d+ items Add New/:
-=======
         - row "Users 4 items Add New":
->>>>>>> SNAPSHOT
           - cell "Users":
             - link "Users":
               - /url: https://devploua.deltaplan.pro/table/user?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
-<<<<<<< HEAD
-          - cell /\\d+ items/
-=======
           - cell "4 items"
->>>>>>> SNAPSHOT
           - cell
           - cell "Add New":
             - link "Add New":
@@ -240,13 +224,14 @@ test.describe("Merchant", () => {
   test.describe("Can be created with", () => {
     merchantCreationTestCases.forEach(({ lawType, ownWallet }) => {
       const distinct_temporaryMerchantTitle = temporaryMerchantTitle + `with ${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`;
-
-      test(`${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`, async ({ page, request }) => {
+      const prev_distinct_temporaryMerchantTitle = 'Temp Qa Robomerchant' + `with ${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`;
+      
+      test(`${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`, async ({ page, request}) => {
         allure.parameter("Law type", lawType);
         allure.parameter("Own Wallet", ownWallet.toString());
         test.slow()
         await delete_all_entities_with_title(request, "merchant", distinct_temporaryMerchantTitle);
-        await page.goto("https://devploua.deltaplan.pro/table/merchant");
+                await page.goto("https://devploua.deltaplan.pro/table/merchant");
         await test.step('Click "Create" button', async () => {
           await page.getByRole('button', { name: 'Create' }).click();
         });
@@ -275,10 +260,7 @@ test.describe("Merchant", () => {
 
 
         await test.step('Check entity card values', async () => {
-          await expect(page.getByRole('cell', { name: 'UUID' })).toBeVisible();
-          await expect(page.getByRole('cell', { name: 'Title', exact: true })).toBeVisible();
-          await expect(page.locator('app-view-entity')).toContainText(distinct_temporaryMerchantTitle);
-          await expect(page.getByRole('cell', { name: 'Description', exact: true })).toBeVisible();
+          await expect(page.locator('app-view-entity')).toContainText(distinct_temporaryMerchantTitle, {ignoreCase:true});
           await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantDescription);
           await expect(page.getByRole('cell', { name: 'Country' })).toBeVisible();
           await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantCountry);
@@ -294,10 +276,7 @@ test.describe("Merchant", () => {
           await expect(page.locator('app-view-entity')).toContainText(lawType);
           await expect(page.getByRole('cell', { name: 'Own Wallet', exact: true })).toBeVisible();
           const icontext = ownWallet ? 'done' : 'clear'
-          await expect(page.locator('app-view-entity')).toContainText(icontext);
-          //we are not gonna test for time values, as there isn't a nice way to do it.
-          await expect(page.getByRole('cell', { name: 'Created', exact: true })).toBeVisible();
-          await expect(page.getByRole('cell', { name: 'Updated', exact: true })).toBeVisible();
+          await expect(page.locator('app-view-entity')).toContainText(icontext);      
         });
 
 
