@@ -17,7 +17,7 @@ test.describe("Shop", () => {
       await page.getByRole('combobox', { name: 'Merchant' }).locator('span').click();
       await page.getByRole('textbox', { name: 'Type here...' }).click();
       await page.getByRole('textbox', { name: 'Type here...' }).pressSequentially('Qa robomerchant');
-      await page.getByRole('option', { name: 'QA robomerchant' }).click();
+      await page.getByRole('option', { name: 'QA robomerchant', exact:true }).click();
       await page.getByRole('textbox', { name: 'URL', exact: true }).fill('https://hello.com');
       await page.getByRole('textbox', { name: 'Callback URL' }).fill('https://callback.com');
       await page.getByRole('textbox', { name: 'Success URL' }).fill('https://success.com');

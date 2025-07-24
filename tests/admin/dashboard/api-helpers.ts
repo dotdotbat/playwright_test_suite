@@ -312,7 +312,6 @@ export async function get_related_entities_of_type(
 
 
 export async function delete_all_related_entities_of_type(request: APIRequestContext, entityType: EntityType, uuid: string, relatedEntityType: EntityType) {
-    throw new Error('Function not implemented.');
     const related_shops = await get_related_entities_of_type(request, 'merchant', uuid, 'shop');
     await Promise.all(
         related_shops.map(shop_uuid => delete_entity(request, 'shop', shop_uuid))
