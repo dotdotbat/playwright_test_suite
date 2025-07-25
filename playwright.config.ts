@@ -110,7 +110,7 @@ export default defineConfig({
         dependencies: ['admin setup'],
         testIgnore: ["tests/admin/dashboard/api.spec.ts"],//its used only for test development
       }),
-      grep:/@dev/,
+      grep:/@dev-aid/,
     },
 
   ],
