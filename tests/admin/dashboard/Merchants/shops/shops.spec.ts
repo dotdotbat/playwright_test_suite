@@ -33,15 +33,9 @@ test.describe("Shop", () => {
     await page.getByRole('button', { name: 'Save' }).click();
 
     const shop_uuid = await get_first_entity_by_title(request, entityType, shop_title)
-    await expect(page.getByText(shop_title + '(Shop)UUID')).toMatchAriaSnapshot(`
-      - text: Mayfly Qa Roboshop Created For A Creation Test (Shop)
+    await expect(page.locator('mat-card').filter({ hasText: shop_title })).toMatchAriaSnapshot(`
+      - text: "/Mayfly Qa Roboshop Created For A Creation Test #${shop_uuid} Active \\\\d+, Jul \\\\d+ \\\\(\\\\d+:\\\\d+\\\\)/"
       - table:
-        - row "UUID ${shop_uuid}":
-          - cell "UUID"
-          - cell "${shop_uuid}"
-        - row "Title Mayfly QA roboshop created for a creation test":
-          - cell "Title"
-          - cell "Mayfly QA roboshop created for a creation test"
         - row "Description This shop exists only a few moments and then should be deleted.":
           - cell "Description"
           - cell "This shop exists only a few moments and then should be deleted."
@@ -89,12 +83,6 @@ test.describe("Shop", () => {
           - cell "Change moderation"
           - cell "Set new Moderation status Pending":
             - combobox "Set new Moderation status Pending"
-        - row /Created \\d+, Jul \\d+ \\(\\d+:\\d+\\)/:
-          - cell "Created"
-          - cell /\\d+, Jul \\d+ \\(\\d+:\\d+\\)/
-        - row /Updated \\d+, Jul \\d+ \\(\\d+:\\d+\\)/:
-          - cell "Updated"
-          - cell /\\d+, Jul \\d+ \\(\\d+:\\d+\\)/
       - button "Delete"
       - button "Deactivate"
       - link "Edit":
