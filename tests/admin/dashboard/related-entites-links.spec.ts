@@ -47,7 +47,7 @@ const test_cases: { [key: string]: TestCase } = {
     }
 };
 
-test.describe.only('Entity card links checks', {tag:"@dev"}, () => {
+test.describe('Entity card links checks', {tag:"@dev-aid"}, () => {
     Object.entries(test_cases).forEach(([entityType, entityData]) => {
         const { url: prepated_entity_url, links } = entityData;
         test.describe(`${entityType} card's links lead to filtered tables`, () => {
