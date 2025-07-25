@@ -41,7 +41,7 @@ const test_cases: { [key: string]: TestCase } = {
             // 'Regulatory Reports': { expectedText: 'Regulatory reports are not implemented yet' },
             'Transactions': { expectedText: 'Outgoing Payment' },
             'Balances': { expectedText: 'Ethereum', entry_count: 2 },
-            'Logs': { expectedText: 'read' },
+            'Logs': { expectedText: 'read', entry_count:5},
             //'Alerts': { expectedText: 'did not manage to create an allert' },
         }
     }

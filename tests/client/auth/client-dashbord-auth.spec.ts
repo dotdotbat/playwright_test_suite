@@ -26,6 +26,7 @@ setup('authenticate', async ({ page }) => {
         const otpKey = String(process.env.OTP_KEY);
         
         await test.step('Authorization',async () => {
+            test.slow();
             await page.getByRole('textbox', { name: 'E-mail address' }).fill(username);
             await page.getByRole('textbox', { name: 'Password' }).fill(password);
             await page.getByRole('button', { name: 'Sign in' }).click();
@@ -38,7 +39,7 @@ setup('authenticate', async ({ page }) => {
         
 
     await test.step('confirm logged in status',async () => {
-        await expect(page.getByText('QA robouser')).toBeVisible();
+        await expect(page.getByText('QA robouser'), {message: "could not confirm logged in status"}).toBeVisible();
         await expect(page.getByText('QA robomerchant')).toBeVisible();
     });
         

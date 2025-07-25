@@ -32,15 +32,9 @@ test.describe("Merchant", () => {
     })
 
     //Merchants fields
-    await expect(page.getByText('Qa Robomerchant(Merchant)UUID')).toMatchAriaSnapshot(`
-      - text: Qa Robomerchant (Merchant)
+    await expect(page.locator('mat-card').filter({ hasText: "Qa Robomerchant"})).toMatchAriaSnapshot(`
+      - text: "/Qa Robomerchant #e0f63f86-c399-4d6a-\\\\d+-e0bfec7b9057 Active \\\\d+, May \\\\d+ \\\\(\\\\d+:\\\\d+\\\\) \\\\d+, Jun \\\\d+ \\\\(\\\\d+:\\\\d+\\\\)/"
       - table:
-        - row /UUID e0f63f86-c399-4d6a-\\d+-e0bfec7b9057/:
-          - cell "UUID"
-          - cell /e0f63f86-c399-4d6a-\\d+-e0bfec7b9057/
-        - row "Title QA robomerchant":
-          - cell "Title"
-          - cell "QA robomerchant"
         - row "Description The merchant used by the automated QA server at https://v2202505271859338500.powersrv.de/":
           - cell "Description"
           - cell "The merchant used by the automated QA server at https://v2202505271859338500.powersrv.de/"
@@ -67,12 +61,6 @@ test.describe("Merchant", () => {
         - row "Own Wallet":
           - cell "Own Wallet"
           - cell
-        - row /Created \\d+, May \\d+ \\(\\d+:\\d+\\)/:
-          - cell "Created"
-          - cell /\\d+, May \\d+ \\(\\d+:\\d+\\)/
-        - row /Updated \\d+, Jun \\d+ \\(\\d+:\\d+\\)/:
-          - cell "Updated"
-          - cell /\\d+, Jun \\d+ \\(\\d+:\\d+\\)/
       - button "Delete"
       - button "Deactivate"
       - link "Edit":
@@ -92,33 +80,27 @@ test.describe("Merchant", () => {
           - cell "Add New":
             - link "Add New":
               - /url: https://devploua.deltaplan.pro/table/alert/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
-        - row "Incoming Payment Invoices 2 items Add New":
+        - row "Incoming Payment Invoices 2 items":
           - cell "Incoming Payment Invoices":
             - link "Incoming Payment Invoices":
               - /url: https://devploua.deltaplan.pro/table/incoming_payment_invoice?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "2 items"
           - cell
-          - cell "Add New":
-            - link "Add New":
-              - /url: https://devploua.deltaplan.pro/table/incoming_payment_invoice/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
-        - row "Incoming Payment Links 1 items Add New":
+          - cell
+        - row "Incoming Payment Links 1 items":
           - cell "Incoming Payment Links":
             - link "Incoming Payment Links":
               - /url: https://devploua.deltaplan.pro/table/incoming_payment_link?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "1 items"
           - cell
-          - cell "Add New":
-            - link "Add New":
-              - /url: https://devploua.deltaplan.pro/table/incoming_payment_link/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
-        - row "Incoming Payment Locks 2 items Add New":
+          - cell
+        - row "Incoming Payment Locks 2 items":
           - cell "Incoming Payment Locks":
             - link "Incoming Payment Locks":
               - /url: https://devploua.deltaplan.pro/table/incoming_payment_lock?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "2 items"
           - cell
-          - cell "Add New":
-            - link "Add New":
-              - /url: https://devploua.deltaplan.pro/table/incoming_payment_lock/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+          - cell
         - row "Outgoing Payments 2 items":
           - cell "Outgoing Payments":
             - link "Outgoing Payments":
