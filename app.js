@@ -1,35 +1,18 @@
 const config = require('./dashboard-src/config');
+const logger = require('./dashboard-src/middleware/logger')
 const express = require('express');
 const path = require('path');
 const { spawn } = require('child_process');
 const app = express();
-const basicAuth = require("express-basic-auth");
 const moment = require("moment");
 const fs = require('fs');
 const { initializeScheduledJobs } = require('./dashboard-src/jobs/testScheduler');
-//log each request debug infor with headers
-app.use((req, res, next) => {
-    console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
-    console.log('Headers:', req.headers);
-    next();
-});
+const errorHandler = require('./dashboard-src/middleware/errorHandler');
+const auth = require('./dashboard-src/middleware/auth');
 
-// Add explicit error handling middleware
-app.use((err, req, res, next) => {
-    console.error('Error:', err.stack);
-    res.status(500).send('This is not the expected behavior. Please notify the QA engineer (Daniel).');
-});
-
-
-//Auth
-app.use(
-    basicAuth({
-        users: { [config.username]: config.pswd },
-        challenge: true,
-        unauthorizedResponse:
-            "Unauthorized access. Please provide valid credentials.",
-    })
-);
+app.use(errorHandler);
+app.use(logger)
+app.use(auth);
 
 //display report
 let reportDir = 'allure-report'
