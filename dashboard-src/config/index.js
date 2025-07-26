@@ -17,6 +17,8 @@ if (!username) {
 }
 const is_cron_enabled = Boolean(Number(process.env.CRON_ENABLED));
 const cron_schedule = process.env.CRON_SCHEDULE
+const reportDir = 'allure-report'
+
 
 
 module.exports = {
@@ -24,5 +26,6 @@ module.exports = {
     username,
     pswd,
     is_cron_enabled,
-    cron_schedule
+    cron_schedule,
+    reportDir,
 };
