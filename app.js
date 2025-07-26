@@ -1,14 +1,13 @@
-require('dotenv').config()
+const config = require('./dashboard-src/config');
 const express = require('express');
 const path = require('path');
 const { spawn } = require('child_process');
 const app = express();
-const port = 3000;
 const basicAuth = require("express-basic-auth");
-const cron = require('node-cron');
 const moment = require("moment");
 const fs = require('fs');
-
+const { initializeScheduledJobs } = require('./dashboard-src/jobs/testScheduler');
+//log each request debug infor with headers
 app.use((req, res, next) => {
     console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
     console.log('Headers:', req.headers);
@@ -21,54 +20,35 @@ app.use((err, req, res, next) => {
     res.status(500).send('This is not the expected behavior. Please notify the QA engineer (Daniel).');
 });
 
-let hitCount = 0;
 
-app.get('/callback', (req, res) => {
-    hitCount++;
-    console.log(`Callback URL hit count: ${hitCount}`);
-    res.send(`Callback hit count: ${hitCount}`);
-});
-
-username = process.env.QA_DASHBOARD_USERNAME
-pswd = process.env.QA_DASHBOARD_PASSWORD
-
-if (!username) {
-    console.error(`No credentials are in .env file. 
-        Please create a .env file at the root of the project
-        and set QA_DASHBOARD_USERNAME and QA_DASHBOARD_PASSWORD
-        for example:
-        QA_DASHBOARD_USERNAME="user"
-        QA_DASHBOARD_PASSWORD="pass"
-
-        setting credentials to the example above
-        `);
-    username = "user";
-    pswd = "pass";
-}
+//Auth
 app.use(
     basicAuth({
-        users: { [username]: pswd },
+        users: { [config.username]: config.pswd },
         challenge: true,
         unauthorizedResponse:
             "Unauthorized access. Please provide valid credentials.",
     })
 );
 
+//display report
 let reportDir = 'allure-report'
 app.use('/report', express.static(path.join(__dirname, reportDir)));
 
-
+//display dashboard (home page)
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'views', 'index.html'));
 });
 
 
+//state
 let connections = [];
 let outputHistory = [];
 let areTestsRunning = false;
+exports.areTestsRunning = areTestsRunning;
 let last_run_time = 0;
 
-
+//get tests route
 app.get('/tests-status', (req, res) => {
     let when = "The last test run was"
     if (areTestsRunning) {
@@ -84,6 +64,7 @@ app.get('/tests-status', (req, res) => {
     });
 });
 
+//util function
 function sendEventToAll(data) {
     const eventData = `data: ${JSON.stringify(data)}\n\n`;
     outputHistory.push(data);
@@ -98,6 +79,7 @@ function sendEventToAll(data) {
     });
 }
 
+//util function
 function addConnection(res) {
     res.setHeader('Content-Type', 'text/event-stream');
     res.setHeader('Cache-Control', 'no-cache');
@@ -112,6 +94,7 @@ function addConnection(res) {
     });
 }
 
+//util function
 function close_connections_and_reset_state() {
     connections.forEach(connection => connection.end());
     connections = [];
@@ -119,7 +102,7 @@ function close_connections_and_reset_state() {
     areTestsRunning = false;
 }
 
-
+//util funciton
 function start_test_run() {
     if (areTestsRunning) {
         return; // no need to start them again
@@ -173,7 +156,9 @@ function start_test_run() {
     });
 
 }
+exports.start_test_run = start_test_run;
 
+//routes
 app.get('/run-tests', (req, res) => {
     if (!areTestsRunning) {
         close_connections_and_reset_state()
@@ -184,18 +169,7 @@ app.get('/run-tests', (req, res) => {
     }
 });
 
-if (Boolean(Number(process.env.CRON_ENABLED))) {
-    const SCHEDULE = process.env.CRON_SCHEDULE
-    cron.schedule(SCHEDULE, () => {
-        console.log("Cron job triggred")
-        if (!areTestsRunning) {
-            start_test_run();
-        }
-    })
-}
-
-// const HOST = '127.0.0.1';
-
-app.listen(port, () => {
-    console.log(`Server running at http://localhost:${port}`);
+app.listen(config.port, () => {
+    console.log(`Server running at http://localhost:${config.port}`);
+    initializeScheduledJobs();
 });
