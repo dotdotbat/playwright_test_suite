@@ -9,24 +9,21 @@ const fs = require('fs');
 const { initializeScheduledJobs } = require('./dashboard-src/jobs/testScheduler');
 const errorHandler = require('./dashboard-src/middleware/errorHandler');
 const auth = require('./dashboard-src/middleware/auth');
+const { close_connections_and_reset_state, addConnection, sendEventToAll } = require('./dashboard-src/services/connectionsManager');
 
 app.use(errorHandler);
 app.use(logger)
 app.use(auth);
-
-//display report
-let reportDir = 'allure-report'
-app.use('/report', express.static(path.join(__dirname, reportDir)));
 
 //display dashboard (home page)
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'views', 'index.html'));
 });
 
+//display allure report
+app.use('/report', express.static(path.join(__dirname, config.reportDir)));
 
 //state
-let connections = [];
-let outputHistory = [];
 let areTestsRunning = false;
 exports.areTestsRunning = areTestsRunning;
 let last_run_time = 0;
@@ -47,43 +44,6 @@ app.get('/tests-status', (req, res) => {
     });
 });
 
-//util function
-function sendEventToAll(data) {
-    const eventData = `data: ${JSON.stringify(data)}\n\n`;
-    outputHistory.push(data);
-    connections.forEach(connection => {
-        try {
-            connection.write(eventData);
-        } catch (error) {
-            console.error('Error writing to connection:', error)
-            console.log("Destroying the connection:", connection)
-            connection.destroy()
-        }
-    });
-}
-
-//util function
-function addConnection(res) {
-    res.setHeader('Content-Type', 'text/event-stream');
-    res.setHeader('Cache-Control', 'no-cache');
-    res.setHeader('Connection', 'keep-alive');
-    outputHistory.forEach(data => {
-        res.write(`data: ${JSON.stringify(data)}\n\n`);
-    });
-    connections.push(res);
-    res.on('close', () => {
-        const index = connections.indexOf(res);
-        if (index !== -1) connections.splice(index, 1);
-    });
-}
-
-//util function
-function close_connections_and_reset_state() {
-    connections.forEach(connection => connection.end());
-    connections = [];
-    outputHistory = [];
-    areTestsRunning = false;
-}
 
 //util funciton
 function start_test_run() {
