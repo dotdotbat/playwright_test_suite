@@ -71,6 +71,24 @@ export default defineConfig({
       grep: /@smoke/,
     },
     {
+      name: 'Admin Dashboard dev aid',
+      use: {
+        baseURL: "https://devploua.deltaplan.pro/",
+        storageState: "playwright/.auth/admin.json",
+        httpCredentials: {
+          username: String(process.env.HTTP_POPUP_USERNAME),
+          password: String(process.env.HTTP_POPUP_PASSWORD)
+        },
+        
+      },
+      testDir: "tests/admin/dashboard",
+      ...(process.env.IS_SERVER && {
+        dependencies: ['admin setup'],
+        testIgnore: ["tests/admin/dashboard/api.spec.ts"],//its used only for test development
+      }),
+      grep:/@dev-aid/,
+    },
+    {
       name: 'Admin Dashboard',
       use: {
         baseURL: "https://devploua.deltaplan.pro/",
@@ -94,24 +112,7 @@ export default defineConfig({
         }
       }
     },
-    {
-      name: 'Admin Dashboard dev aid',
-      use: {
-        baseURL: "https://devploua.deltaplan.pro/",
-        storageState: "playwright/.auth/admin.json",
-        httpCredentials: {
-          username: String(process.env.HTTP_POPUP_USERNAME),
-          password: String(process.env.HTTP_POPUP_PASSWORD)
-        },
-        
-      },
-      testDir: "tests/admin/dashboard",
-      ...(process.env.IS_SERVER && {
-        dependencies: ['admin setup'],
-        testIgnore: ["tests/admin/dashboard/api.spec.ts"],//its used only for test development
-      }),
-      grep:/@dev-aid/,
-    },
+    
 
   ],
 });
