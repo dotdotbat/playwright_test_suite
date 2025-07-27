@@ -1,9 +1,8 @@
 const { spawn } = require('child_process');
 const { sendEventToAll, close_connections_and_reset_state, handleConsoleOutput } = require('./connectionsManager');
-const path = require('path');
-const fs = require('fs');
-const { projectRoot, reportDir, resultsDir } = require('../config');
-
+const { projectRoot } = require('../config');
+const moment = require('moment');
+const { initialiseAllureReportGenerationTask } = require('./reportGenerator');
 let areTestsRunning = false;
 let last_run_time = 0;
 
@@ -34,11 +33,22 @@ function start_test_run() {
             close_connections_and_reset_state();
         });
     });
+}
 
+function howLongAgoLastTestRun() {
+    let when = "The last test run was"
+    if (areTestsRunning) {
+        when = "Tests started running"
+    }
+    when += " " + moment(last_run_time).fromNow();
+    if (last_run_time == 0) {
+        when = "Since the last node runtime restart, no tests were run yet, so they should start automatically now"
+    }
+    return when;
 }
 
 module.exports = {
     areTestsRunning,
-    last_run_time,
     start_test_run,
+    howLongAgoLastTestRun,
 };
