@@ -12,7 +12,7 @@ test.describe.skip('Check resorces endpoint', () => {
         request = remove_header(request, "x-api-key");
         //send request
         const response = await check_resources( request, "Bitcoin", "Bitcoin", "examplewalletaddress");
-        expect(response.OK()).
+        expect(response.ok()).
     });
     test.describe('identifies that a wallet has insufficient balance for a transaction', () => {
         test.skip('Blockchain wallet with 0 currency', async ({page})=>{
