@@ -101,8 +101,9 @@
             fetch('/tests-status')
                 .then(response => response.json())
                 .then(data => {
-                    output.value+=data.when;
-                    if (data.running){
+                    output.value+=data.when + '\n\n';
+
+                    if (data.running || data.when.includes('should start automatically now')){
                         runTests();//will connect to the already running tests session without starting a new one
                     };
                 })
