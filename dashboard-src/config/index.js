@@ -1,3 +1,5 @@
+const path = require('path');
+
 require('dotenv').config()
 const port = 3000;
 let username = process.env.QA_DASHBOARD_USERNAME
@@ -16,9 +18,10 @@ if (!username) {
     pswd = "pass";
 }
 const is_cron_enabled = Boolean(Number(process.env.CRON_ENABLED));
-const cron_schedule = process.env.CRON_SCHEDULE
-const reportDir = 'allure-report'
-
+const cron_schedule = process.env.CRON_SCHEDULE;
+const projectRoot = path.resolve(__dirname, '../../');
+const reportDir = path.join(projectRoot, 'allure-report')
+const resultsDir = path.join(projectRoot, 'allure-results');
 
 
 module.exports = {
@@ -28,4 +31,6 @@ module.exports = {
     is_cron_enabled,
     cron_schedule,
     reportDir,
+    resultsDir,
+    projectRoot,
 };
