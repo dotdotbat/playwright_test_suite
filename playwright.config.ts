@@ -99,6 +99,7 @@ export default defineConfig({
         },
       },
       testDir: "tests/admin/dashboard",
+      grepInvert:/@dev-aid/,
       ...(process.env.IS_SERVER && {
         dependencies: ['Admin Dashboard smoke'],
         testIgnore: ["tests/admin/dashboard/api.spec.ts"],//its used only for test development
