@@ -36,8 +36,16 @@ function sendEventToAll(data) {
     });
 }
 
+function handleConsoleOutput(data, type) {
+    sendEventToAll({
+        type: type,
+        data: data.toString()
+    });
+}
+
 module.exports = {
     sendEventToAll,
     close_connections_and_reset_state,
     addConnection,
+    handleConsoleOutput,
 }
