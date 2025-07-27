@@ -16,9 +16,9 @@ const test_cases: { [key: string]: TestCase } = {
         url: "https://devploua.deltaplan.pro/table/merchant/48b8c7c9-2dee-4b6d-96fa-ffb286e7d6b3",
         links: {
             'Alerts': { expectedText: 'Wallet moderation needed' },
-            'Incoming Payment Invoices': { expectedText: 'Relatively large sum' },
+            'Incoming Payment Invoices': { expectedText: 'Relatively large sum', entry_count:5 },
             'Incoming Payment Links': { expectedText: 'Re link tive' },
-            'Incoming Payment Locks': { expectedText: 'Ethereum' },
+            'Incoming Payment Locks': { expectedText: 'Ethereum', entry_count:4 },
             'Outgoing Payments': { expectedText: 'Ethereum' },
             'Outgoing Registries': { expectedText: 'Relationship registery' },
             // 'Regulatory Reports': { expectedText: 'Regulatory reports are not implemented yet' },
@@ -33,9 +33,9 @@ const test_cases: { [key: string]: TestCase } = {
     shop: {
         url: "https://devploua.deltaplan.pro/table/shop/1e2f1c8e-ea20-40b5-a62d-e4fc8aa0eef5",
         links: {
-            'Incoming Payment Invoices': { expectedText: 'Relatively large sum' },
+            'Incoming Payment Invoices': { expectedText: 'Relatively large sum',entry_count:5 },
             'Incoming Payment Links': { expectedText: 'Re link tive' },
-            'Incoming Payment Locks': { expectedText: 'Ethereum' },
+            'Incoming Payment Locks': { expectedText: 'Ethereum', entry_count:4 },
             'Outgoing Payments': { expectedText: 'Ethereum' },
             'Outgoing Registries': { expectedText: 'Relationship registery' },
             // 'Regulatory Reports': { expectedText: 'Regulatory reports are not implemented yet' },
@@ -59,32 +59,34 @@ test.describe('Entity card links checks', {tag:"@dev-aid"}, () => {
                     await test.step(`open prepared ${entityType}'s card`, async () => {
                         await page.goto(prepated_entity_url);
                     });
-
+                    let recieved_url:string = '';
                     await test.step('find the link and click it', async () => {
                         const linkLocator = page.getByRole('cell', { name: linkTitle }).getByRole('link');
                         const failCondition = `The link titled '${linkTitle}' was not visible on the ${entityType} card.`;
                         await expect(linkLocator, failCondition).toBeVisible();
+                        recieved_url = String(await linkLocator.getAttribute('href'));
                         await linkLocator.click();
                     });
-
+                    expect(recieved_url, ).toBeTruthy();
+                    const helpful_link = `\nThe link leads to the following url:\n ${recieved_url}`;
                     await test.step('url miss check', async () => {
                         await test.step('are we on home page?', async () => {
-                            const failCondition = `After clicking the '${linkTitle}' link, on ${entityType}s card, the user was sent to the Home Page.`;
+                            const failCondition = `After clicking the '${linkTitle}' link, on ${entityType}s card, the user was sent to the Home Page.`+helpful_link;
                             await expect(page.getByRole('heading', { name: 'Home page' }), failCondition).not.toBeVisible();
                         });
                         await test.step(`or maybe still in the ${entityType} card`, async () => {
-                            const failCondition = `After clicking the '${linkTitle}' link, on ${entityType}s card, the user was incorrectly still on the ${entityType} card.`;
+                            const failCondition = `After clicking the '${linkTitle}' link, on ${entityType}s card, the user was incorrectly still on the ${entityType} card.`+helpful_link;
                             await expect(page.locator('mat-card-header').first(), failCondition).not.toBeVisible();
                         });
                     });
                     await test.step('check expected text in the grid', async () => {
-                        const failCondition = `Have not found the expected entry on page after clicking the '${linkTitle}' link on ${entityType}s card. Searching for this text in the grid: '${expectedText}'`;
+                        const failCondition = `Have not found the expected entry on page after clicking the '${linkTitle}' link on ${entityType}s card. Searching for this text in the grid: '${expectedText}'`+helpful_link;
                         await expect(page.getByRole('grid'), failCondition).toContainText(String(expectedText));
                     });
 
                     if (linkTitle != "Fees") {
                         await test.step('assert a limited amount of rows', async () => {
-                            const failCondition = `The pagination text did not show the expected limited row count for '${linkTitle}' filtered by the ${entityType} view.`;
+                            const failCondition = `The pagination text did not show the expected limited row count for '${linkTitle}' filtered by the ${entityType} view.`+helpful_link;
                             await expect(page.getByText(`Page Size: 25 1 to ${entry_count} of ${entry_count}`), failCondition).toBeVisible();
                         });
                     }
