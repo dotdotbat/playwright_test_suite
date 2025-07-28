@@ -56,6 +56,9 @@ test.describe('Entity card links checks', {tag:"@dev-aid"}, () => {
                 test(`${linkTitle} link from ${entityType}'s card will lead to filtered tables`, async ({ page }) => {
                     await allure.parameter('Entity type', entityType);
                     await allure.parameter('link', linkTitle);
+                    if(linkTitle == 'Outgoing Payments'){
+                        allure.issue('https://trello.com/c/5kydHiK1')
+                    }
                     await test.step(`open prepared ${entityType}'s card`, async () => {
                         await page.goto(prepated_entity_url);
                     });
