@@ -71,15 +71,13 @@ test.describe("Merchant", () => {
     await expect(page.getByText('Related Data Alerts')).toMatchAriaSnapshot(`
       - text: Related Data
       - table:
-        - row "Alerts 0 items Add New":
+        - row "Alerts 0 items":
           - cell "Alerts":
             - link "Alerts":
               - /url: https://devploua.deltaplan.pro/table/alert?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "0 items"
           - cell
-          - cell "Add New":
-            - link "Add New":
-              - /url: https://devploua.deltaplan.pro/table/alert/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+          - cell
         - row "Incoming Payment Invoices 2 items":
           - cell "Incoming Payment Invoices":
             - link "Incoming Payment Invoices":

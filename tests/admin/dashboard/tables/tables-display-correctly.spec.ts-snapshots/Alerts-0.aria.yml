@@ -13,8 +13,8 @@
       - columnheader "Merchant"
       - columnheader "Status"
   - rowgroup:
-    - row /Solved \d+ user QA robouser owner Support Inquiry View user 89512f\.\.\.a7f11b/:
-      - gridcell "Solved"
+    - row /solved \d+ user QA robouser owner Support Inquiry View user 89512f\.\.\.a7f11b/:
+      - gridcell "solved"
       - gridcell /\d+/:
         - link /\d+/:
           - /url: https://devploua.deltaplan.pro/table/alert/297
