@@ -108,6 +108,11 @@ export default defineConfig({
     {
       name: "BC API", testDir: "tests/BC-api", use: {
         baseURL: "https://devzapada.deltaplan.pro",
+        storageState: "playwright/.auth/admin.json",
+        httpCredentials: {
+          username: String(process.env.HTTP_POPUP_USERNAME),
+          password: String(process.env.HTTP_POPUP_PASSWORD)
+        },
         extraHTTPHeaders: {
           'x-api-key': String(process.env.BC_API_KEY),
         }
