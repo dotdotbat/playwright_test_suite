@@ -6,7 +6,7 @@ test.describe('Wallet Balances API', () => {
 
   test('returns a non-empty array of wallet balance rows', async ({ request }) => {
     // 2. call our wrapper
-    const rows = await getWalletBalances(request)
+    const rows = await getWalletBalances(request, 0, 1, 4, 6, true)
 
     // 3. basic shape assertions
     expect(Array.isArray(rows)).toBeTruthy()
