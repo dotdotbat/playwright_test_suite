@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { create_standard_entity_with_title, delete_all_entities_with_title, delete_entity, does_entity_exist, does_entity_with_title_exist, get_first_entity_by_title, is_entity_active } from '../../api-helpers';
+import { create_standard_entity_with_title, delete_all_entities_with_title, delete_entity, does_entity_exist, does_entity_with_title_exist, get_first_entity_by_title, is_entity_active } from '../../../../../lib/helpers/admin-api-helpers';
 require("dotenv").config()
+
 const entityType = "shop";
 test.describe("Shop", () => {
   test("can be created", async ({ page, request }) => {

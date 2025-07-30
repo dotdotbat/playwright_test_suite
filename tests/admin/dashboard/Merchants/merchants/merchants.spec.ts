@@ -1,6 +1,7 @@
 import { test, expect, APIRequestContext } from '@playwright/test';
 import * as allure from "allure-js-commons";
-import {create_standard_entity_with_title, delete_all_entities_with_title, delete_all_related_entities_of_type, delete_entity, does_entity_exist, does_entity_with_title_exist, get_related_entities_of_type, is_entity_active } from '../../api-helpers';
+import { create_standard_entity_with_title, delete_all_entities_with_title, delete_all_related_entities_of_type, delete_entity, does_entity_exist, does_entity_with_title_exist, get_related_entities_of_type, is_entity_active } from '../../../../../lib/helpers/admin-api-helpers';
+
 require("dotenv").config()
 
 const temporaryMerchantTitle = "Temporary merchant";
@@ -32,7 +33,7 @@ test.describe("Merchant", () => {
     })
 
     //Merchants fields
-    await expect(page.locator('mat-card').filter({ hasText: "Qa Robomerchant"})).toMatchAriaSnapshot(`
+    await expect(page.locator('mat-card').filter({ hasText: "Qa Robomerchant" })).toMatchAriaSnapshot(`
       - text: "/Qa Robomerchant #e0f63f86-c399-4d6a-\\\\d+-e0bfec7b9057 Active \\\\d+, May \\\\d+ \\\\(\\\\d+:\\\\d+\\\\) \\\\d+, Jun \\\\d+ \\\\(\\\\d+:\\\\d+\\\\)/"
       - table:
         - row "Description The merchant used by the automated QA server at https://v2202505271859338500.powersrv.de/":
@@ -205,13 +206,13 @@ test.describe("Merchant", () => {
     merchantCreationTestCases.forEach(({ lawType, ownWallet }) => {
       const distinct_temporaryMerchantTitle = temporaryMerchantTitle + `with ${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`;
       const prev_distinct_temporaryMerchantTitle = 'Temp Qa Robomerchant' + `with ${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`;
-      
-      test(`${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`, async ({ page, request}) => {
+
+      test(`${lawType} law type and ${ownWallet ? "his own wallet" : "no own wallet"}`, async ({ page, request }) => {
         allure.parameter("Law type", lawType);
         allure.parameter("Own Wallet", ownWallet.toString());
         test.slow()
         await delete_all_entities_with_title(request, "merchant", distinct_temporaryMerchantTitle);
-                await page.goto("https://devploua.deltaplan.pro/table/merchant");
+        await page.goto("https://devploua.deltaplan.pro/table/merchant");
         await test.step('Click "Create" button', async () => {
           await page.getByRole('button', { name: 'Create' }).click();
         });
@@ -240,7 +241,7 @@ test.describe("Merchant", () => {
 
 
         await test.step('Check entity card values', async () => {
-          await expect(page.locator('app-view-entity')).toContainText(distinct_temporaryMerchantTitle, {ignoreCase:true});
+          await expect(page.locator('app-view-entity')).toContainText(distinct_temporaryMerchantTitle, { ignoreCase: true });
           await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantDescription);
           await expect(page.getByRole('cell', { name: 'Country' })).toBeVisible();
           await expect(page.locator('app-view-entity')).toContainText(temporaryMerchantCountry);
@@ -256,7 +257,7 @@ test.describe("Merchant", () => {
           await expect(page.locator('app-view-entity')).toContainText(lawType);
           await expect(page.getByRole('cell', { name: 'Own Wallet', exact: true })).toBeVisible();
           const icontext = ownWallet ? 'done' : 'clear'
-          await expect(page.locator('app-view-entity')).toContainText(icontext);      
+          await expect(page.locator('app-view-entity')).toContainText(icontext);
         });
 
 
@@ -267,10 +268,10 @@ test.describe("Merchant", () => {
     });
   });
 
-  test("can be deleted if shops are deleted first",{tag:"@smoke"} ,async ({ page, request}) => {
+  test("can be deleted if shops are deleted first", { tag: "@smoke" }, async ({ page, request }) => {
     const test_title = "Doomed merchant created only to be deleted";
     await delete_all_entities_with_title(request, 'merchant', test_title);
-    expect(await does_entity_with_title_exist(request, "merchant", test_title), {message:"test start condition could not be met"}).toBeFalsy();
+    expect(await does_entity_with_title_exist(request, "merchant", test_title), { message: "test start condition could not be met" }).toBeFalsy();
     const uuid = await create_standard_entity_with_title(request, "merchant", test_title);
     await page.goto(`https://devploua.deltaplan.pro/table/merchant/${uuid}`)
     expect(await does_entity_exist(request, "merchant", uuid)).toBeTruthy();
@@ -282,15 +283,15 @@ test.describe("Merchant", () => {
     });
     await page.getByRole('button', { name: 'Delete' }).click();
     await expect(page).toHaveURL("https://devploua.deltaplan.pro/table/merchant")
-    expect(await does_entity_exist(request, "merchant", uuid), {message:"deleted merchant still exists in the database"}).toBeFalsy();
+    expect(await does_entity_exist(request, "merchant", uuid), { message: "deleted merchant still exists in the database" }).toBeFalsy();
   })
 
-  test("can't be deleted without deleting the merchant's shops first",async ({ page, request}) => {
+  test("can't be deleted without deleting the merchant's shops first", async ({ page, request }) => {
     test.skip(true, "Unimplemented");
-    
+
     const test_title = "Doomed merchant created only to be deleted";
     await delete_all_entities_with_title(request, 'merchant', test_title);
-    expect(await does_entity_with_title_exist(request, "merchant", test_title), {message:"test start condition could not be met"}).toBeFalsy();
+    expect(await does_entity_with_title_exist(request, "merchant", test_title), { message: "test start condition could not be met" }).toBeFalsy();
     const uuid = await create_standard_entity_with_title(request, "merchant", test_title);
     await page.goto(`https://devploua.deltaplan.pro/table/merchant/${uuid}`)
     expect(await does_entity_exist(request, "merchant", uuid)).toBeTruthy();
@@ -300,7 +301,7 @@ test.describe("Merchant", () => {
     });
     await page.getByRole('button', { name: 'Delete' }).click();
     await expect(page).toHaveURL("https://devploua.deltaplan.pro/table/merchant")
-    expect(await does_entity_exist(request, "merchant", uuid), {message:"deleted merchant still exists in the database"}).toBeFalsy();
+    expect(await does_entity_exist(request, "merchant", uuid), { message: "deleted merchant still exists in the database" }).toBeFalsy();
   })
 
 });
