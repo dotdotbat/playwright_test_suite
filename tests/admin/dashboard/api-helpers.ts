@@ -1,8 +1,7 @@
 import { APIRequestContext } from "playwright";
 import { expect, Page } from "@playwright/test";
-import { get_Bearer_token_from_context } from "../get_Bearer_token_from_context";
 import { randomUUID } from "crypto";
-
+import { get_Bearer_token_from_context } from "../../../lib/helpers/get_Bearer_token_from_context";
 
 type EntityType = 'merchant' | 'shop' | 'user' | 'role';
 const creation_parameters = {
