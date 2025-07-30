@@ -16,7 +16,7 @@ export async function get_Bearer_token_from_context(context: APIRequestContext):
     return String(bearerTokenValue);
 }
 
-function getBearerTokenFromJsonFile(filePath: string): string | null {
+export function getBearerTokenFromJsonFile(filePath: string): string | null {
   try {
     const absolutePath = path.resolve(filePath);
     const fileContents = readFileSync(absolutePath, 'utf-8');

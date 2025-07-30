@@ -1,10 +1,13 @@
+//this is ai generated. And heavily corrected by me. But yes, AI generated. Thats why the variable and function naming is vague shit. 
 import fetch from 'node-fetch';
 import { promises as fs } from 'fs';
 import path from 'path';
 import * as dotenv from 'dotenv';
+import { getBearerTokenFromJsonFile } from './get_Bearer_token_from_context';
 
-// Load environment variables from .env file
 dotenv.config();
+
+
 
 // --- 1. TYPE DEFINITIONS ---
 // Types based on the API response structure
@@ -114,7 +117,7 @@ async function fetchAndProcessData() {
                 endRow: 500, // Adjust if you have more than 500 records
                 filterModel: {},
                 sortModel: [],
-                token:"9HPjHXjIbO2U7H1OQSiM3WSg6zRrgli6QH8l0AbDvuTuRwGTXPrQewBDwkRtGGQt",
+                token: getBearerTokenFromJsonFile('playwright/.auth/admin.json'),
             }),
         });
 
@@ -130,9 +133,11 @@ async function fetchAndProcessData() {
         const currenciesById: CurrencyLookup = {};
 
         for (const row of data.rows) {
+            if (!row.is_active){
+                continue;
+            }
             const { blockchain, currency, id: link_id, ...linkDetails } = row;
 
-            // --- Populate the blockchainsById lookup ---
             if (!blockchainsById[blockchain.id]) {
                 // If this blockchain is not in our map yet, add it.
                 blockchainsById[blockchain.id] = {
