@@ -1,5 +1,5 @@
 import test, { expect } from "playwright/test";
-import { create_standard_entity_with_title, delete_all_entities_with_title, delete_entity, is_entity_active } from "./api-helpers";
+import { create_standard_entity_with_title, delete_all_entities_with_title, delete_entity, is_entity_active } from "../../../lib/helpers/admin-api-helpers";
 
 test.describe('Simple activation and deactivation of enitites', () => {
     

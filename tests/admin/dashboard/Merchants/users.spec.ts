@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { expect_table_has_at_least_n_data_entries, expect_table_has_exactly_n_data_entries, scroll_to_reveal_rest_of_the_table } from '../../../../util-steps';
 import { randomUUID } from 'crypto';
-import { create_standard_entity_with_title, delete_all_entities_with_title, delete_entity, does_entity_exist, does_entity_with_title_exist, is_entity_active } from '../api-helpers';
+import { delete_all_entities_with_title, does_entity_with_title_exist,  } from '../../../../lib/helpers/admin-api-helpers';
 require("dotenv").config()
 
 test.describe("Users table", ()=>{
