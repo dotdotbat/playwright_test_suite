@@ -104,7 +104,7 @@
                     output.value+=data.when + '\n\n';
 
                     if (data.running || data.when.includes('should start automatically now')){
-                        runTests();//will connect to the already running tests session without starting a new one
+                        runTests();//will start tests or connect to the already running tests session without starting a new one
                     };
                 })
                 .catch(console.error)
