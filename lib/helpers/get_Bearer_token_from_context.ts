@@ -1,0 +1,42 @@
+import { BrowserContext, APIRequestContext } from "playwright";
+import { expect } from "playwright/test";
+import { readFileSync } from 'fs';
+import * as path from 'path';
+
+
+export async function get_Bearer_token_from_context(context: APIRequestContext):Promise<string> {
+    const storageState = await context.storageState();
+    const bearerTokenEntry = storageState.origins.find(
+        (originEntry: { origin: string; }) => originEntry.origin === "https://devploua.deltaplan.pro"
+    )?.localStorage.find((localStorageEntry: { name: string; }) => localStorageEntry.name === "Bearer Token");
+
+    const bearerTokenValue = bearerTokenEntry?.value;
+
+    expect(bearerTokenValue).not.toBeUndefined();
+    return String(bearerTokenValue);
+}
+
+function getBearerTokenFromJsonFile(filePath: string): string | null {
+  try {
+    const absolutePath = path.resolve(filePath);
+    const fileContents = readFileSync(absolutePath, 'utf-8');
+    const data = JSON.parse(fileContents);
+
+    const origins = data.origins;
+    if (!Array.isArray(origins)) return null;
+
+    for (const origin of origins) {
+      const localStorage = origin.localStorage;
+      if (!Array.isArray(localStorage)) continue;
+
+      const tokenEntry = localStorage.find(item => item.name === 'Bearer Token');
+      if (tokenEntry) {
+        return tokenEntry.value;
+      }
+    }
+    return null;
+  } catch (err) {
+    console.error('Error reading or parsing file:', err);
+    return null;
+  }
+}
