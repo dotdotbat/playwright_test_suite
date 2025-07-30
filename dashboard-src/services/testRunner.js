@@ -9,12 +9,13 @@ let last_run_time = 0;
 
 function start_test_run() {
     if (areTestsRunning) {
-        return; // no need to start them again
+        console.log('tests are already running, will not start them again')
+        return;
     }
 
     areTestsRunning = true;
     last_run_time = Date.now()
-
+    console.log("starting tests")
     const testsRunTask = spawn('npx', ['playwright', 'test'], {
         cwd: projectRoot,
         shell: true
