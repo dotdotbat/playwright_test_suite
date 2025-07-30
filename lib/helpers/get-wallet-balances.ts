@@ -1,5 +1,5 @@
-import type { APIRequestContext } from '@playwright/test'
-import { getBearerTokenFromContext } from '../../lib/helpers/get_Bearer_token_from_context'
+import { expect, type APIRequestContext } from '@playwright/test'
+import { getBearerTokenFromContext } from './get_Bearer_token_from_context'
 
 export interface APIWalletBalanceRow {
   uuid: string
@@ -37,11 +37,10 @@ export async function getWalletBalances(
   endRow = 100,
   blockchainId?: number,
   currencyId?: number,
-  sortDescBySum = false
+  sortDescBySum = true,
 ): Promise<APIWalletBalanceRow[]> {
-  const token = await (request)
+  const token = await getBearerTokenFromContext(request);
 
-  // Build filterModel dynamically
   const filterModel: Record<string, unknown> = {}
   if (blockchainId != null) {
     filterModel.blockchain_id = {
@@ -59,7 +58,7 @@ export async function getWalletBalances(
   // Build sortModel if descending sum requested
   const sortModel = sortDescBySum
     ? [{ colId: 'sum', sort: 'desc' }]
-    : []
+    : [{ colId: 'sum', sort: 'asc' }]
 
   const payload = {
     startRow,
@@ -98,3 +97,24 @@ export async function getWalletBalances(
 
   return body.rows
 }
+
+export async function getFattestWalletBalance(
+  request: APIRequestContext,
+  blockchainId?: number,
+  currencyId?: number,
+): Promise<APIWalletBalanceRow> {
+  const balances = await getWalletBalances(request, 0, 1, blockchainId, currencyId, true);
+  expect(balances).toHaveLength(1);
+  return balances[0];
+}
+
+export async function getSkinniestWalletBalance(
+  request: APIRequestContext,
+  blockchainId?: number,
+  currencyId?: number,
+): Promise<APIWalletBalanceRow> {
+  const balances = await getWalletBalances(request, 0, 1, blockchainId, currencyId, false);
+  expect(balances).toHaveLength(1);
+  return balances[0];
+}
+
