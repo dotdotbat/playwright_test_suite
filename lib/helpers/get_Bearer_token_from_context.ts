@@ -4,7 +4,7 @@ import { readFileSync } from 'fs';
 import * as path from 'path';
 
 
-export async function get_Bearer_token_from_context(context: APIRequestContext):Promise<string> {
+export async function getBearerTokenFromContext(context: APIRequestContext):Promise<string> {
     const storageState = await context.storageState();
     const bearerTokenEntry = storageState.origins.find(
         (originEntry: { origin: string; }) => originEntry.origin === "https://devploua.deltaplan.pro"

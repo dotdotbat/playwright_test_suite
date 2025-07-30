@@ -1,5 +1,5 @@
 import type { APIRequestContext } from '@playwright/test'
-import { get_Bearer_token_from_context } from '../admin/get_Bearer_token_from_context'
+import { getBearerTokenFromContext } from '../../lib/helpers/get_Bearer_token_from_context'
 
 export interface APIWalletBalanceRow {
   uuid: string
@@ -39,7 +39,7 @@ export async function getWalletBalances(
   currencyId?: number,
   sortDescBySum = false
 ): Promise<APIWalletBalanceRow[]> {
-  const token = await get_Bearer_token_from_context(request)
+  const token = await (request)
 
   // Build filterModel dynamically
   const filterModel: Record<string, unknown> = {}

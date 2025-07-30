@@ -1,7 +1,7 @@
 import { APIRequestContext } from "playwright";
 import { expect, Page } from "@playwright/test";
 import { randomUUID } from "crypto";
-import { get_Bearer_token_from_context } from "./get_Bearer_token_from_context";
+import { getBearerTokenFromContext } from "./get_Bearer_token_from_context";
 type EntityType = 'merchant' | 'shop' | 'user' | 'role';
 const creation_parameters = {
     'merchant': {
@@ -46,7 +46,7 @@ export async function does_entity_exist(request: APIRequestContext, type: Entity
     if (uuid === '') {
         return false;
     }
-    const token = await get_Bearer_token_from_context(request);
+    const token = await getBearerTokenFromContext(request);
     const res = await request.get(
         `https://devploua.deltaplan.pro/api/table/${type}/${uuid}`,
         {
@@ -58,17 +58,17 @@ export async function does_entity_exist(request: APIRequestContext, type: Entity
     return res.ok();
 }
 
-const deletion_blockers_for = {
-    'merchant': ['shop'],
-} as const;
+const deletion_blockers_for : Partial<Record<EntityType, readonly EntityType[]>>  = {
+    merchant: ['shop'],
+};
 
 export async function delete_entity(request: APIRequestContext, type: EntityType, uuid: string) {
-    let bearerToken = await get_Bearer_token_from_context(request);
+    let bearerToken = await getBearerTokenFromContext(request);
     bearerToken = String(bearerToken);
-    if (type in deletion_blockers_for) {
-        const types_of_entities_to_delete = deletion_blockers_for[type]
+    if (deletion_blockers_for[type]) {
+        const types_of_entities_to_delete_first = deletion_blockers_for[type];
         await Promise.all(
-            types_of_entities_to_delete.map(relatedEntityType => delete_all_related_entities_of_type(request, type, uuid, relatedEntityType))
+            types_of_entities_to_delete_first.map(relatedEntityType => delete_all_related_entities_of_type(request, type, uuid, relatedEntityType))
         )
     }
     const response = await request.post(
@@ -83,7 +83,7 @@ export async function delete_entity(request: APIRequestContext, type: EntityType
 }
 
 export async function get_first_entity_by_title(request: APIRequestContext, type: EntityType, title: string) {
-    let bearerToken = await get_Bearer_token_from_context(request);
+    let bearerToken = await getBearerTokenFromContext(request);
     bearerToken = String(bearerToken);
     const queryParams = {
         "startRow": 0,
@@ -112,7 +112,7 @@ export async function get_first_entity_by_title(request: APIRequestContext, type
 }
 
 export async function does_entity_with_title_exist(request: APIRequestContext, type: EntityType, title: string) {
-    let bearerToken = await get_Bearer_token_from_context(request);
+    let bearerToken = await getBearerTokenFromContext(request);
     bearerToken = String(bearerToken);
     const queryParams = {
         "startRow": 0,
@@ -144,7 +144,7 @@ export async function get_all_entities_by_title(
     title: string,
     maxLimit: number = 25
 ): Promise<string[]> {
-    let bearerToken = await get_Bearer_token_from_context(request);
+    let bearerToken = await getBearerTokenFromContext(request);
     bearerToken = String(bearerToken);
 
     const queryParams = {
@@ -192,7 +192,7 @@ export async function delete_all_entities_with_title(
 
 export async function is_entity_active(request: APIRequestContext, type: EntityType, uuid: string) {
     expect(uuid).not.toBe("");
-    const token = await get_Bearer_token_from_context(request);
+    const token = await getBearerTokenFromContext(request);
     const res = await request.get(
         `https://devploua.deltaplan.pro/api/table/${type}/${uuid}`,
         {
@@ -205,7 +205,7 @@ export async function is_entity_active(request: APIRequestContext, type: EntityT
     return Boolean(data.entity.is_active);
 }
 export async function activate_entity(request: APIRequestContext, type: EntityType, uuid: string, activate: boolean) {
-    let bearerToken = await get_Bearer_token_from_context(request);
+    let bearerToken = await getBearerTokenFromContext(request);
     bearerToken = String(bearerToken);
     const response = await request.post(
         `https://devploua.deltaplan.pro/api/table/${type}/${uuid}/activate`,
@@ -224,7 +224,7 @@ export async function create_entity_with_parameters(
     type: EntityType,
     params: any
 ): Promise<string> {
-    let bearerToken = await get_Bearer_token_from_context(request);
+    let bearerToken = await getBearerTokenFromContext(request);
     bearerToken = String(bearerToken);
 
     const parameters: Record<string, string | number | boolean> = {
@@ -281,7 +281,7 @@ export async function get_related_entities_of_type(
         );
     }
 
-    const bearerToken = String(await get_Bearer_token_from_context(request));
+    const bearerToken = String(await getBearerTokenFromContext(request));
     const queryParams = {
         startRow: 0,
         endRow: 100,
