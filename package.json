@@ -5,7 +5,9 @@
   "scripts": {
     "test": "npx playwright test --ui",
     "start": "node app.js",
-    "debug": "NODE_DEBUG=http node app.js"
+    "debug": "NODE_DEBUG=http node app.js",
+    "memo": "ts-node lib/helpers/pull-blockchain-and-currency-list.ts",
+    "setup": "npx playwright test --project=\"client setup\" --project=\"admin setup\" && npm run memo"
   },
   "keywords": [],
   "author": "",
@@ -13,7 +15,8 @@
   "description": "",
   "devDependencies": {
     "@playwright/test": "^1.52.0",
-    "@types/node": "^22.15.17",
+    "@types/node": "^22.16.5",
+    "@types/node-fetch": "^2.6.13",
     "allure-playwright": "^3.2.1",
     "monocart-reporter": "^2.9.18"
   },
@@ -21,13 +24,16 @@
     "allure-commandline": "^2.34.0",
     "body-parser": "^2.2.0",
     "child_process": "^1.0.2",
-    "dotenv": "^16.5.0",
+    "dotenv": "^16.6.1",
     "express": "^5.1.0",
     "express-basic-auth": "^1.2.1",
     "moment": "^2.30.1",
     "node-cron": "^4.1.1",
+    "node-fetch": "^2.7.0",
     "otpauth": "^9.4.0",
     "path": "^0.12.7",
-    "playwright": "^1.52.0"
+    "playwright": "^1.52.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3"
   }
 }
