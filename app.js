@@ -7,7 +7,7 @@ const { initializeScheduledJobs } = require('./dashboard-src/jobs/testScheduler'
 const errorHandler = require('./dashboard-src/middleware/errorHandler');
 const auth = require('./dashboard-src/middleware/auth');
 const { close_connections_and_reset_state, addConnection } = require('./dashboard-src/services/connectionsManager');
-const { areTestsRunning, start_test_run, howLongAgoLastTestRun } = require('./dashboard-src/services/testRunner');
+const { start_test_run, howLongAgoLastTestRun, areTestsRunningNow } = require('./dashboard-src/services/testRunner');
 
 app.use(errorHandler);
 app.use(logger)
@@ -24,18 +24,18 @@ app.use('/report', express.static(config.reportDir));
 //get tests route
 app.get('/tests-status', (req, res) => {
     res.json({
-        running: areTestsRunning,
+        running: areTestsRunningNow(),
         when: howLongAgoLastTestRun()
     });
 });
 
 //routes
 app.get('/run-tests', (req, res) => {
-    if (!areTestsRunning) {
+    if (!areTestsRunningNow()) {
         close_connections_and_reset_state()
     }
     addConnection(res)
-    if (!areTestsRunning) {
+    if (!areTestsRunningNow()) {
         start_test_run();
     }
 });
