@@ -5,7 +5,9 @@
   "scripts": {
     "test": "npx playwright test --ui",
     "start": "node app.js",
-    "debug": "NODE_DEBUG=http node app.js"
+    "debug": "NODE_DEBUG=http node app.js",
+    "memo": "ts-node lib/helpers/pull-blockchain-and-currency-list.ts",
+    "setup": "npx playwright test --project=\"client setup\" --project=\"admin setup\" && npm run memo"
   },
   "keywords": [],
   "author": "",

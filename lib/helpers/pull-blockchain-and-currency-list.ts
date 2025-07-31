@@ -1,4 +1,4 @@
-//this is ai generated. And heavily corrected by me. But yes, AI generated. Thats why the variable and function naming is vague shit. 
+//this is ai generated. 
 import fetch from 'node-fetch';
 import { promises as fs } from 'fs';
 import path from 'path';
@@ -7,11 +7,7 @@ import { getBearerTokenFromJsonFile } from './get_Bearer_token_from_context';
 
 dotenv.config();
 
-
-
-// --- 1. TYPE DEFINITIONS ---
-// Types based on the API response structure
-
+// --- TYPE DEFINITIONS ---
 interface ApiBlockchain {
     id: number;
     title: string;
@@ -19,20 +15,15 @@ interface ApiBlockchain {
     token_standard: string | null;
     decimals: number;
     is_active: number;
-    // Add any other blockchain properties you need
 }
-
 interface ApiCurrency {
     id: number;
     title: string;
     iso: string;
     is_active: number;
-    // Add any other currency properties you need
 }
-
-// Represents a single item in the "rows" array from the API
 interface ApiRow {
-    id: number; // This is the link's unique ID
+    id: number;
     blockchain_id: number;
     currency_id: number;
     is_native: number;
@@ -44,154 +35,170 @@ interface ApiRow {
     blockchain: ApiBlockchain;
     currency: ApiCurrency;
 }
-
-// Represents the entire API response
 interface ApiResponse {
     rows: ApiRow[];
 }
-
-
-// --- 2. OUTPUT STRUCTURE DEFINITIONS ---
-// These types define the shape of our final JSON file
-
-// Represents a currency linked to a specific blockchain
 interface LinkedCurrency {
-    // Contains all properties from the currency object
     id: number;
     title: string;
     iso: string;
-    // Contains properties specific to the link
     link_id: number;
     is_native: number;
     contract_address: string | null;
 }
-
-// Represents a blockchain linked to a specific currency
 interface LinkedBlockchain {
-    // Contains all properties from the blockchain object
     id: number;
     title: string;
     iso: string;
-    // Contains properties specific to the link
     link_id: number;
     is_native: number;
     contract_address: string | null;
 }
-
-// The final structure for our blockchain lookup table
 type BlockchainLookup = Record<string, ApiBlockchain & { currencies: LinkedCurrency[] }>;
-
-// The final structure for our currency lookup table
 type CurrencyLookup = Record<string, ApiCurrency & { blockchains: LinkedBlockchain[] }>;
-
-// The final JSON file structure
 interface OutputFile {
     blockchainsById: BlockchainLookup;
     currenciesById: CurrencyLookup;
 }
 
 
-// --- 3. MAIN FUNCTION ---
+// --- 1. CONFIGURATION ---
+const API_URL = "https://devploua.deltaplan.pro/api/grid/blockchainCurrencyLink";
+const API_AUTH_TOKEN = "Basic YWRtaW46a0cwYUNnS1prenAxcjI4SW95djE=";
+const API_XSRF_TOKEN = "YOUR_DYNAMIC_XSRF_TOKEN_HERE"; // This should be dynamically obtained
+const API_MAX_RECORDS = 500; // Explicitly define the record limit
 
-async function fetchAndProcessData() {
-    console.log('Starting data fetch and processing...');
+const OUTPUT_FILE_PATH = path.join(__dirname, '..', 'memo', 'blockchains_and_currencies.json');
+const AUTH_FILE_PATH = 'playwright/.auth/admin.json';
 
-    // Get credentials securely from environment variables
-    const API_URL = "https://devploua.deltaplan.pro/api/grid/blockchainCurrencyLink";
-    const API_AUTH_TOKEN = "Basic YWRtaW46a0cwYUNnS1prenAxcjI4SW95djE=";
-    const API_XSRF_TOKEN = "YOUR_DYNAMIC_XSRF_TOKEN_HERE";
 
-    try {
-        // Step 1: Fetch data from the API
-        console.log(`Fetching data from ${API_URL}...`);
-        const response = await fetch(API_URL, {
-            method: 'POST',
-            headers: {
-                'accept': 'application/json, text/plain, */*',
-                'authorization': API_AUTH_TOKEN,
-                'content-type': 'application/json',
-                'x-xsrf-token': API_XSRF_TOKEN,
-            },
-            body: JSON.stringify({ // The body for fetching all rows
-                startRow: 0,
-                endRow: 500, // Adjust if you have more than 500 records
-                filterModel: {},
-                sortModel: [],
-                token: getBearerTokenFromJsonFile('playwright/.auth/admin.json'),
-            }),
+// --- 2. MODULAR FUNCTIONS ---
+
+/**
+ * Fetches the raw blockchain-currency link data from the admin dashboard API.
+ * @returns {Promise<ApiResponse>} The full API response.
+ */
+async function fetchBlockchainCurrencyLinks(): Promise<ApiResponse> {
+    console.log(`Fetching data from ${API_URL}...`);
+
+    const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: {
+            'accept': 'application/json, text/plain, */*',
+            'authorization': API_AUTH_TOKEN,
+            'content-type': 'application/json',
+            'x-xsrf-token': API_XSRF_TOKEN,
+        },
+        body: JSON.stringify({
+            startRow: 0,
+            endRow: API_MAX_RECORDS,
+            filterModel: {},
+            sortModel: [],
+            token: getBearerTokenFromJsonFile(AUTH_FILE_PATH),
+        }),
+    });
+
+    if (!response.ok) {
+        throw new Error(`API request failed with status ${response.status}: ${response.statusText}`);
+    }
+
+    const data: ApiResponse = await response.json();
+    console.log(`Successfully fetched ${data.rows.length} records.`);
+    return data;
+}
+
+/**
+ * Transforms the raw API data into structured lookup tables.
+ * @param {ApiRow[]} rows - The array of link records from the API.
+ * @returns {OutputFile} An object containing the two lookup tables.
+ */
+function transformLinksToLookups(rows: ApiRow[]): OutputFile {
+    const blockchainsById: BlockchainLookup = {};
+    const currenciesById: CurrencyLookup = {};
+
+    for (const row of rows) {
+        // Skip any links that are not active
+        if (!row.is_active) {
+            continue;
+        }
+
+        const { blockchain, currency, id: link_id, ...linkDetails } = row;
+
+        // --- Populate the blockchainsById lookup ---
+        if (!blockchainsById[blockchain.id]) {
+            blockchainsById[blockchain.id] = {
+                ...blockchain,
+                currencies: [],
+            };
+        }
+        blockchainsById[blockchain.id].currencies.push({
+            id: currency.id,
+            title: currency.title,
+            iso: currency.iso,
+            link_id: link_id,
+            is_native: linkDetails.is_native,
+            contract_address: linkDetails.contract_address,
         });
 
-        if (!response.ok) {
-            throw new Error(`API request failed with status ${response.status}: ${response.statusText}`);
+        // --- Populate the currenciesById lookup ---
+        if (!currenciesById[currency.id]) {
+            currenciesById[currency.id] = {
+                ...currency,
+                blockchains: [],
+            };
         }
+        currenciesById[currency.id].blockchains.push({
+            id: blockchain.id,
+            title: blockchain.title,
+            iso: blockchain.iso,
+            link_id: link_id,
+            is_native: linkDetails.is_native,
+            contract_address: linkDetails.contract_address,
+        });
+    }
+    console.log('Data transformation complete.');
+    return { blockchainsById, currenciesById };
+}
 
-        const data: ApiResponse = await response.json();
-        console.log(`Successfully fetched ${data.rows.length} records.`);
+/**
+ * Writes the structured data to a JSON file.
+ * @param {OutputFile} data - The data to write.
+ * @param {string} filePath - The full path to the output file.
+ */
+async function saveLookupsToFile(data: OutputFile, filePath: string): Promise<void> {
+    // Ensure the output directory exists
+    await fs.mkdir(path.dirname(filePath), { recursive: true });
 
-        // Step 2: Transform the data into the desired lookup structures
-        const blockchainsById: BlockchainLookup = {};
-        const currenciesById: CurrencyLookup = {};
+    // Write the file with pretty printing (2-space indentation)
+    await fs.writeFile(filePath, JSON.stringify(data, null, 2));
 
-        for (const row of data.rows) {
-            if (!row.is_active){
-                continue;
-            }
-            const { blockchain, currency, id: link_id, ...linkDetails } = row;
-
-            if (!blockchainsById[blockchain.id]) {
-                // If this blockchain is not in our map yet, add it.
-                blockchainsById[blockchain.id] = {
-                    ...blockchain, // Copy all direct properties of the blockchain
-                    currencies: [], // Add the new currencies array
-                };
-            }
-            // Add the linked currency to this blockchain
-            blockchainsById[blockchain.id].currencies.push({
-                id: currency.id,
-                title: currency.title,
-                iso: currency.iso,
-                link_id: link_id,
-                is_native: linkDetails.is_native,
-                contract_address: linkDetails.contract_address,
-            });
+    console.log(`✅ Successfully wrote processed data to ${filePath}`);
+}
 
 
-            // --- Populate the currenciesById lookup ---
-            if (!currenciesById[currency.id]) {
-                // If this currency is not in our map yet, add it.
-                currenciesById[currency.id] = {
-                    ...currency, // Copy all direct properties of the currency
-                    blockchains: [], // Add the new blockchains array
-                };
-            }
-            // Add the linked blockchain to this currency
-            currenciesById[currency.id].blockchains.push({
-                id: blockchain.id,
-                title: blockchain.title,
-                iso: blockchain.iso,
-                link_id: link_id,
-                is_native: linkDetails.is_native,
-                contract_address: linkDetails.contract_address,
-            });
-        }
-        console.log('Data transformation complete.');
+// --- 3. MAIN ORCHESTRATOR ---
 
-        // Step 3: Write the transformed data to a JSON file
-        const outputData: OutputFile = { blockchainsById, currenciesById };
-        const outputFilePath = path.join(__dirname, '..', 'output', 'processedData.json');
+/**
+ * Orchestrates the process of fetching, transforming, and saving
+ * blockchain and currency relationship data.
+ */
+async function generateBlockchainCurrencyLookups() {
+    console.log('Starting script to generate blockchain-currency lookups...');
+    try {
+        // Step 1: Fetch the data
+        const apiResponse = await fetchBlockchainCurrencyLinks();
 
-        // Ensure the output directory exists
-        await fs.mkdir(path.dirname(outputFilePath), { recursive: true });
+        // Step 2: Transform the data
+        const lookupData = transformLinksToLookups(apiResponse.rows);
 
-        // Write the file with pretty printing (2-space indentation)
-        await fs.writeFile(outputFilePath, JSON.stringify(outputData, null, 2));
-
-        console.log(`✅ Successfully wrote processed data to ${outputFilePath}`);
+        // Step 3: Write the transformed data to a file
+        await saveLookupsToFile(lookupData, OUTPUT_FILE_PATH);
 
     } catch (error) {
-        console.error('❌ An error occurred:', error);
+        console.error('❌ An error occurred during the process:', error);
+        process.exit(1); // Exit with a non-zero code to indicate failure
     }
 }
 
 // Run the main function
-fetchAndProcessData();
+generateBlockchainCurrencyLookups();

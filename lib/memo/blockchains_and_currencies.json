@@ -1,0 +1,595 @@
+{
+  "blockchainsById": {
+    "1": {
+      "id": 1,
+      "title": "Ethereum",
+      "iso": "ETH",
+      "token_standard": "ERC-20",
+      "compatibility": "evm",
+      "decimals": 18,
+      "minor_unit": "wei",
+      "address_regexp": "^0x[a-fA-F0-9]{40}$",
+      "explorer_wallet_url": "https://etherscan.io/address/{%id%}",
+      "explorer_tx_url": "https://etherscan.io/tx/{%id%}",
+      "block_confirmations": 0,
+      "is_active": 1,
+      "external_relations_counts": [],
+      "currencies": [
+        {
+          "id": 4,
+          "title": "USD Coin",
+          "iso": "USDC",
+          "link_id": 3,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 1,
+          "title": "Tether",
+          "iso": "USDT",
+          "link_id": 2,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 2,
+          "title": "Ethereum",
+          "iso": "ETH",
+          "link_id": 1,
+          "is_native": 1,
+          "contract_address": null
+        }
+      ]
+    },
+    "2": {
+      "id": 2,
+      "title": "Tron",
+      "iso": "TRON",
+      "token_standard": "TRC-20",
+      "compatibility": null,
+      "decimals": 6,
+      "minor_unit": "sun",
+      "address_regexp": "^T[a-zA-Z0-9]{33}$",
+      "explorer_wallet_url": "https://tronscan.org/#/address/{%id%}",
+      "explorer_tx_url": "https://tronscan.org/#/transaction/{%id%}",
+      "block_confirmations": 0,
+      "is_active": 1,
+      "external_relations_counts": [],
+      "currencies": [
+        {
+          "id": 1,
+          "title": "Tether",
+          "iso": "USDT",
+          "link_id": 11,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 16,
+          "title": "Tronix",
+          "iso": "TRX",
+          "link_id": 10,
+          "is_native": 1,
+          "contract_address": null
+        }
+      ]
+    },
+    "3": {
+      "id": 3,
+      "title": "Solana",
+      "iso": "SOL",
+      "token_standard": "SPL",
+      "compatibility": null,
+      "decimals": 9,
+      "minor_unit": "lamport",
+      "address_regexp": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+      "explorer_wallet_url": "https://explorer.solana.com/address/{%id%}",
+      "explorer_tx_url": "https://explorer.solana.com/tx/{%id%}",
+      "block_confirmations": 0,
+      "is_active": 1,
+      "external_relations_counts": [],
+      "currencies": [
+        {
+          "id": 18,
+          "title": "Solana",
+          "iso": "SOL",
+          "link_id": 21,
+          "is_native": 1,
+          "contract_address": null
+        },
+        {
+          "id": 4,
+          "title": "USD Coin",
+          "iso": "USDC",
+          "link_id": 19,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 1,
+          "title": "Tether",
+          "iso": "USDT",
+          "link_id": 18,
+          "is_native": 0,
+          "contract_address": null
+        }
+      ]
+    },
+    "4": {
+      "id": 4,
+      "title": "Binance Smart Chain",
+      "iso": "BSC",
+      "token_standard": "BEP-20",
+      "compatibility": "evm",
+      "decimals": 18,
+      "minor_unit": "wei",
+      "address_regexp": "^0x[a-fA-F0-9]{40}$",
+      "explorer_wallet_url": "https://bscscan.com/address/{%id%}",
+      "explorer_tx_url": "https://bscscan.com/tx/{%id%}",
+      "block_confirmations": 0,
+      "is_active": 1,
+      "external_relations_counts": [],
+      "currencies": [
+        {
+          "id": 4,
+          "title": "USD Coin",
+          "iso": "USDC",
+          "link_id": 6,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 1,
+          "title": "Tether",
+          "iso": "USDT",
+          "link_id": 5,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 6,
+          "title": "Binance Coin",
+          "iso": "BNB",
+          "link_id": 4,
+          "is_native": 1,
+          "contract_address": null
+        }
+      ]
+    },
+    "8": {
+      "id": 8,
+      "title": "Polygon",
+      "iso": "POL",
+      "token_standard": "ERC-20",
+      "compatibility": "evm",
+      "decimals": 18,
+      "minor_unit": "wei",
+      "address_regexp": "^0x[a-fA-F0-9]{40}$",
+      "explorer_wallet_url": "https://polygonscan.com/address/{%id%}",
+      "explorer_tx_url": "https://polygonscan.com/tx/{%id%}",
+      "block_confirmations": 0,
+      "is_active": 1,
+      "external_relations_counts": [],
+      "currencies": [
+        {
+          "id": 4,
+          "title": "USD Coin",
+          "iso": "USDC",
+          "link_id": 9,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 1,
+          "title": "Tether",
+          "iso": "USDT",
+          "link_id": 8,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 17,
+          "title": "Polygon",
+          "iso": "POL",
+          "link_id": 7,
+          "is_native": 1,
+          "contract_address": null
+        }
+      ]
+    },
+    "9": {
+      "id": 9,
+      "title": "Bitcoin",
+      "iso": "BTC",
+      "token_standard": null,
+      "compatibility": null,
+      "decimals": 8,
+      "minor_unit": "satoshi",
+      "address_regexp": "^(1[a-km-zA-HJ-NP-Z1-9]{25,34}|3[a-km-zA-HJ-NP-Z1-9]{25,34}|bc1([a-zA-HJ-NP-Z0-9]{39,59}|[a-zA-HJ-NP-Z0-9]{81}))$",
+      "explorer_wallet_url": "https://blockchair.com/bitcoin/address/{%id%}",
+      "explorer_tx_url": "https://blockchair.com/bitcoin/transaction/{%id%}",
+      "block_confirmations": 0,
+      "is_active": 1,
+      "external_relations_counts": [],
+      "currencies": [
+        {
+          "id": 3,
+          "title": "Bitcoin",
+          "iso": "BTC",
+          "link_id": 20,
+          "is_native": 1,
+          "contract_address": null
+        }
+      ]
+    },
+    "11": {
+      "id": 11,
+      "title": "The Open Network",
+      "iso": "TON",
+      "token_standard": "TIP-3",
+      "compatibility": null,
+      "decimals": 9,
+      "minor_unit": "nano",
+      "address_regexp": "^(EQ|UQ|kQ|0Q|-Q)[a-zA-Z0-9_-]{46}$",
+      "explorer_wallet_url": "https://tonscan.org/address/{%id%}",
+      "explorer_tx_url": "https://tonscan.org/tx/{%id%}",
+      "block_confirmations": 0,
+      "is_active": 1,
+      "external_relations_counts": [],
+      "currencies": [
+        {
+          "id": 1,
+          "title": "Tether",
+          "iso": "USDT",
+          "link_id": 16,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 7,
+          "title": "The Open Network",
+          "iso": "TON",
+          "link_id": 15,
+          "is_native": 1,
+          "contract_address": null
+        }
+      ]
+    },
+    "12": {
+      "id": 12,
+      "title": "Fiat",
+      "iso": "Fiat",
+      "token_standard": null,
+      "compatibility": null,
+      "decimals": 2,
+      "minor_unit": "cent",
+      "address_regexp": null,
+      "explorer_wallet_url": null,
+      "explorer_tx_url": null,
+      "block_confirmations": 0,
+      "is_active": 1,
+      "external_relations_counts": [],
+      "currencies": [
+        {
+          "id": 19,
+          "title": "Indian Rupee",
+          "iso": "INR",
+          "link_id": 22,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 13,
+          "title": "Euro",
+          "iso": "EUR",
+          "link_id": 14,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 12,
+          "title": "United States Dollar",
+          "iso": "USD",
+          "link_id": 13,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 11,
+          "title": "Canadian Dollar",
+          "iso": "CAD",
+          "link_id": 12,
+          "is_native": 0,
+          "contract_address": null
+        }
+      ]
+    }
+  },
+  "currenciesById": {
+    "1": {
+      "id": 1,
+      "title": "Tether",
+      "iso": "USDT",
+      "is_active": 1,
+      "external_relations_counts": [],
+      "blockchains": [
+        {
+          "id": 3,
+          "title": "Solana",
+          "iso": "SOL",
+          "link_id": 18,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 11,
+          "title": "The Open Network",
+          "iso": "TON",
+          "link_id": 16,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 2,
+          "title": "Tron",
+          "iso": "TRON",
+          "link_id": 11,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 8,
+          "title": "Polygon",
+          "iso": "POL",
+          "link_id": 8,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 4,
+          "title": "Binance Smart Chain",
+          "iso": "BSC",
+          "link_id": 5,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 1,
+          "title": "Ethereum",
+          "iso": "ETH",
+          "link_id": 2,
+          "is_native": 0,
+          "contract_address": null
+        }
+      ]
+    },
+    "2": {
+      "id": 2,
+      "title": "Ethereum",
+      "iso": "ETH",
+      "is_active": 1,
+      "external_relations_counts": [],
+      "blockchains": [
+        {
+          "id": 1,
+          "title": "Ethereum",
+          "iso": "ETH",
+          "link_id": 1,
+          "is_native": 1,
+          "contract_address": null
+        }
+      ]
+    },
+    "3": {
+      "id": 3,
+      "title": "Bitcoin",
+      "iso": "BTC",
+      "is_active": 1,
+      "external_relations_counts": [],
+      "blockchains": [
+        {
+          "id": 9,
+          "title": "Bitcoin",
+          "iso": "BTC",
+          "link_id": 20,
+          "is_native": 1,
+          "contract_address": null
+        }
+      ]
+    },
+    "4": {
+      "id": 4,
+      "title": "USD Coin",
+      "iso": "USDC",
+      "is_active": 1,
+      "external_relations_counts": [],
+      "blockchains": [
+        {
+          "id": 3,
+          "title": "Solana",
+          "iso": "SOL",
+          "link_id": 19,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 8,
+          "title": "Polygon",
+          "iso": "POL",
+          "link_id": 9,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 4,
+          "title": "Binance Smart Chain",
+          "iso": "BSC",
+          "link_id": 6,
+          "is_native": 0,
+          "contract_address": null
+        },
+        {
+          "id": 1,
+          "title": "Ethereum",
+          "iso": "ETH",
+          "link_id": 3,
+          "is_native": 0,
+          "contract_address": null
+        }
+      ]
+    },
+    "6": {
+      "id": 6,
+      "title": "Binance Coin",
+      "iso": "BNB",
+      "is_active": 1,
+      "external_relations_counts": [],
+      "blockchains": [
+        {
+          "id": 4,
+          "title": "Binance Smart Chain",
+          "iso": "BSC",
+          "link_id": 4,
+          "is_native": 1,
+          "contract_address": null
+        }
+      ]
+    },
+    "7": {
+      "id": 7,
+      "title": "The Open Network",
+      "iso": "TON",
+      "is_active": 1,
+      "external_relations_counts": [],
+      "blockchains": [
+        {
+          "id": 11,
+          "title": "The Open Network",
+          "iso": "TON",
+          "link_id": 15,
+          "is_native": 1,
+          "contract_address": null
+        }
+      ]
+    },
+    "11": {
+      "id": 11,
+      "title": "Canadian Dollar",
+      "iso": "CAD",
+      "is_active": 1,
+      "external_relations_counts": [],
+      "blockchains": [
+        {
+          "id": 12,
+          "title": "Fiat",
+          "iso": "Fiat",
+          "link_id": 12,
+          "is_native": 0,
+          "contract_address": null
+        }
+      ]
+    },
+    "12": {
+      "id": 12,
+      "title": "United States Dollar",
+      "iso": "USD",
+      "is_active": 1,
+      "external_relations_counts": [],
+      "blockchains": [
+        {
+          "id": 12,
+          "title": "Fiat",
+          "iso": "Fiat",
+          "link_id": 13,
+          "is_native": 0,
+          "contract_address": null
+        }
+      ]
+    },
+    "13": {
+      "id": 13,
+      "title": "Euro",
+      "iso": "EUR",
+      "is_active": 1,
+      "external_relations_counts": [],
+      "blockchains": [
+        {
+          "id": 12,
+          "title": "Fiat",
+          "iso": "Fiat",
+          "link_id": 14,
+          "is_native": 0,
+          "contract_address": null
+        }
+      ]
+    },
+    "16": {
+      "id": 16,
+      "title": "Tronix",
+      "iso": "TRX",
+      "is_active": 1,
+      "external_relations_counts": [],
+      "blockchains": [
+        {
+          "id": 2,
+          "title": "Tron",
+          "iso": "TRON",
+          "link_id": 10,
+          "is_native": 1,
+          "contract_address": null
+        }
+      ]
+    },
+    "17": {
+      "id": 17,
+      "title": "Polygon",
+      "iso": "POL",
+      "is_active": 1,
+      "external_relations_counts": [],
+      "blockchains": [
+        {
+          "id": 8,
+          "title": "Polygon",
+          "iso": "POL",
+          "link_id": 7,
+          "is_native": 1,
+          "contract_address": null
+        }
+      ]
+    },
+    "18": {
+      "id": 18,
+      "title": "Solana",
+      "iso": "SOL",
+      "is_active": 1,
+      "external_relations_counts": [],
+      "blockchains": [
+        {
+          "id": 3,
+          "title": "Solana",
+          "iso": "SOL",
+          "link_id": 21,
+          "is_native": 1,
+          "contract_address": null
+        }
+      ]
+    },
+    "19": {
+      "id": 19,
+      "title": "Indian Rupee",
+      "iso": "INR",
+      "is_active": 1,
+      "external_relations_counts": [],
+      "blockchains": [
+        {
+          "id": 12,
+          "title": "Fiat",
+          "iso": "Fiat",
+          "link_id": 22,
+          "is_native": 0,
+          "contract_address": null
+        }
+      ]
+    }
+  }
+}
