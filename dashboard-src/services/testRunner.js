@@ -26,11 +26,14 @@ function start_test_run() {
 
 
     testsRunTask.on('close', (code) => {
+        
         sendEventToAll({ type: 'TEST_COMPLETE', code: code });
         //tests completed, so we can start generating the report
         const reportGenerationTask = initialiseAllureReportGenerationTask();
         reportGenerationTask.on('close', (code) => {
             sendEventToAll({ type: 'REPORT_COMPLETE', code: code });
+            areTestsRunning = false;
+            last_run_time = Date.now()
             close_connections_and_reset_state();
         });
     });
@@ -48,8 +51,12 @@ function howLongAgoLastTestRun() {
     return when;
 }
 
+function areTestsRunningNow() {
+    return areTestsRunning
+}
+
 module.exports = {
-    areTestsRunning,
+    areTestsRunningNow,
     start_test_run,
     howLongAgoLastTestRun,
 };
