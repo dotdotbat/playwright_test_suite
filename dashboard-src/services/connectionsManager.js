@@ -19,7 +19,6 @@ function close_connections_and_reset_state() {
     connections.forEach(connection => connection.end());
     connections = [];
     outputHistory = [];
-    areTestsRunning = false;
 }
 
 function sendEventToAll(data) {
@@ -43,7 +42,7 @@ function handleConsoleOutput(data, type) {
     });
 }
 
-module.exports = {
+export {
     sendEventToAll,
     close_connections_and_reset_state,
     addConnection,

@@ -1,19 +1,19 @@
 
-const config = require('../config');
-const cron = require('../../node_modules/node-cron/dist/cjs/node-cron');
-const { areTestsRunning, start_test_run } = require('../services/testRunner');
+import { is_cron_enabled, cron_schedule } from '../config/index.js';
+import { schedule } from '../../node_modules/node-cron/dist/cjs/node-cron.js';
+import { areTestsRunningNow, start_test_run } from '../services/testRunner.js';
 
 
 function initializeScheduledJobs() {
-    if (config.is_cron_enabled) {
-        cron.schedule(config.cron_schedule, () => {
+    if (is_cron_enabled) {
+        schedule(cron_schedule, () => {
             console.log("Cron job triggred");
-            if (!areTestsRunning) {
+            if (!areTestsRunningNow) {
                 start_test_run();
             }
         });
     }
 }
 
-module.exports = {initializeScheduledJobs}
+export {initializeScheduledJobs}
 

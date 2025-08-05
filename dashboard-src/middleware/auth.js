@@ -1,8 +1,8 @@
-const config = require('../config')
-const expressBasicAuth = require("express-basic-auth");
-module.exports = 
+import { username, pswd } from '../config/index.js';
+import expressBasicAuth from "express-basic-auth";
+export default 
     expressBasicAuth({
-        users: { [config.username]: config.pswd },
+        users: { [username]: pswd },
         challenge: true,
         unauthorizedResponse:
             "Unauthorized access. Please provide valid credentials.",

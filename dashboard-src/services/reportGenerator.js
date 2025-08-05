@@ -1,8 +1,8 @@
-const { spawn } = require('child_process');
-const { handleConsoleOutput } = require('./connectionsManager');
-const path = require('path');
-const fs = require('fs');
-const { projectRoot, reportDir, resultsDir } = require('../config');
+import { spawn } from 'child_process';
+import { handleConsoleOutput } from './connectionsManager.js';
+import { join } from 'path';
+import { existsSync, rmSync, renameSync } from 'fs';
+import { projectRoot, reportDir, resultsDir } from '../config/index.js';
 
 
 function initialiseAllureReportGenerationTask() {
@@ -11,13 +11,13 @@ function initialiseAllureReportGenerationTask() {
     //No they can't do it themselves, not for free anyway.
     //their documentation is lacking. https://allurereport.org/docs/history-and-retries/#how-to-enable-history
     //for example I found the 2nd step redundant. 
-    const reportHistory = path.join(reportDir, 'history');
-    const resultsHistory = path.join(resultsDir, 'history');
-    if (fs.existsSync(reportHistory)) {
-        if (fs.existsSync(resultsHistory)) {
-            fs.rmSync(resultsHistory, { recursive: true, force: true });
+    const reportHistory = join(reportDir, 'history');
+    const resultsHistory = join(resultsDir, 'history');
+    if (existsSync(reportHistory)) {
+        if (existsSync(resultsHistory)) {
+            rmSync(resultsHistory, { recursive: true, force: true });
         }
-        fs.renameSync(reportHistory, resultsHistory);
+        renameSync(reportHistory, resultsHistory);
     }
 
     let npx_command = ['allure', 'generate', '--clean'];
@@ -33,6 +33,6 @@ function initialiseAllureReportGenerationTask() {
     return reportGenerationTask;
 }
 
-module.exports = {
+export {
     initialiseAllureReportGenerationTask
 }

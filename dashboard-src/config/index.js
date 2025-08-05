@@ -1,6 +1,9 @@
-const path = require('path');
-
-require('dotenv').config()
+import { resolve, join, dirname } from 'path';
+import dotenv from 'dotenv';
+import { fileURLToPath } from 'url';
+dotenv.config()
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 const port = 3000;
 let username = process.env.QA_DASHBOARD_USERNAME
 let pswd = process.env.QA_DASHBOARD_PASSWORD
@@ -19,12 +22,12 @@ if (!username) {
 }
 const is_cron_enabled = Boolean(Number(process.env.CRON_ENABLED));
 const cron_schedule = process.env.CRON_SCHEDULE;
-const projectRoot = path.resolve(__dirname, '../../');
-const reportDir = path.join(projectRoot, 'allure-report')
-const resultsDir = path.join(projectRoot, 'allure-results');
+const projectRoot = resolve(__dirname, '../../');
+const reportDir = join(projectRoot, 'allure-report')
+const resultsDir = join(projectRoot, 'allure-results');
 
 
-module.exports = {
+export {
     port,
     username,
     pswd,

@@ -1,8 +1,8 @@
-const { spawn } = require('child_process');
-const { sendEventToAll, close_connections_and_reset_state, handleConsoleOutput } = require('./connectionsManager');
-const { projectRoot } = require('../config');
-const moment = require('moment');
-const { initialiseAllureReportGenerationTask } = require('./reportGenerator');
+import { spawn } from 'child_process';
+import { sendEventToAll, close_connections_and_reset_state, handleConsoleOutput } from './connectionsManager.js';
+import { projectRoot } from '../config/index.js';
+import moment from 'moment';
+import {initialiseAllureReportGenerationTask} from './reportGenerator.js'
 let areTestsRunning = false;
 let last_run_time = 0;
 
@@ -55,7 +55,7 @@ function areTestsRunningNow() {
     return areTestsRunning
 }
 
-module.exports = {
+export {
     areTestsRunningNow,
     start_test_run,
     howLongAgoLastTestRun,
