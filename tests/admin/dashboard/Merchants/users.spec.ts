@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { randomUUID } from 'crypto';
 import { delete_all_entities_with_title, does_entity_with_title_exist,  } from '../../../../lib/helpers/admin-api-helpers';
-require("dotenv").config()
 
 test.describe("Users table", ()=>{
     test('can be navigated to', async ({page})=>{

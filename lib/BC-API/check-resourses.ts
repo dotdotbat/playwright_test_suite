@@ -5,7 +5,7 @@ export type GasUnit = 'wei' | 'gwei' | 'ether';
 export interface CheckResourcesPayload {
   network: string;
   amount: string;
-  token: string;
+  token: string | null;
   gasUnits: GasUnit;
   wallets: string[];
 }

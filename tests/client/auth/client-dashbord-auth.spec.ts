@@ -2,8 +2,10 @@
 import test, { test as setup, expect } from '@playwright/test';
 import path from 'path';
 import { generateOTP } from '../../../lib/helpers/otp';
+import dotenv from 'dotenv';
+const __dirname = import.meta.dirname;
+dotenv.config();
 
-require('dotenv').config()
 
 const authFile = path.join(__dirname, '../../../playwright/.auth/user.json');
 setup.use({storageState:authFile})

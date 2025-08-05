@@ -1,6 +1,40 @@
 import { expect, type APIRequestContext } from '@playwright/test'
 import { getBearerTokenFromContext } from './get_Bearer_token_from_context'
+import { lookups } from '../memo/blockchains_and_currencies'
+import { Blockchain, Currency, getBlockchainByISO, getCurrencyByISO } from './pull-blockchain-and-currency-list'
 
+export interface APIWalletSettings {
+  auto: boolean
+  seed: string
+}
+
+export interface APIWallet {
+  uuid: string
+  title: string
+  description: string | null
+  law_type: string
+  use_type: string
+  moderation: string
+  blockchain_id: number
+  merchant_id: number
+  shop_ids: number[] | null
+  address: string
+  incoming_priority: number
+  outgoing_priority: number
+  settings: APIWalletSettings
+  created_at: string
+  updated_at: string
+  is_active: number // Using number for 0 or 1
+  external_relations_counts: any[]
+}
+
+export interface APISubjectable {
+  uuid: string
+  title: string
+  table: string
+}
+
+/**The main interface for a single row in the response */
 export interface APIWalletBalanceRow {
   uuid: string
   subject: string
@@ -9,11 +43,11 @@ export interface APIWalletBalanceRow {
   currency_id: number
   sum: string
   created_at: string
-  is_actual: number
-  is_recalculated: number
+  is_actual: number // Using number for 0 or 1
+  is_recalculated: number // Using number for 0 or 1
   external_relations_counts: any[]
-  wallet: { /* ... */ }
-  subjectable: { /* ... */ }
+  wallet: APIWallet
+  subjectable: APISubjectable
 }
 
 export interface WalletBalancesResponse {
@@ -118,3 +152,33 @@ export async function getSkinniestWalletBalance(
   return balances[0];
 }
 
+
+
+/**Just the information required for the test */
+export interface Wallet {
+  address: string;
+  balance: number;
+  blockchain: Blockchain;
+  currency: Currency;
+}
+
+const externalWallets = {
+
+}
+
+export async function getWalletWithSufficientBalance(
+  request: APIRequestContext,
+  blockchainISO: string,
+  currencyISO: string,
+): Promise<Wallet> {
+  const blockchain = getBlockchainByISO(blockchainISO);
+  const currency = getCurrencyByISO(currencyISO);
+  const devWallet = await getFattestWalletBalance(request, blockchain.id, currency.id);
+  const resultWallet: Wallet = {
+    address: devWallet.wallet.address,
+    balance: parseFloat(devWallet.sum),
+    blockchain: blockchain,
+    currency: currency,
+  };
+  return resultWallet
+}

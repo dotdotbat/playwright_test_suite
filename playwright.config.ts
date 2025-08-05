@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 import * as os from "node:os";
-require("dotenv").config()
+import dotenv from 'dotenv';
+dotenv.config();
 
 export default defineConfig({
   testDir: './tests',
@@ -14,6 +15,7 @@ export default defineConfig({
   updateSnapshots: process.env.IS_SERVER ? "none" : 'changed',
   updateSourceMethod: '3way',
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
+  //globalSetup: './tests/global-setup.ts',
   reporter: [
     ["line"],
     [
@@ -79,14 +81,14 @@ export default defineConfig({
           username: String(process.env.HTTP_POPUP_USERNAME),
           password: String(process.env.HTTP_POPUP_PASSWORD)
         },
-        
+
       },
       testDir: "tests/admin/dashboard",
       ...(process.env.IS_SERVER && {
         dependencies: ['admin setup'],
         testIgnore: ["tests/admin/dashboard/api.spec.ts"],//its used only for test development
       }),
-      grep:/@dev-aid/,
+      grep: /@dev-aid/,
     },
     {
       name: 'Admin Dashboard',
@@ -99,7 +101,7 @@ export default defineConfig({
         },
       },
       testDir: "tests/admin/dashboard",
-      grepInvert:/@dev-aid/,
+      grepInvert: /@dev-aid/,
       ...(process.env.IS_SERVER && {
         dependencies: ['Admin Dashboard smoke'],
         testIgnore: ["tests/admin/dashboard/api.spec.ts"],//its used only for test development
@@ -115,10 +117,13 @@ export default defineConfig({
         },
         extraHTTPHeaders: {
           'x-api-key': String(process.env.BC_API_KEY),
-        }
+        },
+        ...(process.env.IS_SERVER && {
+          dependencies: ['Admin Dashboard smoke'],
+        }),
       }
     },
-    
+
 
   ],
 });

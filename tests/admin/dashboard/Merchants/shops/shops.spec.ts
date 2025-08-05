@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test';
 import { create_standard_entity_with_title, delete_all_entities_with_title, delete_entity, does_entity_exist, does_entity_with_title_exist, get_first_entity_by_title, is_entity_active } from '../../../../../lib/helpers/admin-api-helpers';
-require("dotenv").config()
 
 const entityType = "shop";
 test.describe("Shop", () => {
@@ -100,9 +99,9 @@ test.describe("Shop", () => {
     const shop_uuid = await create_standard_entity_with_title(request, entityType, shop_title);
     expect(await does_entity_exist(request, entityType, shop_uuid)).toBeTruthy();
     await page.goto("https://devploua.deltaplan.pro/table/shop/" + shop_uuid)
-    page.once('dialog', dialog => {
+    page.once('dialog', async dialog => {
       console.log(`Dialog message: ${dialog.message()}`);
-      dialog.accept()//.catch(() => {});
+      await dialog.accept()//.catch(() => {});
     });
     await page.getByRole('button', { name: 'Delete' }).click();
     expect(await does_entity_exist(request, entityType, shop_uuid)).toBeFalsy();

@@ -1,8 +1,6 @@
-import { test, expect, APIRequestContext } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import * as allure from "allure-js-commons";
 import { create_standard_entity_with_title, delete_all_entities_with_title, delete_all_related_entities_of_type, delete_entity, does_entity_exist, does_entity_with_title_exist, get_related_entities_of_type, is_entity_active } from '../../../../../lib/helpers/admin-api-helpers';
-
-require("dotenv").config()
 
 const temporaryMerchantTitle = "Temporary merchant";
 const temporaryMerchantDescription = "A mayfly merchant created for automated testing purposes, should be deleted at the end of a test suit. So if you see me, something must have gone wrong.";

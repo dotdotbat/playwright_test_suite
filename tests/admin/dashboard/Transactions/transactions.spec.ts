@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-require("dotenv").config()
 
 test.describe("Transactions table", ()=>{
     test('can be navigated to', async ({ page }) => {

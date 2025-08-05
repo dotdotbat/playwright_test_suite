@@ -2,6 +2,7 @@
   "name": "qa",
   "version": "1.0.0",
   "entry point": "app.js",
+  "type":"module",
   "scripts": {
     "test": "npx playwright test --ui",
     "start": "node app.js",
@@ -17,8 +18,12 @@
     "@playwright/test": "^1.52.0",
     "@types/node": "^22.16.5",
     "@types/node-fetch": "^2.6.13",
+    "@typescript-eslint/eslint-plugin": "^8.39.0",
+    "@typescript-eslint/parser": "^8.39.0",
     "allure-playwright": "^3.2.1",
-    "monocart-reporter": "^2.9.18"
+    "eslint": "^9.32.0",
+    "monocart-reporter": "^2.9.18",
+    "typescript-eslint": "^8.39.0"
   },
   "dependencies": {
     "allure-commandline": "^2.34.0",

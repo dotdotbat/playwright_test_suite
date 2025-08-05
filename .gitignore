@@ -53,3 +53,4 @@ benchmarks/graphs
 monocart*
 
 /tests/playwright
+lib/memo/blockchains_and_currencies.ts
