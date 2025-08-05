@@ -2,6 +2,7 @@ import { expect, type APIRequestContext } from '@playwright/test'
 import { getBearerTokenFromContext } from './get_Bearer_token_from_context'
 import { lookups } from '../memo/blockchains_and_currencies'
 import { Blockchain, Currency, getBlockchainByISO, getCurrencyByISO } from './pull-blockchain-and-currency-list'
+import { promises } from 'node:dns'
 
 export interface APIWalletSettings {
   auto: boolean
@@ -136,9 +137,11 @@ export async function getFattestWalletBalance(
   request: APIRequestContext,
   blockchainId?: number,
   currencyId?: number,
-): Promise<APIWalletBalanceRow> {
+): Promise<APIWalletBalanceRow | null> {
   const balances = await getWalletBalances(request, 0, 1, blockchainId, currencyId, true);
-  expect(balances).toHaveLength(1);
+  if (!balances){
+    return null;
+  }
   return balances[0];
 }
 
@@ -162,8 +165,25 @@ export interface Wallet {
   currency: Currency;
 }
 
-const externalWallets = {
-
+const externalWallets: Record<string, Wallet> = {
+  'BTC':{
+    address:"34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
+    balance: 248597.57,
+    blockchain: getBlockchainByISO("BTC"),
+    currency: getCurrencyByISO("BTC"),
+  },
+  'POL':{
+    address:"0x29e7df7b6a1b2b07b731457f499e1696c60e2c4e",
+    balance: 248597.57,
+    blockchain: getBlockchainByISO("POL"),
+    currency: getCurrencyByISO("POL"),
+  },
+  'SOL':{
+    address:"41zCUJsKk6cMB94DDtm99qWmyMZfp4GkAhhuz4xTwePu",
+    balance: 398.64,
+    blockchain: getBlockchainByISO("SOL"),
+    currency: getCurrencyByISO("SOL")
+  }
 }
 
 export async function getWalletWithSufficientBalance(
@@ -174,11 +194,19 @@ export async function getWalletWithSufficientBalance(
   const blockchain = getBlockchainByISO(blockchainISO);
   const currency = getCurrencyByISO(currencyISO);
   const devWallet = await getFattestWalletBalance(request, blockchain.id, currency.id);
-  const resultWallet: Wallet = {
+  if (!devWallet){
+    expect(externalWallets, {message: "Have not found a wallet on dev or in the external wallet list. Please add an external wallet with sufficient balance."}).toHaveProperty(blockchainISO);
+    return externalWallets[blockchainISO];
+  }
+  let resultWallet: Wallet = {
     address: devWallet.wallet.address,
     balance: parseFloat(devWallet.sum),
     blockchain: blockchain,
     currency: currency,
   };
+  if (resultWallet.balance <= 0){
+    resultWallet = externalWallets[blockchainISO];
+  }
+  expect(resultWallet.balance).toBeGreaterThan(0);
   return resultWallet
 }

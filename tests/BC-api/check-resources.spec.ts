@@ -1,7 +1,7 @@
 import { test, expect, request } from '@playwright/test';
 import { CheckResourcesPayload, checkWalletResourcesForTransaction, CheckResourcesResponse } from '../../lib/BC-API/check-resourses';
 import { lookups } from '../../lib/memo/blockchains_and_currencies';
-import { getFattestWalletBalance, getSkinniestWalletBalance } from '../../lib/helpers/get-wallet-balances';
+import { getFattestWalletBalance, getSkinniestWalletBalance, getWalletWithSufficientBalance } from '../../lib/helpers/get-wallet-balances';
 import { getBlockchainCurrencyPairs } from '../../lib/helpers/pull-blockchain-and-currency-list';
 
 /**
@@ -98,18 +98,19 @@ test.describe.only('POST /transactions/check-resources Endpoint', () => {
       test.describe(`for ${currency.iso} on the ${blockchain.iso}`, () => {
         const gasUnits = 'gwei' as const;
         blockchain.token_standard
-        const token = currency.is_native ? null : currency.iso;
+        const is_native = blockchain.native_currency_iso == currency.iso;
+        const APItokenISO = is_native ? null : currency.iso;
 
         test('identifies that a wallet has sufficient resources for a transaction', async ({ request }) => {
-          let fatWallet = await getFattestWalletBalance(request, blockchain.id, currency.id);     
-          
-          console.log(blockchain.iso," wallet has ", fatWallet.sum, token)   
+          let fatWallet = await getWalletWithSufficientBalance(request,blockchain.iso, currency.iso);     
+          expect(fatWallet.balance, {message: 'a wallet with insufficient funds was chosen for this test'}).toBeGreaterThan(0);
+          console.log(blockchain.iso," wallet has ", fatWallet.balance, APItokenISO)   
           const payload: CheckResourcesPayload = {
-            network: networkTitle,
+            network: blockchain.bcApiLiteral,
             amount: "0.0001", // A very small amount
-            token: token,
+            token: APItokenISO,
             gasUnits: gasUnits,
-            wallets: [fatWallet.wallet.address]
+            wallets: [fatWallet.address]
           };
 
           const response = await checkWalletResourcesForTransaction(request, payload);
@@ -125,8 +126,8 @@ test.describe.only('POST /transactions/check-resources Endpoint', () => {
             - TEST CONTEXT:
               - Blockchain: ${blockchain.title} (id: ${blockchain.id})
               - Currency: ${currency.title} (id: ${currency.id})
-              - Wallet Address: ${fatWallet.wallet.address}
-              - Wallet's Balance Record: ${fatWallet.sum} ${currency.title}
+              - Wallet Address: ${fatWallet.address}
+              - Wallet's Balance Record: ${fatWallet.balance} ${currency.title}
             
             - PAYLOAD SENT:
             ${JSON.stringify(payload, null, 2)}
@@ -145,9 +146,9 @@ test.describe.only('POST /transactions/check-resources Endpoint', () => {
           const skinnyWallet = await getSkinniestWalletBalance(request, blockchain.id, currency.id);
 
           const payload: CheckResourcesPayload = {
-            network: networkTitle,
+            network: blockchain.bcApiLiteral,
             amount: "9999999999999999999999999999999999999", // An impossibly large amount
-            token: token,
+            token: APItokenISO,
             gasUnits: gasUnits,
             wallets: [skinnyWallet.wallet.address]
           };
@@ -180,9 +181,9 @@ test.describe.only('POST /transactions/check-resources Endpoint', () => {
 
         test('returns a failure for a syntactically invalid wallet address', async ({ request }) => {
           const payloadWithInvalidWallet: CheckResourcesPayload = {
-            network: networkTitle,
+            network: blockchain.bcApiLiteral,
             amount: "100",
-            token: token,
+            token: APItokenISO,
             gasUnits: gasUnits,
             wallets: ["this-is-not-a-wallet"]
           };
