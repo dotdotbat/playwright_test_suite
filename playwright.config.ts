@@ -2,16 +2,25 @@ import { defineConfig, devices } from '@playwright/test';
 import * as os from "node:os";
 import dotenv from 'dotenv';
 dotenv.config();
+console.log('Is server: ', process.env.IS_SERVER);//outputs 1
+
+enum projectName {
+  clientSetup = 'client setup',
+  clientDashboard = 'client dashboard',
+  adminSetup = 'admin setup',
+  adminDashboardSmoke = 'admin dashboard smoke',
+  adminDashboardDevAid = 'admin dashboard dev aid',
+  adminDashboard = 'admin dashboard',
+  bcApi = 'BC API',
+}
 
 export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
-  forbidOnly: !!process.env.CI,
+  forbidOnly: !!process.env.IS_SERVER,
   retries: 1,
-  /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
   updateSnapshots: process.env.IS_SERVER ? "none" : 'changed',
   updateSourceMethod: '3way',
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
@@ -43,9 +52,9 @@ export default defineConfig({
     browserName: 'firefox'
   },
   projects: [
-    { name: 'client setup', testDir: "tests/client/auth" },
+    { name: projectName.clientSetup, testDir: "tests/client/auth" },
     {
-      name: 'admin setup', testDir: "tests/admin/auth",
+      name: projectName.adminSetup, testDir: "tests/admin/auth",
       use: {
         httpCredentials: {
           username: String(process.env.HTTP_POPUP_USERNAME),
@@ -54,13 +63,13 @@ export default defineConfig({
       }
     },
     {
-      name: 'Client Dashboard',
+      name: projectName.clientDashboard,
       use: { storageState: "playwright/.auth/user.json" },
-      dependencies: ['client setup'],
+      dependencies: [projectName.clientSetup],
       testDir: "tests/client/dashboard",
     },
     {
-      name: 'Admin Dashboard smoke',
+      name: projectName.adminDashboardSmoke,
       use: {
         storageState: "playwright/.auth/admin.json",
         httpCredentials: {
@@ -68,12 +77,12 @@ export default defineConfig({
           password: String(process.env.HTTP_POPUP_PASSWORD)
         },
       },
-      dependencies: ['admin setup'],
+      dependencies: [projectName.adminSetup],
       testDir: "tests/admin/dashboard",
       grep: /@smoke/,
     },
     {
-      name: 'Admin Dashboard dev aid',
+      name: projectName.adminDashboardDevAid,
       use: {
         baseURL: "https://devploua.deltaplan.pro/",
         storageState: "playwright/.auth/admin.json",
@@ -85,13 +94,13 @@ export default defineConfig({
       },
       testDir: "tests/admin/dashboard",
       ...(process.env.IS_SERVER && {
-        dependencies: ['admin setup'],
+        dependencies: [projectName.adminSetup],
         testIgnore: ["tests/admin/dashboard/api.spec.ts"],//its used only for test development
       }),
       grep: /@dev-aid/,
     },
     {
-      name: 'Admin Dashboard',
+      name: projectName.adminDashboard,
       use: {
         baseURL: "https://devploua.deltaplan.pro/",
         storageState: "playwright/.auth/admin.json",
@@ -103,12 +112,12 @@ export default defineConfig({
       testDir: "tests/admin/dashboard",
       grepInvert: /@dev-aid/,
       ...(process.env.IS_SERVER && {
-        dependencies: ['Admin Dashboard smoke'],
+        dependencies: [projectName.adminDashboardSmoke],
         testIgnore: ["tests/admin/dashboard/api.spec.ts"],//its used only for test development
       }),
     },
     {
-      name: "BC API", testDir: "tests/BC-api", use: {
+      name: projectName.bcApi, testDir: "tests/BC-api", use: {
         baseURL: "https://devzapada.deltaplan.pro",
         storageState: "playwright/.auth/admin.json",
         httpCredentials: {
@@ -118,12 +127,10 @@ export default defineConfig({
         extraHTTPHeaders: {
           'x-api-key': String(process.env.BC_API_KEY),
         },
-        ...(process.env.IS_SERVER && {
-          dependencies: ['Admin Dashboard smoke'],
-        }),
-      }
+      },
+      ...(!!process.env.IS_SERVER && {
+        dependencies: [projectName.adminDashboardSmoke],
+      }),
     },
-
-
   ],
 });
