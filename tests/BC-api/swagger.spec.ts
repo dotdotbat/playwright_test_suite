@@ -19,5 +19,3 @@ test('API health', async ({request})=>{
   const response = await request.get("https://devzapada.deltaplan.pro/health");
   expect(response.ok()).toBeTruthy();
 })
-
-

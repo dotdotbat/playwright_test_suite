@@ -5,7 +5,9 @@ import {
   getFattestWalletBalance,
   getSkinniestWalletBalance,
   APIWalletBalanceRow,
+  getWalletWithSufficientBalance,
 } from '../../lib/helpers/get-wallet-balances'
+import { getBlockchainCurrencyPairs } from '../../lib/helpers/pull-blockchain-and-currency-list'
 
 test.describe('Get Wallet Balances via admin dashboard API', {tag:"@internal-dev"}, () => {
   test('returns a non-empty array of wallet balance rows', async ({ request }) => {
@@ -21,21 +23,22 @@ test.describe('Get Wallet Balances via admin dashboard API', {tag:"@internal-dev
   })
 })
 
-test.describe('Wallet Balance Helper Functions', () => {
-  test('getFattestWalletBalance returns the highest balance > 0 and matches filters', async ({ request }) => {
-    const blockchainId = 8
-    const currencyId = 1
-
-    // Fetch the fattest wallet for the given blockchain & currency
-    const fattest = await getFattestWalletBalance(request, blockchainId, currencyId)
-
-    // Verify the filters were applied
-    expect(fattest.blockchain_id).toBe(blockchainId)
-    expect(fattest.currency_id).toBe(currencyId)
-
-    // The fattest should have a positive sum
-    const sumNum = parseFloat(fattest.sum)
-    expect(sumNum).toBeGreaterThan(0)
+test.describe('sufficient Wallet Balance Helper Functions', () => {
+  test.describe('get sufficient wallet can return a wallet for every blockchain currency combo', () => {
+    const pairs = getBlockchainCurrencyPairs()
+    for (const {blockchain, currency} of pairs){
+      test(`get sufficient wallet can return a wallet for ${blockchain.iso} and ${currency.iso}`, async ({request})=>{
+        // Fetch the fattest wallet for the given blockchain & currency
+        const fattest = await getWalletWithSufficientBalance(request, blockchain.iso, currency.iso)
+          // Verify the filters were applied
+          expect(fattest.blockchain.iso).toBe(blockchain.iso)
+          expect(Object.keys(fattest.balances)).toContain(currency.iso)
+          // The fattest should have a positive sum
+      
+          expect(fattest.balances[currency.iso]).toBeGreaterThan(0)
+          
+        });
+      }
   })
 
   test('getSkinniestWalletBalance returns the lowest balance < 0 and matches filters', async ({ request }) => {

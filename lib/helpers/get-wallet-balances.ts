@@ -139,7 +139,7 @@ export async function getFattestWalletBalance(
   currencyId?: number,
 ): Promise<APIWalletBalanceRow | null> {
   const balances = await getWalletBalances(request, 0, 1, blockchainId, currencyId, true);
-  if (!balances){
+  if (!balances) {
     return null;
   }
   return balances[0];
@@ -160,30 +160,42 @@ export async function getSkinniestWalletBalance(
 /**Just the information required for the test */
 export interface Wallet {
   address: string;
-  balance: number;
   blockchain: Blockchain;
-  currency: Currency;
+  balances: Record<string, number>;
 }
 
 const externalWallets: Record<string, Wallet> = {
-  'BTC':{
-    address:"34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
-    balance: 248597.57,
+  'BTC': {
+    address: "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
     blockchain: getBlockchainByISO("BTC"),
-    currency: getCurrencyByISO("BTC"),
+    balances: {
+      "BTC": 248597.57,
+    },
   },
-  'POL':{
-    address:"0x29e7df7b6a1b2b07b731457f499e1696c60e2c4e",
-    balance: 248597.57,
+  'POL': {
+    address: "0x7D341e757f893e1a13D40370d0F6065ca9c4777E",
     blockchain: getBlockchainByISO("POL"),
-    currency: getCurrencyByISO("POL"),
+    balances: 
+    { 
+      "POL": 90150838.235406278884641978,
+      "USDT": 896.498406
+     },
   },
-  'SOL':{
-    address:"41zCUJsKk6cMB94DDtm99qWmyMZfp4GkAhhuz4xTwePu",
-    balance: 398.64,
+  'SOL': {
+    address: "41zCUJsKk6cMB94DDtm99qWmyMZfp4GkAhhuz4xTwePu",
+    balances: {
+      "SOL": 398.64,
+    },
     blockchain: getBlockchainByISO("SOL"),
-    currency: getCurrencyByISO("SOL")
-  }
+  },
+  'TON': {
+    address: "UQCUiBPcBgTUoXiU5uGP4JZc4Z_8s0ClUVp_RGp3sdBoqcE-",
+    balances: {
+      "TON": 2319.25,
+      "USDT": 7703.10,
+    },
+    blockchain: getBlockchainByISO("TON"),
+  },
 }
 
 export async function getWalletWithSufficientBalance(
@@ -194,19 +206,29 @@ export async function getWalletWithSufficientBalance(
   const blockchain = getBlockchainByISO(blockchainISO);
   const currency = getCurrencyByISO(currencyISO);
   const devWallet = await getFattestWalletBalance(request, blockchain.id, currency.id);
-  if (!devWallet){
-    expect(externalWallets, {message: "Have not found a wallet on dev or in the external wallet list. Please add an external wallet with sufficient balance."}).toHaveProperty(blockchainISO);
+  if (!devWallet || parseFloat(devWallet.sum) <= 0) {
+    for (const walletKey in externalWallets) {
+      const wallet = externalWallets[walletKey];
+      if (wallet.blockchain.iso === blockchainISO) {
+        const balanceAmount = wallet.balances[currencyISO];
+        if (typeof balanceAmount === 'number' && balanceAmount > 0) {
+          console.log(
+            `Found suitable external wallet: ${wallet.address} (${wallet.blockchain.iso}, ${currencyISO}: ${balanceAmount})`
+          );
+          return wallet;
+        }
+      }
+    }
+    expect(false, { message: "Have not found a wallet on dev or in the external wallet list. Please add an external wallet with sufficient balance." }).toBeTruthy();
     return externalWallets[blockchainISO];
   }
   let resultWallet: Wallet = {
     address: devWallet.wallet.address,
-    balance: parseFloat(devWallet.sum),
+    balances: {
+      [currencyISO]: parseFloat(devWallet.sum),
+    },
     blockchain: blockchain,
-    currency: currency,
   };
-  if (resultWallet.balance <= 0){
-    resultWallet = externalWallets[blockchainISO];
-  }
-  expect(resultWallet.balance).toBeGreaterThan(0);
+  expect(resultWallet.balances[currencyISO]).toBeGreaterThan(0);
   return resultWallet
 }
