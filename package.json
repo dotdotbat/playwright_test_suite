@@ -2,13 +2,14 @@
   "name": "qa",
   "version": "1.0.0",
   "entry point": "app.js",
-  "type":"module",
+  "type": "module",
   "scripts": {
     "test": "npx playwright test --ui",
     "start": "node app.js",
     "debug": "NODE_DEBUG=http node app.js",
     "memo": "node --loader ts-node/esm lib/memo/memoize.ts",
-    "setup": "npx playwright test --project=\"client setup\" --project=\"admin setup\" && npm run memo"
+    "setup": "npx playwright test --project=\"client setup\" --project=\"admin setup\" && npm run memo",
+    "wipe": "rimraf allure-report allure-results"
   },
   "keywords": [],
   "author": "",
@@ -23,6 +24,7 @@
     "allure-playwright": "^3.2.1",
     "eslint": "^9.32.0",
     "monocart-reporter": "^2.9.18",
+    "rimraf": "^6.0.1",
     "typescript-eslint": "^8.39.0"
   },
   "dependencies": {
