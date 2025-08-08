@@ -15,10 +15,8 @@
       - columnheader "Currency"
       - columnheader "Amount"
   - rowgroup:
-    - row /a2e5\.\.\.7bec Outgoing Payment payment QA robomerchant QA roboshop Full Polygon USDT \d+\.\d+/:
-      - gridcell "a2e5...7bec":
-        - link "a2e5...7bec":
-          - /url: https://devploua.deltaplan.pro/table/transaction/a2e586f1-9185-48eb-8ead-d05a7dd97bec
+    - row /a2e586f1-\d+-48eb-8ead-d05a7dd97bec Outgoing Payment payment QA robomerchant QA roboshop Full Polygon USDT \d+\.\d+/:
+      - gridcell /a2e586f1-\d+-48eb-8ead-d05a7dd97bec/
       - gridcell "Outgoing Payment"
       - gridcell "payment":
         - link "payment":

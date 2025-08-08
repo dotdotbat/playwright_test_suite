@@ -201,7 +201,7 @@ export async function generateBlockchainCurrencyLookups() {
 // REFACTORED: This is the rich `Blockchain` object you'll use throughout your project.
 export interface Blockchain extends ApiBlockchain {
     /** The ISO code of the native currency for this blockchain (e.g., 'ETH' for 'Ethereum'). */
-    native_currency_iso: string | null;
+    native_currency_iso: string;
     /** A list of ISO codes for all currencies supported on this blockchain. */
     currency_isos: string[];
     /** The literal string required by the second API. */
@@ -226,12 +226,13 @@ export function getBlockchainByISO(iso: string): Blockchain {
     }
 
     // Find the native currency from the linked currencies
-    const nativeCurrency = apiBlockchainData.currencies.find(c => c.is_native === 1);
-
+    const nativeCurrency = apiBlockchainData.currencies.find(c => c.is_native === 1)!;
+    //every blockchain should have a native currency. This will raise a runtime error if not. 
+    
     return {
         ...apiBlockchainData,
         // REFACTORED: Add native currency ISO. Use nullish coalescing for safety.
-        native_currency_iso: nativeCurrency?.iso ?? null,
+        native_currency_iso: nativeCurrency.iso,
         // REFACTORED: Create a simple array of currency ISOs.
         currency_isos: apiBlockchainData.currencies.map(c => c.iso),
         // REFACTORED: Add the API literal.

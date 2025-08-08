@@ -1,15 +1,15 @@
 import { test, expect, request } from '@playwright/test';
 import { CheckResourcesPayload, checkWalletResourcesForTransaction, CheckResourcesResponse } from '../../lib/BC-API/check-resourses';
-import { lookups } from '../../lib/memo/blockchains_and_currencies';
-import { getFattestWalletBalance, getSkinniestWalletBalance, getWalletWithSufficientBalance } from '../../lib/helpers/get-wallet-balances';
+import { getSkinniestWalletBalance, getWalletWithPositiveBalance } from '../../lib/helpers/get-wallet-balances';
 import { getBlockchainCurrencyPairs } from '../../lib/helpers/pull-blockchain-and-currency-list';
+import * as allure from "allure-js-commons";
 
 /**
  * NOTE: The 'request' object used in these tests is automatically configured
  * with the 'x-api-key' from your playwright.config.ts 'extraHTTPHeaders'.
  */
 
-test.describe.only('POST /transactions/check-resources Endpoint', () => {
+test.describe('POST /transactions/check-resources Endpoint', () => {
   test.describe('when accessed without headers', () => {
     test.use({ extraHTTPHeaders: {} });
     test('refuses an unauthorized connection (401 Unauthorized)', async () => {
@@ -102,9 +102,9 @@ test.describe.only('POST /transactions/check-resources Endpoint', () => {
         const APItokenISO = is_native ? null : currency.iso;
 
         test('identifies that a wallet has sufficient resources for a transaction', async ({ request }) => {
-          let fatWallet = await getWalletWithSufficientBalance(request,blockchain.iso, currency.iso);     
-          expect(fatWallet.balance, {message: 'a wallet with insufficient funds was chosen for this test'}).toBeGreaterThan(0);
-          console.log(blockchain.iso," wallet has ", fatWallet.balance, APItokenISO)   
+          let fatWallet = await getWalletWithPositiveBalance(request,blockchain.iso, currency.iso);     
+          expect(fatWallet.balances[currency.iso], {message: 'a wallet with insufficient funds was chosen for this test'}).toBeGreaterThan(0);
+          console.log(blockchain.iso," wallet has ", fatWallet.balances[currency.iso], APItokenISO)   
           const payload: CheckResourcesPayload = {
             network: blockchain.bcApiLiteral,
             amount: "0.0001", // A very small amount
@@ -127,7 +127,8 @@ test.describe.only('POST /transactions/check-resources Endpoint', () => {
               - Blockchain: ${blockchain.title} (id: ${blockchain.id})
               - Currency: ${currency.title} (id: ${currency.id})
               - Wallet Address: ${fatWallet.address}
-              - Wallet's Balance Record: ${fatWallet.balance} ${currency.title}
+              - Wallet's native balance: ${fatWallet.balances[fatWallet.blockchain.native_currency_iso]!}
+              - Wallet's Balance Record: ${fatWallet.balances[currency.iso]} ${currency.title}
             
             - PAYLOAD SENT:
             ${JSON.stringify(payload, null, 2)}
@@ -143,6 +144,9 @@ test.describe.only('POST /transactions/check-resources Endpoint', () => {
         });
 
         test('identifies that a wallet has insufficient balance for a transaction', async ({ request }) => {
+          if(blockchain.iso == "TON" && currency.iso == "TON"){
+            allure.issue("https://trello.com/c/Jt4qnAdD#comment-688cab5035f9f8983165784f", "792-проверка-эндпойнтов")
+          }
           const skinnyWallet = await getSkinniestWalletBalance(request, blockchain.id, currency.id);
 
           const payload: CheckResourcesPayload = {
@@ -180,6 +184,9 @@ test.describe.only('POST /transactions/check-resources Endpoint', () => {
         });
 
         test('returns a failure for a syntactically invalid wallet address', async ({ request }) => {
+          if(blockchain.iso == "TON" && currency.iso == "TON"){
+            allure.issue("https://trello.com/c/Jt4qnAdD#comment-688cab5035f9f8983165784f", "792-проверка-эндпойнтов")
+          }
           const payloadWithInvalidWallet: CheckResourcesPayload = {
             network: blockchain.bcApiLiteral,
             amount: "100",

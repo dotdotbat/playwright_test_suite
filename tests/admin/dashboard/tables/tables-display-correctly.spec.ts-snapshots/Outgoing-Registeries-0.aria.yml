@@ -16,10 +16,8 @@
       - columnheader "Created"
       - columnheader "Updated"
   - rowgroup:
-    - row /5c0b\.\.\.6ace QA Roboregistery QA robomerchant QA roboshop Full 2 Press SPACE to toggle cell value \(unchecked\) Press SPACE to toggle cell value \(checked\) \d+, May \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\)/:
-      - gridcell "5c0b...6ace":
-        - link "5c0b...6ace":
-          - /url: https://devploua.deltaplan.pro/table/outgoing_registry/5c0b2827-7232-48f3-ac46-85ca7b096ace
+    - row /5c0b2827-\d+-48f3-ac46-85ca7b096ace QA Roboregistery QA robomerchant QA roboshop Full 2 Press SPACE to toggle cell value \(unchecked\) Press SPACE to toggle cell value \(checked\) \d+, May \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\)/:
+      - gridcell /5c0b2827-\d+-48f3-ac46-85ca7b096ace/
       - gridcell "QA Roboregistery"
       - gridcell "QA robomerchant":
         - link "QA robomerchant":

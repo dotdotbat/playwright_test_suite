@@ -13,10 +13,8 @@
       - columnheader "Manager"
       - columnheader "Law Type"
   - rowgroup:
-    - row /e0f6\.\.\.\d+ QA robomerchant The merchant used by the automated QA server at https:\/\/v2202505271859338500\.powersrv\.de\/ Israel Cloud 0 1 Daniel Full/:
-      - gridcell /e0f6\.\.\.\d+/:
-        - link /e0f6\.\.\.\d+/:
-          - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+    - row /e0f63f86-c399-4d6a-\d+-e0bfec7b9057 QA robomerchant The merchant used by the automated QA server at https:\/\/v2202505271859338500\.powersrv\.de\/ Israel Cloud 0 1 Daniel Full/:
+      - gridcell /e0f63f86-c399-4d6a-\d+-e0bfec7b9057/
       - gridcell "QA robomerchant"
       - gridcell "The merchant used by the automated QA server at https://v2202505271859338500.powersrv.de/"
       - gridcell "Israel"

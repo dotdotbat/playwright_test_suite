@@ -34,7 +34,7 @@ test.describe("Shop", () => {
 
     const shop_uuid = await get_first_entity_by_title(request, entityType, shop_title)
     await expect(page.locator('mat-card').filter({ hasText: shop_title })).toMatchAriaSnapshot(`
-      - text: "/Mayfly Qa Roboshop Created For A Creation Test #${shop_uuid} Active \\\\d+, Jul \\\\d+ \\\\(\\\\d+:\\\\d+\\\\)/"
+      - text: "/Mayfly Qa Roboshop Created For A Creation Test #${shop_uuid} Active \\\\d+, Aug \\\\d+ \\\\(\\\\d+:\\\\d+\\\\)/"
       - table:
         - row "Description This shop exists only a few moments and then should be deleted.":
           - cell "Description"

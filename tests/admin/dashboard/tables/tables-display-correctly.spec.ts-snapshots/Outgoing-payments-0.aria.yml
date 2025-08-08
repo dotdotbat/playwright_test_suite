@@ -16,10 +16,8 @@
       - columnheader "Amount"
       - columnheader "Fee"
   - rowgroup:
-    - row "73d3...9bce Outgoing Payment QA Roboregistery QA robomerchant QA roboshop Full Polygon USDT 2 withdrawal":
-      - gridcell "73d3...9bce":
-        - link "73d3...9bce":
-          - /url: https://devploua.deltaplan.pro/table/outgoing_payment/73d3a550-879b-4458-b250-af1591829bce
+    - row /73d3a550-[\d,.]+[bkmBKM]+-\d+-b250-af1591829bce Outgoing Payment QA Roboregistery QA robomerchant QA roboshop Full Polygon USDT 2 withdrawal/:
+      - gridcell /73d3a550-[\d,.]+[bkmBKM]+-\d+-b250-af1591829bce/
       - gridcell "Outgoing Payment"
       - gridcell "QA Roboregistery":
         - link "QA Roboregistery":

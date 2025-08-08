@@ -12,10 +12,8 @@
       - columnheader "URL"
       - columnheader "Callback URL"
   - rowgroup:
-    - row "3f7f...0bdd QA roboshop shop used for automated testing by the server at https://v2202505271859338500.powersrv.de/ QA robomerchant not_needed 1 https://v2202505271859338500.powersrv.de/ https://v2202505271859338500.powersrv.de/callback":
-      - gridcell "3f7f...0bdd":
-        - link "3f7f...0bdd":
-          - /url: https://devploua.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
+    - row /3f7fbd16-8c63-443e-\d+-05e5be2c0bdd QA roboshop shop used for automated testing by the server at https:\/\/v2202505271859338500\.powersrv\.de\/ QA robomerchant not_needed 1 https:\/\/v2202505271859338500\.powersrv\.de\/ https:\/\/v2202505271859338500\.powersrv\.de\/callback/:
+      - gridcell /3f7fbd16-8c63-443e-\d+-05e5be2c0bdd/
       - gridcell "QA roboshop"
       - gridcell "shop used for automated testing by the server at https://v2202505271859338500.powersrv.de/"
       - gridcell "QA robomerchant":

@@ -15,10 +15,8 @@
       - columnheader "Blockchain"
       - columnheader "Currency"
   - rowgroup:
-    - row "e3b9...281e Incoming Payment An incoming payment invoice created for automatic QA testing purposes. QA robomerchant QA roboshop Full QA robowallet payout Polygon USDT":
-      - gridcell "e3b9...281e":
-        - link "e3b9...281e":
-          - /url: https://devploua.deltaplan.pro/table/incoming_payment_invoice/e3b91290-a769-414b-a288-c481031c281e
+    - row /e3b91290-a769-[\d,.]+[bkmBKM]+-a288-c481031c281e Incoming Payment An incoming payment invoice created for automatic QA testing purposes\. QA robomerchant QA roboshop Full QA robowallet payout Polygon USDT/:
+      - gridcell /e3b91290-a769-[\d,.]+[bkmBKM]+-a288-c481031c281e/
       - gridcell "Incoming Payment"
       - gridcell "An incoming payment invoice created for automatic QA testing purposes."
       - gridcell "QA robomerchant":

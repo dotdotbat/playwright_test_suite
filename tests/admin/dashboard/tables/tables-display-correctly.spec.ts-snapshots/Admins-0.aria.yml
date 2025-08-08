@@ -13,10 +13,8 @@
       - columnheader "Created"
       - columnheader "Updated"
   - rowgroup:
-    - row /ae8c\.\.\.278c QA roboadmin This time with write rights\. dotdotbat\+qaroboadmin@gmail\.com JSON Press SPACE to toggle cell value \(checked\) \d+, May \d+ \(\d+:\d+\) \d+, Jul \d+ \(\d+:\d+\)/:
-      - gridcell "ae8c...278c":
-        - link "ae8c...278c":
-          - /url: https://devploua.deltaplan.pro/table/admin/ae8cdc5f-030e-431e-8c6b-17ab7d84278c
+    - row /ae8cdc5f-030e-431e-8c6b-17ab7d84278c QA roboadmin This time with write rights\. dotdotbat\+qaroboadmin@gmail\.com JSON Press SPACE to toggle cell value \(checked\) \d+, May \d+ \(\d+:\d+\) \d+, Jul \d+ \(\d+:\d+\)/:
+      - gridcell "ae8cdc5f-030e-431e-8c6b-17ab7d84278c"
       - gridcell "QA roboadmin"
       - gridcell "This time with write rights."
       - gridcell "dotdotbat+qaroboadmin@gmail.com":

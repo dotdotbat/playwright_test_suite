@@ -18,10 +18,8 @@
       - columnheader "Created"
       - columnheader "Updated"
   - rowgroup:
-    - row /\d+\.\.\.85a5 Press SPACE to toggle cell value \(checked\) 1 0 0 Plus 0 \d+, May \d+ \(\d+:\d+\) \d+, Dec \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\) \d+, Jun \d+ \(\d+:\d+\)/:
-      - gridcell /\d+\.\.\.85a5/:
-        - link /\d+\.\.\.85a5/:
-          - /url: https://devploua.deltaplan.pro/table/fee/8898a76a-710a-4f78-99ac-ee524da985a5
+    - row /8898a76a-710a-4f78-99ac-ee524da985a5 Press SPACE to toggle cell value \(checked\) 1 0 0 Plus 0 \d+, May \d+ \(\d+:\d+\) \d+, Dec \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\) \d+, Jun \d+ \(\d+:\d+\)/:
+      - gridcell "8898a76a-710a-4f78-99ac-ee524da985a5"
       - gridcell "Press SPACE to toggle cell value (checked)":
         - checkbox "Press SPACE to toggle cell value (checked)" [checked]
       - gridcell "1"

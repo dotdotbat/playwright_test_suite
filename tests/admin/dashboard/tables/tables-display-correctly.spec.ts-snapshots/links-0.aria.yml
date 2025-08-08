@@ -15,10 +15,8 @@
       - columnheader "Url"
       - columnheader "Blockchain"
   - rowgroup:
-    - row /8c02[\d,.]+[bkmBKM]+ QA robopayment link A payment link created for QA automation\. QA robomerchant QA roboshop Full 0 qa_robopayment_link Polygon/:
-      - gridcell /8c02[\d,.]+[bkmBKM]+/:
-        - link /8c02[\d,.]+[bkmBKM]+/:
-          - /url: https://devploua.deltaplan.pro/table/incoming_payment_link/8c02fd64-91f0-42e3-8e22-36ef7e90273b
+    - row "8c02fd64-91f0-42e3-8e22-36ef7e90273b QA robopayment link A payment link created for QA automation. QA robomerchant QA roboshop Full 0 qa_robopayment_link Polygon":
+      - gridcell "8c02fd64-91f0-42e3-8e22-36ef7e90273b"
       - gridcell "QA robopayment link"
       - gridcell "A payment link created for QA automation."
       - gridcell "QA robomerchant":

@@ -16,10 +16,8 @@
       - columnheader "Sum"
       - columnheader "Reference"
   - rowgroup:
-    - row /b776\.\.\.\d+ Incoming Payment QA robomerchant QA roboshop Full QA robowallet payout Polygon USDT 2\.4 Ora ora/:
-      - gridcell /b776\.\.\.\d+/:
-        - link /b776\.\.\.\d+/:
-          - /url: https://devploua.deltaplan.pro/table/incoming_payment_lock/b77638c3-5893-45cc-a627-21af33cb1649
+    - row /b77638c3-\d+-45cc-a627-21af33cb1649 Incoming Payment QA robomerchant QA roboshop Full QA robowallet payout Polygon USDT 2\.4 Ora ora/:
+      - gridcell /b77638c3-\d+-45cc-a627-21af33cb1649/
       - gridcell "Incoming Payment"
       - gridcell "QA robomerchant":
         - link "QA robomerchant":

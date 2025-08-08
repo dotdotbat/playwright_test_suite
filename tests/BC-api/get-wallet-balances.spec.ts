@@ -2,10 +2,9 @@
 import { test, expect } from '@playwright/test'
 import {
   getWalletBalances,
-  getFattestWalletBalance,
   getSkinniestWalletBalance,
   APIWalletBalanceRow,
-  getWalletWithSufficientBalance,
+  getWalletWithPositiveBalance,
 } from '../../lib/helpers/get-wallet-balances'
 import { getBlockchainCurrencyPairs } from '../../lib/helpers/pull-blockchain-and-currency-list'
 
@@ -23,13 +22,13 @@ test.describe('Get Wallet Balances via admin dashboard API', {tag:"@internal-dev
   })
 })
 
-test.describe('sufficient Wallet Balance Helper Functions', () => {
-  test.describe('get sufficient wallet can return a wallet for every blockchain currency combo', () => {
+test.describe('positive Wallet Balance Helper Functions', () => {
+  test.describe('get positive wallet can return a wallet for every blockchain currency combo', () => {
     const pairs = getBlockchainCurrencyPairs()
     for (const {blockchain, currency} of pairs){
       test(`get sufficient wallet can return a wallet for ${blockchain.iso} and ${currency.iso}`, async ({request})=>{
         // Fetch the fattest wallet for the given blockchain & currency
-        const fattest = await getWalletWithSufficientBalance(request, blockchain.iso, currency.iso)
+        const fattest = await getWalletWithPositiveBalance(request, blockchain.iso, currency.iso)
           // Verify the filters were applied
           expect(fattest.blockchain.iso).toBe(blockchain.iso)
           expect(Object.keys(fattest.balances)).toContain(currency.iso)
