@@ -2,8 +2,6 @@ import { defineConfig, devices } from '@playwright/test';
 import * as os from "node:os";
 import dotenv from 'dotenv';
 dotenv.config();
-console.log('Is server: ', process.env.IS_SERVER);//outputs 1
-
 enum projectName {
   clientSetup = 'client setup',
   clientDashboard = 'client dashboard',
