@@ -27,7 +27,7 @@ const test_cases: { [key: string]: TestCase } = {
             'Users': { expectedText: 'Relativist user', entry_count: 2 },
             'Wallets': { expectedText: 'allert generating wallet', entry_count: 2 },
             'Balances': { expectedText: 'Ethereum', entry_count: 2 },
-            'Fees': { expectedText: '12f4...98c9' }
+            'Fees': { expectedText: '12f49cf8-b' }
         }
     },
     shop: {

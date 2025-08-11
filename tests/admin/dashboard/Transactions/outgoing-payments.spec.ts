@@ -21,7 +21,7 @@ test.describe("Outgoing Payments table", ()=>{
 
         await test.step('UUID',async ()=>{
             await expect(page.getByText('UUID',{ exact: true })).toBeVisible();
-            await expect(page.getByRole('link', { name: 'db2f...f577' })).toBeVisible();
+            await expect(page.getByText('db2fc459-3704-11f0-91b8-be337fc2f577', { exact: true })).toBeVisible();
         });
 
         await scroll_to_reveal_rest_of_the_table(page);

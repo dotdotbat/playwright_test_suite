@@ -16,10 +16,8 @@
       - columnheader "Sum"
       - columnheader "Recounted"
   - rowgroup:
-    - row /a5a8\.\.\.f577 wallet_api TestEVM 0x359\.\.\.FC1B7 Full System Hot Ethereum ETH \d+\.\d+ unchecked/:
-      - gridcell "a5a8...f577":
-        - link "a5a8...f577":
-          - /url: https://devploua.deltaplan.pro/table/balance/a5a86923-d995-11ef-883f-be337fc2f577
+    - row /a5a86923-d995-11ef-883f-be337fc2f577 wallet_api TestEVM 0x359\.\.\.FC1B7 Full System Hot Ethereum ETH \d+\.\d+ unchecked/:
+      - gridcell "a5a86923-d995-11ef-883f-be337fc2f577"
       - gridcell "wallet_api"
       - gridcell "TestEVM":
         - link "TestEVM":

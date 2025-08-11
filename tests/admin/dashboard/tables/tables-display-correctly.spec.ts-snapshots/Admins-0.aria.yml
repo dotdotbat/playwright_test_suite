@@ -13,7 +13,7 @@
       - columnheader "Created"
       - columnheader "Updated"
   - rowgroup:
-    - row /ae8cdc5f-030e-431e-8c6b-17ab7d84278c QA roboadmin This time with write rights\. dotdotbat\+qaroboadmin@gmail\.com JSON Press SPACE to toggle cell value \(checked\) \d+, May \d+ \(\d+:\d+\) \d+, Jul \d+ \(\d+:\d+\)/:
+    - row /ae8cdc5f-030e-431e-8c6b-17ab7d84278c QA roboadmin This time with write rights\. dotdotbat\+qaroboadmin@gmail\.com JSON Press SPACE to toggle cell value \(checked\) \d+, May \d+ \(\d+:\d+\) \d+, Aug \d+ \(\d+:\d+\)/:
       - gridcell "ae8cdc5f-030e-431e-8c6b-17ab7d84278c"
       - gridcell "QA roboadmin"
       - gridcell "This time with write rights."
@@ -24,7 +24,7 @@
       - gridcell "Press SPACE to toggle cell value (checked)":
         - checkbox "Press SPACE to toggle cell value (checked)" [checked]
       - gridcell /\d+, May \d+ \(\d+:\d+\)/
-      - gridcell /\d+, Jul \d+ \(\d+:\d+\)/
+      - gridcell /\d+, Aug \d+ \(\d+:\d+\)/
   - rowgroup
   - rowgroup
   - rowgroup

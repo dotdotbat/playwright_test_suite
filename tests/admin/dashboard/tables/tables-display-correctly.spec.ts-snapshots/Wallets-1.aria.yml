@@ -1,9 +1,8 @@
-- text: 0 to 0 of 0. Page 0 of 0
+- text: 1 to 1 of 1. Page 1 of 1
 - grid:
   - rowgroup:
-    - row "Info":
-      - columnheader "Info"
-    - row "Moderation Blockchain Merchant Shop IDs Address Incoming Priority Outgoing Priority Active Created Updated":
+    - row
+    - row "Moderation Blockchain Merchant Shop IDs Address Incoming Priority Outgoing Priority Native Currency USD Active":
       - columnheader "Moderation"
       - columnheader "Blockchain"
       - columnheader "Merchant"
@@ -11,10 +10,28 @@
       - columnheader "Address"
       - columnheader "Incoming Priority"
       - columnheader "Outgoing Priority"
+      - columnheader "Native Currency"
+      - columnheader "USD"
       - columnheader "Active"
-      - columnheader "Created"
-      - columnheader "Updated"
-  - rowgroup
+  - rowgroup:
+    - row "not_needed Polygon QA robomerchant somek...dress 4 3 0 0 Press SPACE to toggle cell value (checked)":
+      - gridcell "not_needed"
+      - gridcell "Polygon"
+      - gridcell "QA robomerchant":
+        - link "QA robomerchant":
+          - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+      - gridcell
+      - gridcell "somek...dress":
+        - link "somek...dress":
+          - /url: https://polygonscan.com/address/somekindofaddress
+      - gridcell "4"
+      - gridcell "3"
+      - gridcell "0"
+      - gridcell "0":
+        - link "0":
+          - /url: https://devploua.deltaplan.pro/table/wallet_balance?filterModel%5Bsubject_id%5D%5BfilterType%5D=text&filterModel%5Bsubject_id%5D%5Btype%5D=equals&filterModel%5Bsubject_id%5D%5Bfilter%5D=95f37487-79f5-403d-b56f-5c7a53f5c07a
+      - gridcell "Press SPACE to toggle cell value (checked)":
+        - checkbox "Press SPACE to toggle cell value (checked)" [checked]
   - rowgroup
   - rowgroup
   - rowgroup
@@ -23,9 +40,9 @@
 - status
 - text: "Page Size:"
 - combobox "Page Size"
-- text: 0 to 0 of 0
+- text: 1 to 1 of 1
 - button "First Page" [disabled]
 - button "Previous Page" [disabled]
-- text: Page 0 of 0
+- text: Page 1 of 1
 - button "Next Page" [disabled]
 - button "Last Page" [disabled]
