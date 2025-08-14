@@ -1,18 +1,19 @@
-import test, { expect, request } from "playwright/test";
-import { getBlockchainCurrencyPairs } from "../../lib/helpers/pull-blockchain-and-currency-list";
+import test, { APIRequestContext, expect, request } from "playwright/test";
+import { Blockchain, Currency, getBlockchainByISO, getBlockchainCurrencyPairs } from "../../lib/helpers/pull-blockchain-and-currency-list";
+import { getExternalWalletWithPositiveBalance } from "../../lib/helpers/get-wallet-balances";
 
-test.describe.skip('/transactions/balance endpoint', () => {
+test.describe('/transactions/balance endpoint', () => {
     test.describe('when accessed without headers', () => {
         test.use({ extraHTTPHeaders: {} });
         test('refuses an unauthorized connection (401 Unauthorized)', async () => {
             const unauthorizedRequest = await request.newContext();
-            
+
             const payload = {
-                address:"some inconsequentual address",
+                address: "some inconsequentual address",
                 blockchain: "BTC",
                 token: "BTC",
             }
-            const response = await unauthorizedRequest.post('https://devzapada.deltaplan.pro/transactions/balance', {
+            const response = await unauthorizedRequest.get('https://devzapada.deltaplan.pro/transactions/balance', {
             });
 
             const responseBody = await response.json();
@@ -46,23 +47,69 @@ test.describe.skip('/transactions/balance endpoint', () => {
     test.describe('returns the correct balance for', () => {
         const pairs = getBlockchainCurrencyPairs();
         for (const { blockchain, currency } of pairs) {
-            test(`get balance of a ${blockchain.iso} wallet in ${currency.iso}`, async ({ page }) => {
-                // const wallet = externalWalletBalanceLookup(blockchain, currency);
-                // const expected_balance = wallet.balance;
-                // const actual_balance = await getWalletBalance(request, blockchain, currency, wallet) as number;
-                // expect(actual_balance).toBeCloseTo(expected_balance, 3)
+            test(`get balance of a ${blockchain.iso} wallet in ${currency.iso}`, async ({ request }) => {
+                const wallet = getExternalWalletWithPositiveBalance(blockchain, currency);
+                let executionReport = `Chosen an external wallet: ${wallet.address}\n`
+                const expected_balance = wallet.balances[currency.iso];
+                executionReport+= `Memorized balance: ${expected_balance}\n`
+                const response = await queryWalletTokenBalance(request, blockchain, wallet.address, currency);
+                expect(response.success).toBe(true);
+                expect(response.balance).toBeCloseTo(expected_balance, 3)
             });
         }
     });
     test.describe('will not return a balance for a non-existing wallet', () => {
         const pairs = getBlockchainCurrencyPairs();
         for (const { blockchain, currency } of pairs) {
-            test(`get balance of non existant ${blockchain.iso} wallet in ${currency.iso}`, async ({ page }) => {
-                // const mockWallet = getMockWallet();
-                // mockWallet.address = 'not-a-real-address-I-assure-you'
-                // const actual_balance = await getWalletBalance(request, blockchain, currency, mockWallet);
+            test(`get balance of non existant ${blockchain.iso} wallet in ${currency.iso}`, async ({ request }) => {
+                const response = await queryWalletTokenBalance(request, blockchain,"not-a-real-address-I-assure-you", currency);
+                expect(response.success).toBe(false);
+                expect.soft(response.balance).toBeNull();
+                expect.soft(response.error).toContain('Invalid wallet address')
             });
         }
     });
 });
 
+async function queryWalletTokenBalance(
+    request: APIRequestContext,
+    blockchain: Blockchain,
+    address: string,
+    token: Currency
+) {
+    const payload:Record<string, string | number | boolean> ={
+        address:address,
+        network: blockchain.bcApiLiteral,
+    };
+
+    //if isn't native currency, specify token
+    if(blockchain.native_currency_iso != token.iso){
+        payload.token = token.iso
+    } 
+
+    const response = await request.get(
+        'https://devzapada.deltaplan.pro/transactions/balance',
+        { params: payload }
+    );
+
+    const responseBody = await response.json().catch(() => null);
+    const status = response.status();
+
+    // Normalize output
+    if (typeof responseBody === 'string' || typeof responseBody === 'number') {
+        return {
+            success: true,
+            balance: parseFloat(responseBody as string),
+            error: null,
+            statusCode: 200
+        };
+    }
+
+    // If it’s the error object
+    return {
+        success: false,
+        balance: null,
+        error: responseBody?.message || 'Unknown error',
+        statusCode: responseBody?.statusCode || null
+    };
+}

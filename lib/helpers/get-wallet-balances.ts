@@ -1,8 +1,6 @@
 import { expect, type APIRequestContext } from '@playwright/test'
 import { getBearerTokenFromContext } from './get_Bearer_token_from_context'
-import { lookups } from '../memo/blockchains_and_currencies'
 import { Blockchain, Currency, getBlockchainByISO, getCurrencyByISO } from './pull-blockchain-and-currency-list'
-import { promises } from 'node:dns'
 
 export interface APIWalletSettings {
   auto: boolean
@@ -199,46 +197,63 @@ const externalWallets: Record<string, Wallet[]> = {
     blockchain: getBlockchainByISO("SOL"),
   }],
   'TON': [{
-    address: "UQCUiBPcBgTUoXiU5uGP4JZc4Z_8s0ClUVp_RGp3sdBoqcE-",
+    address: "UQBCn-qrsH7Kd_4Y0G66nvprwfD49oa-jTxAoXurwR9YJRRp",
     balances: {
-      "TON": 2319.25,
-      "USDT": 7703.10,
+      "TON": 154323.00011,
+      "USDT": 300000,
     },
     blockchain: getBlockchainByISO("TON"),
   }],
+  'ETH': [{
+    address: "0x48Bb9B14483E43c7726dF702b271D410e7460656",
+    balances: {
+      "ETH": 0.0498,
+      "USDT": 200000000
+    },
+    blockchain: getBlockchainByISO("ETH"),
+  }]
 }
 
-export async function getWalletWithPositiveBalance(
-  request: APIRequestContext,
-  blockchainISO: string,
-  currencyISO: string,
-): Promise<Wallet> {
-  const blockchain = getBlockchainByISO(blockchainISO);
-  const currency = getCurrencyByISO(currencyISO);
-  if (externalWallets[blockchainISO]) {
-    for (const wallet of externalWallets[blockchainISO]) {
-      if (wallet.blockchain.iso === blockchainISO) {
-        const balanceAmount = wallet.balances[currencyISO];
+export function getExternalWalletWithPositiveBalance(blockchain: Blockchain, currency: Currency): Wallet {
+  // Example hardcoded wallets for test purposes
+  if (externalWallets[blockchain.iso]) {
+    for (const wallet of externalWallets[blockchain.iso]) {
+      if (wallet.balances[currency.iso]) {
+        const balanceAmount = wallet.balances[currency.iso];
         if (typeof balanceAmount === 'number' && balanceAmount > 0) {
-          console.log(
-            `Found suitable external wallet: ${wallet.address} (${wallet.blockchain.iso}, ${currencyISO}: ${balanceAmount})`
-          );
           return wallet;
         }
       }
     }
   }
-  const devWallet = (await getFattestWalletBalance(request, blockchain.id, currency.id))!;
-  if (!devWallet) {
-    expect(false, { message: "Have not found a wallet on dev or in the external wallet list. Please add an external wallet with stable positive balance." }).toBeTruthy();
-  }
-  let resultWallet: Wallet = {
-    address: devWallet.wallet.address,
-    balances: {
-      [currencyISO]: parseFloat(devWallet.sum),
-    },
-    blockchain: blockchain,
-  };
-  expect(resultWallet.balances[currencyISO]).toBeGreaterThan(0);
-  return resultWallet
+  throw new Error(`No test wallet found for ${blockchain.iso} and ${currency.iso}`);
 }
+
+export async function getWalletWithPositiveBalance(
+  request: APIRequestContext,
+  blockchain: Blockchain,
+  currency: Currency,
+): Promise<Wallet> {
+  try {
+    return getExternalWalletWithPositiveBalance(blockchain, currency);
+  } catch (error) {
+
+
+    const devWallet = (await getFattestWalletBalance(request, blockchain.id, currency.id))!;
+    if (!devWallet) {
+      expect(false, { message: "Have not found a wallet on dev or in the external wallet list. Please add an external wallet with stable positive balance." }).toBeTruthy();
+    }
+    let resultWallet: Wallet = {
+      address: devWallet.wallet.address,
+      balances: {
+        [currency.iso]: parseFloat(devWallet.sum),
+      },
+      blockchain: blockchain,
+    };
+    expect(resultWallet.balances[currency.iso]).toBeGreaterThan(0);
+    return resultWallet
+  }
+}
+
+
+
