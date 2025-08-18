@@ -37,7 +37,7 @@ test.describe(`admin setup`, () => {
                 await page.getByRole('button', { name: 'Login' }).click();
                 await page.getByText('Google Authenticator Code').click();
                 const otpCode = generateOTP(otpKey);
-                await page.getByRole('textbox', { name: 'Google Authenticator Code' }).fill(String(otpCode));
+                await page.getByRole('textbox', { name: 'Google Authenticator Code' }).pressSequentially(String(otpCode));
                 await page.getByRole('button', { name: 'Submit' }).click();
             });
         }
