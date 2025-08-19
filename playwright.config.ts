@@ -90,12 +90,10 @@ export default defineConfig({
         },
 
       },
-      testDir: "tests/admin/dashboard",
+      testDir: "tests/admin/dev-aid",
       ...(process.env.IS_SERVER && {
         dependencies: [projectName.adminSetup],
-        testIgnore: ["tests/admin/dashboard/api.spec.ts"],//its used only for test development
       }),
-      grep: /@dev-aid/,
     },
     {
       name: projectName.adminDashboard,
@@ -108,7 +106,6 @@ export default defineConfig({
         },
       },
       testDir: "tests/admin/dashboard",
-      grepInvert: /@dev-aid/,
       ...(process.env.IS_SERVER && {
         dependencies: [projectName.adminDashboardSmoke],
         testIgnore: ["tests/admin/dashboard/api.spec.ts"],//its used only for test development

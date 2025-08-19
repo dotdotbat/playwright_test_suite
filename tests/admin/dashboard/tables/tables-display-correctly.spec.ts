@@ -143,7 +143,7 @@ test.describe("table of", () => {
     ].forEach(({ tableTitle, filterURL, table_width_in_scrolls, is_slow_loading_table = false }) => {
 
         test(`${tableTitle} table values are displayed as expected`, async ({ page }) => {
-            allure.parameter("Table Title", tableTitle);
+            // allure.parameter("Table Title", tableTitle);
             
             if(is_slow_loading_table){
                 test.slow();
