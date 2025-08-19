@@ -7,9 +7,6 @@ const __dirname = import.meta.dirname;
 const authFile = path.join(__dirname, '../../../playwright/.auth/admin.json');
 setup.use({ storageState: authFile })
 test.describe(`admin setup`, () => {
-    test.describe.configure({
-        retries:5,
-    })
     setup('authenticate', async ({ page }) => {
         const dashboard_username = String(process.env.ADMIN_DASHBOARD_USERNAME);
         const dashboard_password = String(process.env.ADMIN_DASHBOARD_PASSWORD);
@@ -26,7 +23,6 @@ test.describe(`admin setup`, () => {
                 await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible({ timeout: 8000 })
             });
         } catch {
-            setup.setTimeout(90000);
             await setup.step('Logged out status confirmation', async () => {
                 await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
             });
@@ -35,12 +31,12 @@ test.describe(`admin setup`, () => {
                 await page.getByRole('textbox', { name: 'Email' }).fill(dashboard_username);
                 await page.getByRole('textbox', { name: 'Password' }).fill(dashboard_password);
                 await page.getByRole('button', { name: 'Login' }).click();
-                await page.getByText('Google Authenticator Code').click();
                 const otpCode = generateOTP(otpKey);
-                await page.getByRole('textbox', { name: 'Google Authenticator Code' }).pressSequentially(String(otpCode));
+                await page.getByRole('textbox', { name: 'Google Authenticator Code' }).fill(String(otpCode));
                 await page.getByRole('button', { name: 'Submit' }).click();
             });
         }
+        setup.setTimeout(45000);
         await setup.step('login status confirmation', async () => {
             await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible({ timeout: 10000 });
         });

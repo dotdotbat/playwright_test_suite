@@ -40,6 +40,12 @@ app.get('/run-tests', (req, res) => {
     }
 });
 
+
+//zabbix route
+app.get('/zabbix', (req, res) => {
+  res.redirect('http://v2202505271859338500.powersrv.de:8080');
+});
+
 app.listen(port, () => {
     console.log(`Server running at http://localhost:${port}`);
     initializeScheduledJobs();
