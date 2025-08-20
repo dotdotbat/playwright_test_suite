@@ -9,7 +9,8 @@
     "debug": "NODE_DEBUG=http node app.js",
     "memo": "node --loader ts-node/esm lib/memo/memoize.ts",
     "setup": "npx playwright test --project=\"client setup\" --project=\"admin setup\" && npm run memo",
-    "wipe": "rimraf allure-report allure-results"
+    "wipe": "rimraf allure-report allure-results",
+    "lint": "npx eslint"
   },
   "keywords": [],
   "author": "",

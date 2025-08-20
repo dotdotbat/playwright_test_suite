@@ -28,7 +28,7 @@ test.describe('positive Wallet Balance Helper Functions', () => {
     for (const {blockchain, currency} of pairs){
       test(`get sufficient wallet can return a wallet for ${blockchain.iso} and ${currency.iso}`, async ({request})=>{
         // Fetch the fattest wallet for the given blockchain & currency
-        const fattest = await getWalletWithPositiveBalance(request, blockchain.iso, currency.iso)
+        const fattest = await getWalletWithPositiveBalance(request, blockchain, currency)
           // Verify the filters were applied
           expect(fattest.blockchain.iso).toBe(blockchain.iso)
           expect(Object.keys(fattest.balances)).toContain(currency.iso)

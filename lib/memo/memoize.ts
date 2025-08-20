@@ -4,4 +4,4 @@ async function memoize() {
   await generateBlockchainCurrencyLookups();//has to be run after admin dashboard authorization
 }
 
-memoize();
+await memoize();
