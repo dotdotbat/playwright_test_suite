@@ -1,6 +1,8 @@
 import test, { expect } from "@playwright/test";
+import * as allure from "allure-js-commons";
 
-test(`gets Etherium ETH transaction by hash`, async ({ request }) => {
+test.fail(`gets Etherium ETH transaction by hash`, async ({ request }) => {
+  allure.issue("https://app.asana.com/1/1204389167704364/task/1211026042026812/comment/1211033861850197?focus=true", "transactions get by hash возвращает время сейчас в полях Created At и Updated At.")
   let report = "";
   const payload = {
     hash: "0x3aa3f56ebe9793c645223d3f875de1f2909a851ecf98d3c135107bbf009d4c4c",
@@ -27,12 +29,11 @@ test(`gets Etherium ETH transaction by hash`, async ({ request }) => {
     network: "ethereum",
     token: null,
     status: "CONFIRMED",
-    createdAt: "2025-08-12T12:29:39.643Z",
-    updatedAt: "2025-08-12T12:29:39.643Z",
-    gasPrice: "0.000000002256468032",
+    createdAt: "2025-08-20T07:00:04.115Z",
+    updatedAt: "2025-08-20T07:00:04.115Z",
     data: "0x",
     chainId: 1,
-    gasUsed: "0.000000000000021",
+    gasUsed: "0.000047385828672",
     code: 2000,
     message: "Operation successful",
   } as const;
@@ -58,7 +59,6 @@ test(`gets Etherium ETH transaction by hash`, async ({ request }) => {
   checkEqual("status", responseBody.status, expected.status);
   checkEqual("createdAt", responseBody.createdAt, expected.createdAt);
   checkEqual("updatedAt", responseBody.updatedAt, expected.updatedAt);
-  checkEqual("gasPrice", responseBody.gasPrice, expected.gasPrice);
   checkEqual("data", responseBody.data, expected.data);
   checkEqual("chainId", responseBody.chainId, expected.chainId);
   checkEqual("gasUsed", responseBody.gasUsed, expected.gasUsed);

@@ -167,7 +167,7 @@ const externalWallets: Record<string, Wallet[]> = {
     address: "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
     blockchain: getBlockchainByISO("BTC"),
     balances: {
-      "BTC": 248597.57,
+      "BTC":  248597.5793609,
     },
   }],
   'POL': [{
@@ -190,12 +190,23 @@ const externalWallets: Record<string, Wallet[]> = {
   },
   ],
   'SOL': [{
-    address: "41zCUJsKk6cMB94DDtm99qWmyMZfp4GkAhhuz4xTwePu",
+    address: "DbeJqfqhUJuTdBmjvEuWiRph4Wgry6hpWt53ZxG6jQv2",//GMuLAbTfRUMwnQG6i6WdK3F2YVhN5VNxxoviqrqbSmUQ pretty stable too
     balances: {
-      "SOL": 398.64,
+      "SOL": 10495.09,
     },
     blockchain: getBlockchainByISO("SOL"),
-  }],
+  },
+  {
+    address: "5zgGPtncJBgtpbmfyU5V6A59jxUeCtd7oV7U5Xt35Qhx",
+    balances: { "USDC": 707530.47536},
+    blockchain: getBlockchainByISO("SOL")
+  },
+  {
+    address: "Q6XprfkF8RQQKoQVG33xT88H7wi8Uk1B1CC7YAs69Gi",
+    balances: { "USDT": 338.65881},//it also has another token account with more usdt, but check resources returns this balance
+    blockchain: getBlockchainByISO("SOL")
+  }
+  ],
   'TON': [{
     address: "UQBCn-qrsH7Kd_4Y0G66nvprwfD49oa-jTxAoXurwR9YJRRp",
     balances: {
@@ -209,6 +220,14 @@ const externalWallets: Record<string, Wallet[]> = {
     balances: {
       "ETH": 0.0498,
       "USDT": 200000000
+    },
+    blockchain: getBlockchainByISO("ETH"),
+  }],
+  'TRON': [{
+    address: "TCtVtrdy8sSXGMx1QYUjMrAvau1pduC2Aa",
+    balances: {
+      "TRX": 223.104288,
+      "USDT": 50000000.170001
     },
     blockchain: getBlockchainByISO("ETH"),
   }]

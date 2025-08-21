@@ -102,7 +102,12 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
         const APItokenISO = is_native ? null : currency.iso;
 
         test('identifies that a wallet has sufficient resources for a transaction', async ({ request }) => {
-          let fatWallet = await getWalletWithPositiveBalance(request,blockchain.iso, currency.iso);     
+          if(blockchain.iso == "TON" && currency.iso == "USDT"){
+            allure.issue("https://app.asana.com/1/1204389167704364/task/1211026042026812/comment/1211090188929004?focus=true", "Get balance TON выдает ноль на USDT.")
+            test.fail()
+          }
+
+          let fatWallet = await getWalletWithPositiveBalance(request,blockchain, currency);     
           expect(fatWallet.balances[currency.iso], {message: 'a wallet with insufficient funds was chosen for this test'}).toBeGreaterThan(0);
           console.log(blockchain.iso," wallet has ", fatWallet.balances[currency.iso], APItokenISO)   
           const payload: CheckResourcesPayload = {

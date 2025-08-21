@@ -1,6 +1,8 @@
 import test, { APIRequestContext, expect, request } from "playwright/test";
 import { Blockchain, Currency, getBlockchainByISO, getBlockchainCurrencyPairs } from "../../lib/helpers/pull-blockchain-and-currency-list";
 import { getExternalWalletWithPositiveBalance } from "../../lib/helpers/get-wallet-balances";
+import * as allure from "allure-js-commons";
+
 
 test.describe('/transactions/balance endpoint', () => {
     test.describe('when accessed without headers', () => {
@@ -48,13 +50,18 @@ test.describe('/transactions/balance endpoint', () => {
         const pairs = getBlockchainCurrencyPairs();
         for (const { blockchain, currency } of pairs) {
             test(`get balance of a ${blockchain.iso} wallet in ${currency.iso}`, async ({ request }) => {
+                if (blockchain.iso == "TON" && currency.iso == "USDT"){
+                    allure.issue("https://app.asana.com/1/1204389167704364/project/1211021223918699/task/1211062168286875?focus=true", "[BC]: check-resources для TON. Не учитывает USDT")
+                    test.fail()
+                }
                 const wallet = getExternalWalletWithPositiveBalance(blockchain, currency);
                 let executionReport = `Chosen an external wallet: ${wallet.address}\n`
+                executionReport += `Network: ${blockchain.title}\n`
                 const expected_balance = wallet.balances[currency.iso];
-                executionReport+= `Memorized balance: ${expected_balance}\n`
+                executionReport+= `Memorized balance: ${expected_balance} ${currency.iso}\n`
                 const response = await queryWalletTokenBalance(request, blockchain, wallet.address, currency);
                 expect(response.success).toBe(true);
-                expect(response.balance).toBeCloseTo(expected_balance, 3)
+                expect(response.balance, {message: executionReport}).toBeCloseTo(expected_balance, 3)
             });
         }
     });
