@@ -11,7 +11,7 @@ enum projectName {
   adminDashboard = 'admin dashboard',
   bcApi = 'BC API',
 }
-const adminDashboardURL = 'https://dev2ploua.deltaplan.pro/';
+const adminDashboardURL = 'https://devploua.deltaplan.pro/';
 
 export default defineConfig({
   testDir: './tests',

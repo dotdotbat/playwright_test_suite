@@ -12,7 +12,7 @@
     - row "2 admin_privileges_list checked unchecked checked":
       - gridcell "2":
         - link "2":
-          - /url: https://devploua.deltaplan.pro/table/admin_privileges_list/2
+          - /url: ${baseURL}table/admin_privileges_list/2
       - gridcell "admin_privileges_list"
       - gridcell
       - gridcell "checked":

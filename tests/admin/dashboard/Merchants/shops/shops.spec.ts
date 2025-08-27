@@ -43,7 +43,7 @@ test.describe("Shop", () => {
           - cell "Merchant"
           - cell "QA robomerchant":
             - link "QA robomerchant":
-              - /url: /manage/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}manage/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
         - row "URL https://hello.com":
           - cell "URL"
           - cell "https://hello.com":
@@ -86,7 +86,7 @@ test.describe("Shop", () => {
       - button "Delete"
       - button "Deactivate"
       - link "Edit":
-        - /url: /table/shop/${shop_uuid}/edit
+        - /url: ${baseURL}table/shop/${shop_uuid}/edit
     `)
 
     expect(await does_entity_with_title_exist(request, entityType, shop_title)).toBeTruthy();

@@ -2,7 +2,7 @@
 - grid:
   - rowgroup:
     - row
-    - row "UUID Title Description Law type Use type Moderation Blockchain Merchant Shop IDs":
+    - row "UUID Title Description Law type Use type Moderation Blockchain Merchant Shops":
       - columnheader "UUID"
       - columnheader "Title"
       - columnheader "Description"
@@ -11,9 +11,9 @@
       - columnheader "Moderation"
       - columnheader "Blockchain"
       - columnheader "Merchant"
-      - columnheader "Shop IDs"
+      - columnheader "Shops"
   - rowgroup:
-    - row "95f37487-79f5-403d-b56f-5c7a53f5c07a QA robowallet payout A wallet created for automation QA purposes Full Merchant Own not_needed Polygon QA robomerchant":
+    - row "95f37487-79f5-403d-b56f-5c7a53f5c07a QA robowallet payout A wallet created for automation QA purposes Full Merchant Own not_needed Polygon QA robomerchant —":
       - gridcell "95f37487-79f5-403d-b56f-5c7a53f5c07a"
       - gridcell "QA robowallet payout"
       - gridcell "A wallet created for automation QA purposes"
@@ -24,7 +24,7 @@
       - gridcell "QA robomerchant":
         - link "QA robomerchant":
           - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
-      - gridcell
+      - gridcell "—"
   - rowgroup
   - rowgroup
   - rowgroup

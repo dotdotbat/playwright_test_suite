@@ -2,11 +2,11 @@
 - grid:
   - rowgroup:
     - row
-    - row "Moderation Blockchain Merchant Shop IDs Address Incoming Priority Outgoing Priority Native Currency USD Active":
+    - row "Moderation Blockchain Merchant Shops Address Incoming Priority Outgoing Priority Native Currency USD Active":
       - columnheader "Moderation"
       - columnheader "Blockchain"
       - columnheader "Merchant"
-      - columnheader "Shop IDs"
+      - columnheader "Shops"
       - columnheader "Address"
       - columnheader "Incoming Priority"
       - columnheader "Outgoing Priority"
@@ -14,13 +14,13 @@
       - columnheader "USD"
       - columnheader "Active"
   - rowgroup:
-    - row "not_needed Polygon QA robomerchant somek...dress 4 3 0 0 Press SPACE to toggle cell value (checked)":
+    - row "not_needed Polygon QA robomerchant — somek...dress 4 3 0 0 Press SPACE to toggle cell value (checked)":
       - gridcell "not_needed"
       - gridcell "Polygon"
       - gridcell "QA robomerchant":
         - link "QA robomerchant":
           - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
-      - gridcell
+      - gridcell "—"
       - gridcell "somek...dress":
         - link "somek...dress":
           - /url: https://polygonscan.com/address/somekindofaddress

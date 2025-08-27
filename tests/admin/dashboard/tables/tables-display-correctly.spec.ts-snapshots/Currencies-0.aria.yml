@@ -8,7 +8,7 @@
       - columnheader "Active"
       - columnheader "Blockchains"
   - rowgroup:
-    - row "1 Tether USDT Press SPACE to toggle cell value (checked) Ethereum, Binance Smart Chain, Polygon, Tron, The Open Network, Solana":
+    - row "1 Tether USDT Press SPACE to toggle cell value (checked) Ethereum, Binance Smart Chain, Polygon, Tron, The Open Network, Solana, Nile, Hardhat, TON Testnet":
       - gridcell "1":
         - link "1":
           - /url: https://devploua.deltaplan.pro/table/currency/1
@@ -16,7 +16,7 @@
       - gridcell "USDT"
       - gridcell "Press SPACE to toggle cell value (checked)":
         - checkbox "Press SPACE to toggle cell value (checked)" [checked]
-      - gridcell "Ethereum, Binance Smart Chain, Polygon, Tron, The Open Network, Solana"
+      - gridcell "Ethereum, Binance Smart Chain, Polygon, Tron, The Open Network, Solana, Nile, Hardhat, TON Testnet"
   - rowgroup
   - rowgroup
   - rowgroup
