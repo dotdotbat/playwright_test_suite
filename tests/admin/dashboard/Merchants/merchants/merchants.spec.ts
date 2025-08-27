@@ -27,7 +27,7 @@ test.describe("Merchant", () => {
   test("card fields", async ({ page, request }) => {
 
     await test.step("open card with known values", async () => {
-      await page.goto("https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057");
+      await page.goto("/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057");
     })
 
     //Merchants fields
@@ -41,7 +41,7 @@ test.describe("Merchant", () => {
           - cell "Country"
           - cell "Israel":
             - link "Israel":
-              - /url: https://devploua.deltaplan.pro/manage/country/95
+              - /url: /manage/country/95
         - row "Address Cloud":
           - cell "Address"
           - cell "Cloud"
@@ -63,7 +63,7 @@ test.describe("Merchant", () => {
       - button "Delete"
       - button "Deactivate"
       - link "Edit":
-        - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057/edit
+        - /url: /table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057/edit
     `);
 
     //connected entities
@@ -73,105 +73,105 @@ test.describe("Merchant", () => {
         - row "Alerts 0 items":
           - cell "Alerts":
             - link "Alerts":
-              - /url: https://devploua.deltaplan.pro/table/alert?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/alert?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "0 items"
           - cell
           - cell
         - row "Incoming Payment Invoices 2 items":
           - cell "Incoming Payment Invoices":
             - link "Incoming Payment Invoices":
-              - /url: https://devploua.deltaplan.pro/table/incoming_payment_invoice?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/incoming_payment_invoice?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "2 items"
           - cell
           - cell
         - row "Incoming Payment Links 1 items":
           - cell "Incoming Payment Links":
             - link "Incoming Payment Links":
-              - /url: https://devploua.deltaplan.pro/table/incoming_payment_link?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/incoming_payment_link?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "1 items"
           - cell
           - cell
         - row "Incoming Payment Locks 2 items":
           - cell "Incoming Payment Locks":
             - link "Incoming Payment Locks":
-              - /url: https://devploua.deltaplan.pro/table/incoming_payment_lock?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/incoming_payment_lock?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "2 items"
           - cell
           - cell
         - row "Outgoing Payments 2 items":
           - cell "Outgoing Payments":
             - link "Outgoing Payments":
-              - /url: https://devploua.deltaplan.pro/table/outgoing_payment?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/outgoing_payment?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "2 items"
           - cell
           - cell
         - row "Outgoing Registries 1 items Add New":
           - cell "Outgoing Registries":
             - link "Outgoing Registries":
-              - /url: https://devploua.deltaplan.pro/table/outgoing_registry?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/outgoing_registry?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "1 items"
           - cell
           - cell "Add New":
             - link "Add New":
-              - /url: https://devploua.deltaplan.pro/table/outgoing_registry/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/outgoing_registry/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
         - row "Regulatory Reports 0 items Add New":
           - cell "Regulatory Reports":
             - link "Regulatory Reports":
-              - /url: https://devploua.deltaplan.pro/table/regulatory_report?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/regulatory_report?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "0 items"
           - cell
           - cell "Add New":
             - link "Add New":
-              - /url: https://devploua.deltaplan.pro/table/regulatory_report/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/regulatory_report/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
         - row "Shops 2 items Add New":
           - cell "Shops":
             - link "Shops":
-              - /url: https://devploua.deltaplan.pro/table/shop?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/shop?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "2 items"
           - cell
           - cell "Add New":
             - link "Add New":
-              - /url: https://devploua.deltaplan.pro/table/shop/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/shop/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
         - row "Fees 0 items Add New":
           - cell "Fees":
             - link "Fees":
-              - /url: https://devploua.deltaplan.pro/table/fee/individual/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/fee/individual/e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "0 items"
           - cell
           - cell "Add New":
             - link "Add New":
-              - /url: https://devploua.deltaplan.pro/table/tariff/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/tariff/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
         - row "Transactions 1 items Add New":
           - cell "Transactions":
             - link "Transactions":
-              - /url: https://devploua.deltaplan.pro/table/transaction?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/transaction?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "1 items"
           - cell
           - cell "Add New":
             - link "Add New":
-              - /url: https://devploua.deltaplan.pro/table/transaction/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/transaction/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
         - row "Users 4 items Add New":
           - cell "Users":
             - link "Users":
-              - /url: https://devploua.deltaplan.pro/table/user?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/user?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "4 items"
           - cell
           - cell "Add New":
             - link "Add New":
-              - /url: https://devploua.deltaplan.pro/table/user/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/user/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
         - row "Wallets 1 items Add New":
           - cell "Wallets":
             - link "Wallets":
-              - /url: https://devploua.deltaplan.pro/table/wallet?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/wallet?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "1 items"
           - cell
           - cell "Add New":
             - link "Add New":
-              - /url: https://devploua.deltaplan.pro/table/wallet/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/wallet/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
         - row /Balances \\d+ items Add New/:
           - cell "Balances":
             - link "Balances":
-              - /url: https://devploua.deltaplan.pro/table/balance/merchant?filterModel%5Bsubject_id%5D%5BfilterType%5D=text&filterModel%5Bsubject_id%5D%5Btype%5D=equals&filterModel%5Bsubject_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /table/balance/merchant?filterModel%5Bsubject_id%5D%5BfilterType%5D=text&filterModel%5Bsubject_id%5D%5Btype%5D=equals&filterModel%5Bsubject_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell /\\d+ items/
           - cell
           - cell
@@ -186,7 +186,7 @@ test.describe("Merchant", () => {
 
 
     await test.step("open the card of the merchant created for this test", async () => {
-      await page.goto(`https://devploua.deltaplan.pro/table/merchant/${uuid}`);
+      await page.goto(`/table/merchant/${uuid}`);
     })
 
     expect(await is_entity_active(request, "merchant", uuid), { message: "Created merchant should be active" }).toBeTruthy();
@@ -208,7 +208,7 @@ test.describe("Merchant", () => {
         allure.parameter("Own Wallet", ownWallet.toString());
         test.slow()
         await delete_all_entities_with_title(request, "merchant", distinct_temporaryMerchantTitle);
-        await page.goto("https://devploua.deltaplan.pro/table/merchant");
+        await page.goto("/table/merchant");
         await test.step('Click "Create" button', async () => {
           await page.getByRole('button', { name: 'Create' }).click();
         });
@@ -269,7 +269,7 @@ test.describe("Merchant", () => {
     await delete_all_entities_with_title(request, 'merchant', test_title);
     expect(await does_entity_with_title_exist(request, "merchant", test_title), { message: "test start condition could not be met" }).toBeFalsy();
     const uuid = await create_standard_entity_with_title(request, "merchant", test_title);
-    await page.goto(`https://devploua.deltaplan.pro/table/merchant/${uuid}`)
+    await page.goto(`/table/merchant/${uuid}`)
     expect(await does_entity_exist(request, "merchant", uuid)).toBeTruthy();
     await delete_all_related_entities_of_type(request, 'merchant', uuid, 'shop');
     expect(await get_related_entities_of_type(request, 'merchant', uuid, 'shop')).toHaveLength(0)
@@ -278,7 +278,7 @@ test.describe("Merchant", () => {
       dialog.accept().catch(() => { });
     });
     await page.getByRole('button', { name: 'Delete' }).click();
-    await expect(page).toHaveURL("https://devploua.deltaplan.pro/table/merchant")
+    await expect(page).toHaveURL("/table/merchant")
     expect(await does_entity_exist(request, "merchant", uuid), { message: "deleted merchant still exists in the database" }).toBeFalsy();
   })
 
@@ -289,14 +289,14 @@ test.describe("Merchant", () => {
     await delete_all_entities_with_title(request, 'merchant', test_title);
     expect(await does_entity_with_title_exist(request, "merchant", test_title), { message: "test start condition could not be met" }).toBeFalsy();
     const uuid = await create_standard_entity_with_title(request, "merchant", test_title);
-    await page.goto(`https://devploua.deltaplan.pro/table/merchant/${uuid}`)
+    await page.goto(`/table/merchant/${uuid}`)
     expect(await does_entity_exist(request, "merchant", uuid)).toBeTruthy();
     page.once('dialog', dialog => {
       console.log(`Dialog message: ${dialog.message()}`);
       dialog.accept().catch(() => { });
     });
     await page.getByRole('button', { name: 'Delete' }).click();
-    await expect(page).toHaveURL("https://devploua.deltaplan.pro/table/merchant")
+    await expect(page).toHaveURL("/table/merchant")
     expect(await does_entity_exist(request, "merchant", uuid), { message: "deleted merchant still exists in the database" }).toBeFalsy();
   })
 

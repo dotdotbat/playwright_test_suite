@@ -13,7 +13,7 @@ test.describe(`admin setup`, () => {
         const otpKey = String(process.env.ADIMN_OTP_KEY);
 
         await setup.step('Enter page', async () => {
-            await page.goto('https://devploua.deltaplan.pro/');
+            await page.goto('/');
             await page.waitForLoadState('domcontentloaded');
         });
 

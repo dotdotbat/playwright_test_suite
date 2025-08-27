@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe("Exchanges table", () => {
     test('can be navigated to', async ({ page }) => {
-        await page.goto('https://devploua.deltaplan.pro/');
+        await page.goto('/');
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
         try{
             await expect(page.getByRole('link', { name: 'Exchanges' })).toBeVisible();
@@ -11,6 +11,6 @@ test.describe("Exchanges table", () => {
             await page.getByText('chevron_right System Settings').click();
         }
         await page.getByRole('link', { name: 'Exchanges' }).click();
-        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/exchange')
+        await expect(page).toHaveURL('/table/exchange')
     });
 })

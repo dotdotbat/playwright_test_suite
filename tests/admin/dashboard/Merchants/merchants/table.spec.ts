@@ -5,7 +5,7 @@ test.describe("Merchant table", () => {
   test('can be navigated to',{
     tag:"@smoke"
   }, async ({ page }) => {
-    await page.goto('https://devploua.deltaplan.pro/');
+    await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
     try {
       await expect(page.getByRole('link', { name: 'Merchants' })).toBeVisible();
@@ -13,6 +13,6 @@ test.describe("Merchant table", () => {
       await page.getByText('chevron_right Merchants').click();
     }
     await page.getByRole('link', { name: 'Merchants' }).click();
-    await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/merchant');
+    await expect(page).toHaveURL('/table/merchant');
   });
 });

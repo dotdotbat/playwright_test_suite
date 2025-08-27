@@ -12,7 +12,7 @@ test.describe('Simple activation and deactivation of enitites', () => {
             const uuid = await create_standard_entity_with_title(request, testedEntityType, test_title);
         
             await test.step(`open the card of the ${testedEntityType} created for this test`, async () => {
-                await page.goto(`https://devploua.deltaplan.pro/table/${testedEntityType}/${uuid}`);
+                await page.goto(`/table/${testedEntityType}/${uuid}`);
             })
             expect(await is_entity_active(request, testedEntityType, uuid), { message: `Created ${testedEntityType} should be active` }).toBeTruthy();
             await page.getByRole('button', { name: 'Deactivate' }).click();

@@ -3,7 +3,7 @@ import { scroll_to_reveal_rest_of_the_table } from '../../../../util-steps';
 
 test.describe("Outgoing Payments table", ()=>{
     test('can be navigated to', async ({ page }) => {
-        await page.goto('https://devploua.deltaplan.pro/');
+        await page.goto('/');
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
         try{
             await expect(page.getByRole('link', { name: 'Outgoing Payments' }).first()).toBeVisible();
@@ -11,12 +11,12 @@ test.describe("Outgoing Payments table", ()=>{
             await page.getByText('expand_more Outgoing Payments').click();
         }
         await page.getByRole('link', { name: 'Outgoing Payments' }).first().click();
-        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/outgoing_payment')
+        await expect(page).toHaveURL('/table/outgoing_payment')
     });
     
     test('displays TX value for entries with it', async ({page})=>{
         await test.step('filter to entry with a non-empty TX value',async ()=>{
-            await page.goto("https://devploua.deltaplan.pro/table/outgoing_payment?page=1&pageSize=25&filterModel%5Buuid%5D%5BfilterType%5D=text&filterModel%5Buuid%5D%5Btype%5D=equals&filterModel%5Buuid%5D%5Bfilter%5D=db2fc459-3704-11f0-91b8-be337fc2f577")
+            await page.goto("/table/outgoing_payment?page=1&pageSize=25&filterModel%5Buuid%5D%5BfilterType%5D=text&filterModel%5Buuid%5D%5Btype%5D=equals&filterModel%5Buuid%5D%5Bfilter%5D=db2fc459-3704-11f0-91b8-be337fc2f577")
         });
 
         await test.step('UUID',async ()=>{

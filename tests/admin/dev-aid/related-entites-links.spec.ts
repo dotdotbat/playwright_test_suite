@@ -13,7 +13,7 @@ type TestCase = {
 
 const test_cases: { [key: string]: TestCase } = {
     merchant: {
-        url: "https://devploua.deltaplan.pro/table/merchant/48b8c7c9-2dee-4b6d-96fa-ffb286e7d6b3",
+        url: "/table/merchant/48b8c7c9-2dee-4b6d-96fa-ffb286e7d6b3",
         links: {
             'Alerts': { expectedText: 'Wallet moderation needed' },
             'Incoming Payment Invoices': { expectedText: 'Relatively large sum', entry_count:5 },
@@ -31,7 +31,7 @@ const test_cases: { [key: string]: TestCase } = {
         }
     },
     shop: {
-        url: "https://devploua.deltaplan.pro/table/shop/1e2f1c8e-ea20-40b5-a62d-e4fc8aa0eef5",
+        url: "/table/shop/1e2f1c8e-ea20-40b5-a62d-e4fc8aa0eef5",
         links: {
             'Incoming Payment Invoices': { expectedText: 'Relatively large sum',entry_count:5 },
             'Incoming Payment Links': { expectedText: 'Re link tive' },

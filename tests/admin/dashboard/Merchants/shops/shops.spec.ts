@@ -7,7 +7,7 @@ test.describe("Shop", () => {
     // test.slow();
     const shop_title = 'Mayfly QA roboshop created for a creation test';
     await delete_all_entities_with_title(request, entityType, shop_title);
-    await page.goto("https://devploua.deltaplan.pro/table/shop");
+    await page.goto("/table/shop");
     await page.getByRole('button', { name: 'Create' }).click();
     await test.step("fill the fields in", async () => {
       await page.locator('div').filter({ hasText: 'Title' }).nth(4).click();
@@ -43,7 +43,7 @@ test.describe("Shop", () => {
           - cell "Merchant"
           - cell "QA robomerchant":
             - link "QA robomerchant":
-              - /url: https://devploua.deltaplan.pro/manage/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: /manage/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
         - row "URL https://hello.com":
           - cell "URL"
           - cell "https://hello.com":
@@ -86,7 +86,7 @@ test.describe("Shop", () => {
       - button "Delete"
       - button "Deactivate"
       - link "Edit":
-        - /url: https://devploua.deltaplan.pro/table/shop/${shop_uuid}/edit
+        - /url: /table/shop/${shop_uuid}/edit
     `)
 
     expect(await does_entity_with_title_exist(request, entityType, shop_title)).toBeTruthy();
@@ -98,7 +98,7 @@ test.describe("Shop", () => {
     await delete_all_entities_with_title(request, entityType, shop_title);
     const shop_uuid = await create_standard_entity_with_title(request, entityType, shop_title);
     expect(await does_entity_exist(request, entityType, shop_uuid)).toBeTruthy();
-    await page.goto("https://devploua.deltaplan.pro/table/shop/" + shop_uuid)
+    await page.goto("/table/shop/" + shop_uuid)
     page.once('dialog', async dialog => {
       console.log(`Dialog message: ${dialog.message()}`);
       await dialog.accept()//.catch(() => {});
@@ -112,7 +112,7 @@ test.describe("Shop", () => {
     const uuid = await create_standard_entity_with_title(request, "shop", test_title);
 
     await test.step("open the card of the shop created for this test", async () => {
-      await page.goto(`https://devploua.deltaplan.pro/table/shop/${uuid}`);
+      await page.goto(`/table/shop/${uuid}`);
     })
     expect(await is_entity_active(request, "shop", uuid), { message: "Created shop should be active" }).toBeTruthy();
     await page.getByRole('button', { name: 'Deactivate' }).click();

@@ -3,10 +3,10 @@ import { test, expect } from '@playwright/test';
 
 test.describe("Localization table", ()=>{
     test('can be navigated to', async ({page})=>{
-        await page.goto('https://devploua.deltaplan.pro/');
+        await page.goto('/');
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Localization' })).toBeVisible();
         await page.getByRole('link', { name: 'Localization' }).click();
-        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/localization')
+        await expect(page).toHaveURL('/table/localization')
     });
 })

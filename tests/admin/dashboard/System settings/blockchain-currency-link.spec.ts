@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe("Blockchain Currency links table", () => {
     test('can be navigated to', async ({ page }) => {
-        await page.goto('https://devploua.deltaplan.pro/');
+        await page.goto('/');
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
         try {
             await expect(page.getByRole('link', { name: 'Blockchain Currency links' })).toBeVisible();
@@ -12,11 +12,11 @@ test.describe("Blockchain Currency links table", () => {
             await page.getByText('chevron_right System Settings').click();
         }
         await page.getByRole('link', { name: 'Blockchain Currency links' }).click();
-        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/blockchain_currency_link')
+        await expect(page).toHaveURL('/table/blockchain_currency_link')
     });
 
     test('Has a contract address value', async ({ page }) => {
-        await page.goto('https://devploua.deltaplan.pro/table/blockchain_currency_link');
+        await page.goto('/table/blockchain_currency_link');
         await test.step('contract address', async () => {
             await expect(page.getByText('Contract Address')).toBeVisible();
             await expect(page.getByRole('gridcell', { name: 'https://Test_Shop_M.com' })).toBeVisible();

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe("Alerts table", ()=>{
     test('can be navigated to', async ({page})=>{
-        await page.goto('https://devploua.deltaplan.pro/');
+        await page.goto('/');
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
         try{
             await expect(page.getByRole('link', { name: 'Alerts', exact: true })).toBeVisible();
@@ -10,12 +10,12 @@ test.describe("Alerts table", ()=>{
             await page.getByText('chevron_right Logs and').click();
         }
         await page.getByRole('link', { name: 'Alerts', exact: true }).click();
-        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/alert')
+        await expect(page).toHaveURL('/table/alert')
     });
 
     test('displayes message contents', async ({ page }) => {        
         await test.step('Filter rows to entry with known values',async () => {
-            await page.goto("https://devploua.deltaplan.pro/table/alert?page=1&pageSize=25&filterModel%5Bid%5D%5BfilterType%5D=number&filterModel%5Bid%5D%5Btype%5D=equals&filterModel%5Bid%5D%5Bfilter%5D=297&sortModel%5B0%5D%5BcolId%5D=status&sortModel%5B0%5D%5Bsort%5D=asc")
+            await page.goto("/table/alert?page=1&pageSize=25&filterModel%5Bid%5D%5BfilterType%5D=number&filterModel%5Bid%5D%5Btype%5D=equals&filterModel%5Bid%5D%5Bfilter%5D=297&sortModel%5B0%5D%5BcolId%5D=status&sortModel%5B0%5D%5Bsort%5D=asc")
         });
         
         

@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe("Roles table", ()=>{
     test('can be navigated to', async ({page})=>{
-        await page.goto('https://devploua.deltaplan.pro/');
+        await page.goto('/');
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
         try{
             await expect(page.getByRole('link', { name: 'Roles' })).toBeVisible();
@@ -12,14 +12,14 @@ test.describe("Roles table", ()=>{
             await page.getByText('chevron_right Merchants').click();
         }
         await page.getByRole('link', { name: 'Roles' }).click();
-        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/role')
+        await expect(page).toHaveURL('/table/role')
     });
 
 
 
     test('role with privilages shows a json with pivilages', async ({page})=>{
         await test.step('Setup: open roles table filtered by the owner role', async ()=>{
-            await page.goto("https://devploua.deltaplan.pro/table/role?page=1&pageSize=25&filterModel%5Bid%5D%5BfilterType%5D=number&filterModel%5Bid%5D%5Btype%5D=equals&filterModel%5Bid%5D%5Bfilter%5D=1")
+            await page.goto("/table/role?page=1&pageSize=25&filterModel%5Bid%5D%5BfilterType%5D=number&filterModel%5Bid%5D%5Btype%5D=equals&filterModel%5Bid%5D%5Bfilter%5D=1")
         })
       
         await test.step('column visibility',async () => {

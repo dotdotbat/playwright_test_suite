@@ -107,7 +107,7 @@ export async function getWalletBalances(
   }
 
   const response = await request.post(
-    'https://devploua.deltaplan.pro/api/grid/walletBalance',
+    '/api/grid/walletBalance',
     {
       headers: { 'Content-Type': 'application/json' },
       data: payload,
@@ -222,15 +222,44 @@ const externalWallets: Record<string, Wallet[]> = {
       "USDT": 200000000
     },
     blockchain: getBlockchainByISO("ETH"),
-  }],
+  },
+  {
+    address: "0xaD354CfBAa4A8572DD6Df021514a3931A8329Ef5",
+    balances: {
+      "USDC": 1400000000.5
+    },
+    blockchain: getBlockchainByISO("ETH"),
+  }
+],
   'TRON': [{
     address: "TCtVtrdy8sSXGMx1QYUjMrAvau1pduC2Aa",
     balances: {
       "TRX": 223.104288,
       "USDT": 50000000.170001
     },
-    blockchain: getBlockchainByISO("ETH"),
+    blockchain: getBlockchainByISO("TRON"),
   }]
+  ,
+  'BSC': [{
+    address: "0x9EF34a9E740A74385c07e3030beBBa2D562C7872",
+    balances: {
+      "BNB": 7999999.9919,
+    },
+    blockchain: getBlockchainByISO("BSC"),
+  },
+  {
+    address: "0x92574A9541B68C1A26DEF936bc7B3645FA5fc0D2",// go ahead and find a holder for 
+    //https://bscscan.com/token/0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d?a=0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d
+    // and https://bscscan.com/token/0x55d398326f99059ff775485246999027b3197955?a=0x92574A9541B68C1A26DEF936bc7B3645FA5fc0D2
+    //which somehow are reconginzed as USDC and USDT
+    balances: {
+      "USDC": 0.1,
+      "USDT": 0.1,
+      "BNB": 0.0109702687999
+    },
+    blockchain: getBlockchainByISO("BSC"),
+  }
+]
 }
 
 export function getExternalWalletWithPositiveBalance(blockchain: Blockchain, currency: Currency): Wallet {

@@ -87,7 +87,7 @@ export interface OutputFileLookups {
 
 
 // --- 1. CONFIGURATION ---
-const API_URL = "https://devploua.deltaplan.pro/api/grid/blockchainCurrencyLink";
+const API_URL = "/api/grid/blockchainCurrencyLink";
 const API_AUTH_TOKEN = "Basic YWRtaW46a0cwYUNnS1prenAxcjI4SW95djE=";
 const API_MAX_RECORDS = 500;
 const OUTPUT_FILE_PATH_TS = path.join(__dirname, '..', 'memo', 'blockchains_and_currencies.ts');

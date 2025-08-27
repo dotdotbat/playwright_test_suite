@@ -48,7 +48,7 @@ export async function does_entity_exist(request: APIRequestContext, type: Entity
     }
     const token = await getBearerTokenFromContext(request);
     const res = await request.get(
-        `https://devploua.deltaplan.pro/api/table/${type}/${uuid}`,
+        `/api/table/${type}/${uuid}`,
         {
             params: {
                 token: String(token)
@@ -72,7 +72,7 @@ export async function delete_entity(request: APIRequestContext, type: EntityType
         )
     }
     const response = await request.post(
-        `https://devploua.deltaplan.pro/api/table/${type}/${uuid}/delete`,
+        `/api/table/${type}/${uuid}/delete`,
         {
             params: {
                 token: bearerToken
@@ -98,7 +98,7 @@ export async function get_first_entity_by_title(request: APIRequestContext, type
         "token": bearerToken
     }
 
-    const response = await request.post(`https://devploua.deltaplan.pro/api/grid/${type}`,
+    const response = await request.post(`/api/grid/${type}`,
         {
             data: queryParams
         }
@@ -127,7 +127,7 @@ export async function does_entity_with_title_exist(request: APIRequestContext, t
         "token": bearerToken
     }
 
-    const response = await request.post(`https://devploua.deltaplan.pro/api/grid/${type}`,
+    const response = await request.post(`/api/grid/${type}`,
         {
             data: queryParams
         }
@@ -161,7 +161,7 @@ export async function get_all_entities_by_title(
     };
 
     const response = await request.post(
-        `https://devploua.deltaplan.pro/api/grid/${type}`,
+        `/api/grid/${type}`,
         { data: queryParams }
     );
 
@@ -194,7 +194,7 @@ export async function is_entity_active(request: APIRequestContext, type: EntityT
     expect(uuid).not.toBe("");
     const token = await getBearerTokenFromContext(request);
     const res = await request.get(
-        `https://devploua.deltaplan.pro/api/table/${type}/${uuid}`,
+        `/api/table/${type}/${uuid}`,
         {
             params: {
                 'token': String(token)
@@ -208,7 +208,7 @@ export async function activate_entity(request: APIRequestContext, type: EntityTy
     let bearerToken = await getBearerTokenFromContext(request);
     bearerToken = String(bearerToken);
     const response = await request.post(
-        `https://devploua.deltaplan.pro/api/table/${type}/${uuid}/activate`,
+        `/api/table/${type}/${uuid}/activate`,
         {
             data: {
                 activate: activate,
@@ -237,7 +237,7 @@ export async function create_entity_with_parameters(
     }
 
     const response = await request.post(
-        `https://devploua.deltaplan.pro/api/table/${type}`,
+        `/api/table/${type}`,
         {
             params: parameters
         }
@@ -265,7 +265,7 @@ export async function gotoEntityCard(
     type: EntityType,
     uuid: string
 ) {
-    await page.goto(`https://devploua.deltaplan.pro/table/${type}/${uuid}`);
+    await page.goto(`/table/${type}/${uuid}`);
 }
 
 export async function get_related_entities_of_type(
@@ -296,7 +296,7 @@ export async function get_related_entities_of_type(
     };
 
     const response = await request.post(
-        `https://devploua.deltaplan.pro/api/grid/${relatedEntityType}`,
+        `/api/grid/${relatedEntityType}`,
         { data: queryParams }
     );
     expect(response.ok()).toBe(true);

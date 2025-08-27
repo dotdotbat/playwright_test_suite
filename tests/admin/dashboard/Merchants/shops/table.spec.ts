@@ -4,7 +4,7 @@ test.describe("Shops table", () => {
     test('can be navigated to',{
         tag:"@smoke"
     }, async ({ page }) => {
-        await page.goto('https://devploua.deltaplan.pro/');
+        await page.goto('/');
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
         try {
             await expect(page.getByRole('link', { name: 'Shops' })).toBeVisible();
@@ -13,7 +13,7 @@ test.describe("Shops table", () => {
         }
 
         await page.getByRole('link', { name: 'Shops' }).click();
-        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/shop');
+        await expect(page).toHaveURL('/table/shop');
     });
 
     

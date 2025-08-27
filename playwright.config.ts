@@ -11,6 +11,7 @@ enum projectName {
   adminDashboard = 'admin dashboard',
   bcApi = 'BC API',
 }
+const adminDashboardURL = 'https://dev2ploua.deltaplan.pro/';
 
 export default defineConfig({
   testDir: './tests',
@@ -57,7 +58,8 @@ export default defineConfig({
         httpCredentials: {
           username: String(process.env.HTTP_POPUP_USERNAME),
           password: String(process.env.HTTP_POPUP_PASSWORD)
-        }
+        },
+        baseURL:adminDashboardURL,
       }
     },
     {
@@ -74,6 +76,7 @@ export default defineConfig({
           username: String(process.env.HTTP_POPUP_USERNAME),
           password: String(process.env.HTTP_POPUP_PASSWORD)
         },
+        baseURL:adminDashboardURL,
       },
       dependencies: [projectName.adminSetup],
       testDir: "tests/admin/dashboard",
@@ -82,7 +85,7 @@ export default defineConfig({
     {
       name: projectName.adminDashboardDevAid,
       use: {
-        baseURL: "https://devploua.deltaplan.pro/",
+        baseURL: adminDashboardURL,
         storageState: "playwright/.auth/admin.json",
         httpCredentials: {
           username: String(process.env.HTTP_POPUP_USERNAME),
@@ -98,7 +101,7 @@ export default defineConfig({
     {
       name: projectName.adminDashboard,
       use: {
-        baseURL: "https://devploua.deltaplan.pro/",
+        baseURL: adminDashboardURL,
         storageState: "playwright/.auth/admin.json",
         httpCredentials: {
           username: String(process.env.HTTP_POPUP_USERNAME),
@@ -113,7 +116,9 @@ export default defineConfig({
     },
     {
       name: projectName.bcApi, testDir: "tests/BC-api", use: {
-        baseURL: "https://devzapada.deltaplan.pro",
+        baseURL: adminDashboardURL, //used for the helper functions. request api
+        //the tests themselves specify the dev api separately. 
+        //you will have to change this once bcAPI gets a dev server too and you will have to occasionally check production.
         storageState: "playwright/.auth/admin.json",
         httpCredentials: {
           username: String(process.env.HTTP_POPUP_USERNAME),

@@ -4,7 +4,7 @@ import { delete_all_entities_with_title, does_entity_with_title_exist,  } from '
 
 test.describe("Users table", ()=>{
     test('can be navigated to', async ({page})=>{
-        await page.goto('https://devploua.deltaplan.pro/');
+        await page.goto('/');
         await expect(page.getByRole('heading', { name: 'Home page' })).toBeVisible();
         try{
             await expect(page.getByRole('link', { name: 'Users' })).toBeVisible();
@@ -12,7 +12,7 @@ test.describe("Users table", ()=>{
             await page.getByText('chevron_right Merchants').click();
         }
         await page.getByRole('link', { name: 'Users' }).click();
-        await expect(page).toHaveURL('https://devploua.deltaplan.pro/table/user');
+        await expect(page).toHaveURL('/table/user');
     });
   
 });
@@ -24,7 +24,7 @@ test.describe("User", ()=>{
         expect(await does_entity_with_title_exist(request, 'user', test_title)).toBeFalsy();
         
         await test.step('open create user dialog', async () => {
-            await page.goto("https://devploua.deltaplan.pro/table/user/new");
+            await page.goto("/table/user/new");
         });
 
         await test.step('Fill in details', async () => {
@@ -42,7 +42,7 @@ test.describe("User", ()=>{
             await page.getByRole('button', { name: 'Save' }).click();
         });
         
-        await expect(page).not.toHaveURL("https://devploua.deltaplan.pro/table/user/new");
+        await expect(page).not.toHaveURL("/table/user/new");
         expect(await does_entity_with_title_exist(request,'user', test_title), {message:"Expected the created user to exist in the database"}).toBe(true);
         
         page.once('dialog', dialog => {
@@ -50,7 +50,7 @@ test.describe("User", ()=>{
             dialog.accept().catch(() => {});
         });
         await page.getByRole('button', { name: 'Delete' }).click();
-        await expect(page).toHaveURL("https://devploua.deltaplan.pro/table/user");
+        await expect(page).toHaveURL("/table/user");
 
         expect(await does_entity_with_title_exist(request,'user', test_title), {message:"Expected the created user to no longer exist in the database after pressing the deletion button"}).toBe(false);
     })
