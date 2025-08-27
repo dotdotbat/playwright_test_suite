@@ -3,7 +3,7 @@ import { create_standard_entity_with_title, delete_all_entities_with_title, dele
 
 const entityType = "shop";
 test.describe("Shop", () => {
-  test("can be created", async ({ page, request }) => {
+  test("can be created", async ({ page, request, baseURL}) => {
     // test.slow();
     const shop_title = 'Mayfly QA roboshop created for a creation test';
     await delete_all_entities_with_title(request, entityType, shop_title);

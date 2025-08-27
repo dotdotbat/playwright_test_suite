@@ -253,8 +253,8 @@ const externalWallets: Record<string, Wallet[]> = {
     // and https://bscscan.com/token/0x55d398326f99059ff775485246999027b3197955?a=0x92574A9541B68C1A26DEF936bc7B3645FA5fc0D2
     //which somehow are reconginzed as USDC and USDT
     balances: {
-      "USDC": 0.1,
-      "USDT": 0.1,
+      "USDC": 0.0989999998999,
+      "USDT": 0.0989999999,
       "BNB": 0.0109702687999
     },
     blockchain: getBlockchainByISO("BSC"),
