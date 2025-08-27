@@ -1,22 +1,39 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Test Report Dashboard</title>
     <style>
-        body { font-family: Arial, sans-serif; padding: 20px; }
-        button { 
-            padding: 15px 30px; 
-            margin: 10px; 
-            font-size: 16px; 
-            cursor: pointer; 
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
             background-color: #4CAF50;
             color: white;
             border: none;
             border-radius: 4px;
         }
-        button:hover { background-color: #32b937; }
-        button:disabled { background-color: #71b073; }
-        .container { max-width: 800px; margin: 0 auto; text-align: center; }
+
+        button:hover {
+            background-color: #32b937;
+        }
+
+        button:disabled {
+            background-color: #71b073;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
         #output {
             width: 100%;
             height: 400px;
@@ -31,18 +48,22 @@
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <h1>Test Report Dashboard</h1>
+        <button id="runTestsButton" onclick="runTests()">Run Tests</button>
         <!-- disabled if tests are already running -->
-        <button id="runTestsButton" onclick="runTests()">Run Tests</button> 
         <button onclick="viewReport()">View Report</button>
         <textarea id="output" readonly></textarea>
+        <a href="https://trace.playwright.dev/" target="_blank" style="display:block; margin-top:10px;">
+            🔍 Trace file Viewer
+        </a>
     </div>
 
     <script>
         const output = document.getElementById('output');
-        function isMouseOverOutputWindow(event){
+        function isMouseOverOutputWindow(event) {
             let mouseX = event.clientX
             let mouseY = event.clientY
             bo = output.contains(mouseX, mouseY)
@@ -50,10 +71,10 @@
             return bo
 
         }
-        
+
         function formatMessage(event) {
             const data = JSON.parse(event.data);
-            switch(data.type) {
+            switch (data.type) {
                 case 'ERROR':
                 case 'TEST_OUTPUT':
                 case 'REPORT_OUTPUT':
@@ -70,7 +91,7 @@
             }
         }
 
-        
+
         runTestsButton = document.getElementById('runTestsButton')
         function runTests() {
             runTestsButton.disabled = true;
@@ -81,8 +102,8 @@
                 const message = formatMessage(event);
                 if (message) {
                     output.value += message;
-                    if(document.activeElement !== output){
-                        output.scrollTop = output.scrollHeight;  
+                    if (document.activeElement !== output) {
+                        output.scrollTop = output.scrollHeight;
                     }
                 }
             };
@@ -97,13 +118,13 @@
         function viewReport() {
             window.open('/report/index.html', '_blank');
         }
-        document.addEventListener('DOMContentLoaded', ()=> {
+        document.addEventListener('DOMContentLoaded', () => {
             fetch('/tests-status')
                 .then(response => response.json())
                 .then(data => {
-                    output.value+=data.when + '\n\n';
+                    output.value += data.when + '\n\n';
 
-                    if (data.running || data.when.includes('should start automatically now')){
+                    if (data.running || data.when.includes('should start automatically now')) {
                         runTests();//will start tests or connect to the already running tests session without starting a new one
                     };
                 })
@@ -111,4 +132,5 @@
         })
     </script>
 </body>
+
 </html>

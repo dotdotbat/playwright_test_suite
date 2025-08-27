@@ -1,6 +1,11 @@
 import test, { expect } from 'playwright/test';
-import { scroll_to_reveal_rest_of_the_table } from '../../../../util-steps';
+import { expect_table_has_at_least_n_data_entries, scroll_to_reveal_rest_of_the_table } from '../../../../util-steps';
 import * as allure from "allure-js-commons";
+
+
+const errorMessage = "We encountered an error while loading data. Please try again shortly. If the problem persists, right-click the table header and select 'Reset' to attempt recovery."
+
+
 
 test.describe("table of", () => {
 
@@ -141,13 +146,22 @@ test.describe("table of", () => {
             table_width_in_scrolls: 1,
         },
     ].forEach(({ tableTitle, filterURL, table_width_in_scrolls, is_slow_loading_table = false }) => {
-
+        test(`${tableTitle} table opens without issue`, async ({page})=>{
+            const unfilteredUrl = filterURL.split("?")[0]
+            await test.step('open table page', async () => {
+                await page.goto(unfilteredUrl);
+            });
+            const expectationPromise =  expect(page.getByText("error").first()).toBeVisible(); 
+            await expect_table_has_at_least_n_data_entries(3, page)
+            await expect(expectationPromise).rejects.toThrow();
+        });
         test(`${tableTitle} table values are displayed as expected`, async ({ page }) => {
             // allure.parameter("Table Title", tableTitle);
             
             if(is_slow_loading_table){
                 test.slow();
             }
+
             await test.step('filter entry with known values', async () => {
                 await page.goto(filterURL);
             });
