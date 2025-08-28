@@ -11,7 +11,7 @@ enum projectName {
   adminDashboard = 'admin dashboard',
   bcApi = 'BC API',
 }
-const adminDashboardURL = 'https://devploua.deltaplan.pro/';
+export const adminDashboardURL = process.env.adminDashboardURL;
 
 export default defineConfig({
   testDir: './tests',
@@ -43,12 +43,18 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-
     trace: 'on-first-retry',
     extraHTTPHeaders: {
       'QA-auto-testing': 'true'
     },
-    browserName: 'firefox'
+    browserName: 'firefox',
+    launchOptions:{
+      args:[
+        // '--ignore-gpu-blocklist',
+        // '--use-gl=angle',
+        // '--use-angle=gl-egl',
+      ]
+    },
   },
   projects: [
     { name: projectName.clientSetup, testDir: "tests/client/auth" },

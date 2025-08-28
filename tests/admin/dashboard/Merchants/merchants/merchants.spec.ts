@@ -41,7 +41,7 @@ test.describe("Merchant", () => {
           - cell "Country"
           - cell "Israel":
             - link "Israel":
-              - /url: ${baseURL}manage/country/95
+              - /url: ${baseURL}/manage/country/95
         - row "Address Cloud":
           - cell "Address"
           - cell "Cloud"
@@ -63,7 +63,7 @@ test.describe("Merchant", () => {
       - button "Delete"
       - button "Deactivate"
       - link "Edit":
-        - /url: ${baseURL}table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057/edit
+        - /url: ${baseURL}/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057/edit
     `);
 
     //connected entities
@@ -73,107 +73,107 @@ test.describe("Merchant", () => {
         - row "Alerts 0 items":
           - cell "Alerts":
             - link "Alerts":
-              - /url: ${baseURL}table/alert?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/alert?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "0 items"
           - cell
           - cell
         - row /Incoming Payment Invoices \\d+ items/:
           - cell "Incoming Payment Invoices":
             - link "Incoming Payment Invoices":
-              - /url: ${baseURL}table/incoming_payment_invoice?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/incoming_payment_invoice?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell /\\d+ items/
           - cell
           - cell
         - row "Incoming Payment Links 1 items":
           - cell "Incoming Payment Links":
             - link "Incoming Payment Links":
-              - /url: ${baseURL}table/incoming_payment_link?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/incoming_payment_link?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "1 items"
           - cell
           - cell
         - row "Incoming Payment Locks 2 items":
           - cell "Incoming Payment Locks":
             - link "Incoming Payment Locks":
-              - /url: ${baseURL}table/incoming_payment_lock?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/incoming_payment_lock?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "2 items"
           - cell
           - cell
         - row "Outgoing Payments 2 items Add New":
           - cell "Outgoing Payments":
             - link "Outgoing Payments":
-              - /url: ${baseURL}table/outgoing_payment?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/outgoing_payment?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "2 items"
           - cell
           - cell "Add New":
             - link "Add New":
-              - /url: ${baseURL}table/outgoing_payment/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/outgoing_payment/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
         - row "Outgoing Registries 1 items Add New":
           - cell "Outgoing Registries":
             - link "Outgoing Registries":
-              - /url: ${baseURL}table/outgoing_registry?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/outgoing_registry?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "1 items"
           - cell
           - cell "Add New":
             - link "Add New":
-              - /url: ${baseURL}table/outgoing_registry/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/outgoing_registry/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
         - row "Regulatory Reports 0 items Add New":
           - cell "Regulatory Reports":
             - link "Regulatory Reports":
-              - /url: ${baseURL}table/regulatory_report?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/regulatory_report?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "0 items"
           - cell
           - cell "Add New":
             - link "Add New":
-              - /url: ${baseURL}table/regulatory_report/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/regulatory_report/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
         - row "Shops 1 items Add New":
           - cell "Shops":
             - link "Shops":
-              - /url: ${baseURL}table/shop?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/shop?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "1 items"
           - cell
           - cell "Add New":
             - link "Add New":
-              - /url: ${baseURL}table/shop/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/shop/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
         - row "Fees 0 items Add New":
           - cell "Fees":
             - link "Fees":
-              - /url: ${baseURL}table/fee/individual/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/fee/individual/e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "0 items"
           - cell
           - cell "Add New":
             - link "Add New":
-              - /url: ${baseURL}table/tariff/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/tariff/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
         - row "Transactions 1 items Add New":
           - cell "Transactions":
             - link "Transactions":
-              - /url: ${baseURL}table/transaction?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/transaction?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "1 items"
           - cell
           - cell "Add New":
             - link "Add New":
-              - /url: ${baseURL}table/transaction/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/transaction/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
         - row "Users 4 items Add New":
           - cell "Users":
             - link "Users":
-              - /url: ${baseURL}table/user?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/user?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "4 items"
           - cell
           - cell "Add New":
             - link "Add New":
-              - /url: ${baseURL}table/user/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/user/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
         - row "Wallets 2 items Add New":
           - cell "Wallets":
             - link "Wallets":
-              - /url: ${baseURL}table/wallet?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/wallet?filterModel%5Bmerchant_id%5D%5BfilterType%5D=text&filterModel%5Bmerchant_id%5D%5Btype%5D=equals&filterModel%5Bmerchant_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "2 items"
           - cell
           - cell "Add New":
             - link "Add New":
-              - /url: ${baseURL}table/wallet/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/wallet/new?merchant_id=e0f63f86-c399-4d6a-8506-e0bfec7b9057
         - row "Balances 2 items":
           - cell "Balances":
             - link "Balances":
-              - /url: ${baseURL}table/balance/merchant?filterModel%5Bsubject_id%5D%5BfilterType%5D=text&filterModel%5Bsubject_id%5D%5Btype%5D=equals&filterModel%5Bsubject_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
+              - /url: ${baseURL}/table/balance/merchant?filterModel%5Bsubject_id%5D%5BfilterType%5D=text&filterModel%5Bsubject_id%5D%5Btype%5D=equals&filterModel%5Bsubject_id%5D%5Bfilter%5D=e0f63f86-c399-4d6a-8506-e0bfec7b9057
           - cell "2 items"
           - cell
           - cell

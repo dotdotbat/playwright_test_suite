@@ -2,12 +2,13 @@ import { BrowserContext, APIRequestContext } from "playwright";
 import { expect } from "playwright/test";
 import { readFileSync } from 'fs';
 import * as path from 'path';
+import { adminDashboardURL } from "../../playwright.config";
 
 
 export async function getBearerTokenFromContext(context: APIRequestContext):Promise<string> {
     const storageState = await context.storageState();
     const bearerTokenEntry = storageState.origins.find(
-        (originEntry: { origin: string; }) => originEntry.origin === "https://devploua.deltaplan.pro"
+        (originEntry: { origin: string; }) => originEntry.origin === adminDashboardURL
     )?.localStorage.find((localStorageEntry: { name: string; }) => localStorageEntry.name === "Bearer Token");
 
     const bearerTokenValue = bearerTokenEntry?.value;
