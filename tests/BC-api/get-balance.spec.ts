@@ -52,7 +52,7 @@ test.describe('/transactions/balance endpoint', () => {
             test(`get balance of a ${blockchain.iso} wallet in ${currency.iso}`, async ({ request }) => {
                 if (blockchain.iso == "TON" && currency.iso == "USDT"){
                     allure.issue("https://app.asana.com/1/1204389167704364/project/1211021223918699/task/1211062168286875?focus=true", "[BC]: check-resources для TON. Не учитывает USDT")
-                    test.fail()
+                    // test.fail()
                 }
                 const wallet = getExternalWalletWithPositiveBalance(blockchain, currency);
                 let executionReport = `Chosen an external wallet: ${wallet.address}\n`

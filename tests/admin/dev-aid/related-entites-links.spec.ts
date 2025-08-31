@@ -44,7 +44,75 @@ const test_cases: { [key: string]: TestCase } = {
             'Logs': { expectedText: 'read', entry_count:5},
             //'Alerts': { expectedText: 'did not manage to create an allert' },
         }
+    },
+    user: {
+        url: "https://devploua.deltaplan.pro/table/user/35a5eee4-4401-49e9-a8f8-2d3f7d3d3393",
+        links: {
+            'Logs': { expectedText: 'wallet', entry_count:25 },
+            'Authorizations': {expectedText: "2025, Jul 17 (14:01)"},
+            // 'Alerts': { expectedText: 'did not manage to create an allert' },
+        }
+    },
+    role: {
+        url: "https://devploua.deltaplan.pro/table/role/37",
+        links: {'Users': {expectedText: "konovladov"}}
+    },
+    'basic fee': {
+        url: "https://devploua.deltaplan.pro/table/fee/a5e424fc-0670-48c0-9d5a-44843fb2f80e",
+        links: {
+            'Incoming Payment Invoices': {
+                expectedText: "Relatively large sum"
+            }
+        }
+    },
+    transaction: {
+        url: "https://devploua.deltaplan.pro/table/transaction/b06f3a09-3b5f-11f0-91b8-be337fc2f577",
+        links: {
+            WalletTransactions: {expectedText: "Incoming Payment"}
+        }
+    },
+    'withdrawal wallet transaction': {
+        url: "https://devploua.deltaplan.pro/table/wallet_transaction/6fe6df8b-8443-11f0-8515-be337fc2f577",
+        links: {
+            "Outgoing Payments": {expectedText: "flowers shop"}//should be just one but actually shows all
+        }
+    },
+    "incoming payment wallet transaction": {
+        url: "https://devploua.deltaplan.pro/table/wallet_transaction/b06f60da-3b5f-11f0-91b8-be337fc2f577",
+        links: {
+            "Incoming Payment Invoices": {expectedText: "Dear friend"}
+        }
+    },
+    "incoming payment link": {
+        url: "https://devploua.deltaplan.pro/table/incoming_payment_link/7f5576db-6f9d-11f0-9633-be337fc2f577",
+        links: {
+            "Incoming Payment Invoices": {expectedText: "Test for 839"}
+        }
+    },
+    "incoming payment invoice": {
+        url: "https://devploua.deltaplan.pro/table/incoming_payment_invoice/d21fb613-8442-11f0-8515-be337fc2f577",
+        links: {
+            "Incoming Payment Locks": {expectedText: "flowers shop"}
+        }
+    },
+    "incoming payment lock": {
+        url: "https://devploua.deltaplan.pro/table/incoming_payment_lock/d22a1dd7-8442-11f0-8515-be337fc2f577",
+        links: {
+            "Incoming Payment Invoices": {expectedText: "flowers shop"}
+        }
+    },
+    "outgoing payment": {
+        url: "https://devploua.deltaplan.pro/table/outgoing_payment/93722e77-2078-11f0-bf08-be337fc2f577",
+        links: {alert: {expectedText: "Insufficient balance of shop"}}
+    },
+    "outgoing registery": {
+        url: "https://devploua.deltaplan.pro/table/outgoing_registry/c4c811cd-7ce6-11f0-8515-be337fc2f577",
+        links: {
+            "Outgoing Payments": {entry_count: 9, expectedText: "Northern Store"}
+        }
     }
+    //internal transfers - couldn't find an alert about any of them. 
+    //internal transfers > transactions - same thing, but with wallet transactions. Try creating one. 
 };
 
 test.describe('Entity card links checks', {tag:"@dev-aid"}, () => {
@@ -56,11 +124,14 @@ test.describe('Entity card links checks', {tag:"@dev-aid"}, () => {
                 test(`${linkTitle} link from ${entityType}'s card will lead to filtered tables`, async ({ page }) => {
                     await allure.parameter('Entity type', entityType);
                     await allure.parameter('link', linkTitle);
-                    if(linkTitle == 'Outgoing Payments'){
-                        allure.issue('https://trello.com/c/5kydHiK1')
-                    }
                     await test.step(`open prepared ${entityType}'s card`, async () => {
                         await page.goto(prepated_entity_url);
+                    });
+                    await test.step(`item count displayed somewhere in the card`, async () => {
+                        
+                        const itemCount = `${entry_count} items`
+                        const failCondition = `expected to find at least one "${itemCount}" note in the card, as this is the number of related entities counted during the creation of this test. ` + prepated_entity_url;
+                        await expect.soft(page.getByText(itemCount).first()).toBeVisible()
                     });
                     let recieved_url:string = '';
                     await test.step('find the link and click it', async () => {
