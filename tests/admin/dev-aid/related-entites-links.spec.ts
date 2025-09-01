@@ -46,7 +46,7 @@ const test_cases: { [key: string]: TestCase } = {
         }
     },
     user: {
-        url: "https://devploua.deltaplan.pro/table/user/35a5eee4-4401-49e9-a8f8-2d3f7d3d3393",
+        url: "/table/user/35a5eee4-4401-49e9-a8f8-2d3f7d3d3393",
         links: {
             'Logs': { expectedText: 'wallet', entry_count:25 },
             'Authorizations': {expectedText: "2025, Jul 17 (14:01)"},
@@ -54,11 +54,11 @@ const test_cases: { [key: string]: TestCase } = {
         }
     },
     role: {
-        url: "https://devploua.deltaplan.pro/table/role/37",
+        url: "/table/role/37",
         links: {'Users': {expectedText: "konovladov"}}
     },
     'basic fee': {
-        url: "https://devploua.deltaplan.pro/table/fee/a5e424fc-0670-48c0-9d5a-44843fb2f80e",
+        url: "/table/fee/a5e424fc-0670-48c0-9d5a-44843fb2f80e",
         links: {
             'Incoming Payment Invoices': {
                 expectedText: "Relatively large sum"
@@ -66,51 +66,83 @@ const test_cases: { [key: string]: TestCase } = {
         }
     },
     transaction: {
-        url: "https://devploua.deltaplan.pro/table/transaction/b06f3a09-3b5f-11f0-91b8-be337fc2f577",
+        url: "/table/transaction/b06f3a09-3b5f-11f0-91b8-be337fc2f577",
         links: {
             WalletTransactions: {expectedText: "Incoming Payment"}
         }
     },
     'withdrawal wallet transaction': {
-        url: "https://devploua.deltaplan.pro/table/wallet_transaction/6fe6df8b-8443-11f0-8515-be337fc2f577",
+        url: "/table/wallet_transaction/6fe6df8b-8443-11f0-8515-be337fc2f577",
         links: {
             "Outgoing Payments": {expectedText: "flowers shop"}//should be just one but actually shows all
         }
     },
     "incoming payment wallet transaction": {
-        url: "https://devploua.deltaplan.pro/table/wallet_transaction/b06f60da-3b5f-11f0-91b8-be337fc2f577",
+        url: "/table/wallet_transaction/b06f60da-3b5f-11f0-91b8-be337fc2f577",
         links: {
             "Incoming Payment Invoices": {expectedText: "Dear friend"}
         }
     },
     "incoming payment link": {
-        url: "https://devploua.deltaplan.pro/table/incoming_payment_link/7f5576db-6f9d-11f0-9633-be337fc2f577",
+        url: "/table/incoming_payment_link/7f5576db-6f9d-11f0-9633-be337fc2f577",
         links: {
             "Incoming Payment Invoices": {expectedText: "Test for 839"}
         }
     },
     "incoming payment invoice": {
-        url: "https://devploua.deltaplan.pro/table/incoming_payment_invoice/d21fb613-8442-11f0-8515-be337fc2f577",
+        url: "/table/incoming_payment_invoice/d21fb613-8442-11f0-8515-be337fc2f577",
         links: {
             "Incoming Payment Locks": {expectedText: "flowers shop"}
         }
     },
     "incoming payment lock": {
-        url: "https://devploua.deltaplan.pro/table/incoming_payment_lock/d22a1dd7-8442-11f0-8515-be337fc2f577",
+        url: "/table/incoming_payment_lock/d22a1dd7-8442-11f0-8515-be337fc2f577",
         links: {
             "Incoming Payment Invoices": {expectedText: "flowers shop"}
         }
     },
     "outgoing payment": {
-        url: "https://devploua.deltaplan.pro/table/outgoing_payment/93722e77-2078-11f0-bf08-be337fc2f577",
+        url: "/table/outgoing_payment/93722e77-2078-11f0-bf08-be337fc2f577",
         links: {alert: {expectedText: "Insufficient balance of shop"}}
     },
     "outgoing registery": {
-        url: "https://devploua.deltaplan.pro/table/outgoing_registry/c4c811cd-7ce6-11f0-8515-be337fc2f577",
+        url: "/table/outgoing_registry/c4c811cd-7ce6-11f0-8515-be337fc2f577",
         links: {
             "Outgoing Payments": {entry_count: 9, expectedText: "Northern Store"}
         }
-    }
+    },
+    "blockchain": {
+        url:"/table/blockchain/2",
+        links: {
+            balances: {expectedText: "Company test", entry_count: 76},
+            'Blockchain Currency Links': {expectedText: "TRX", entry_count:2},
+            "Incoming Payment Invoices": {expectedText: "Incoming Payment", entry_count:55},
+            "Incoming Payment Links": {expectedText:"XIKYDY", entry_count:10},
+            "Incoing Payment Locks": {expectedText: "Incoming Payment", entry_count: 106},
+            "Outgoing Payments": {expectedText: "Withdrawal", entry_count: 93},
+            //regulatory reports are not implemented yet.
+            Fees: {expectedText: "Tron", entry_count: 197},//no page in basic or individual fees can show all the fees for the blockchain - this test will fail no matter what. 
+            Transactions: {expectedText: "Tron", entry_count: 81},
+            Wallets: {expectedText: "Tron", entry_count: 18},
+            WalletTransactions: {expectedText: "Tron", entry_count: 27}
+        }
+    },
+    "currency": {
+        url:"/table/currency/16",
+        links: {
+            balances: {expectedText: "TRX", entry_count: 76},
+            'Blockchain Currency Links': {expectedText: "TRX", entry_count:2},
+            "Incoming Payment Invoices": {expectedText: "Incoming Payment", entry_count:55},
+            "Incoming Payment Links": {expectedText:"XIKYDY", entry_count:10},
+            "Incoing Payment Locks": {expectedText: "Incoming Payment", entry_count: 106},
+            "Outgoing Payments": {expectedText: "Withdrawal", entry_count: 93},
+            //regulatory reports are not implemented yet.
+            Fees: {expectedText: "Tron", entry_count: 197},//no page in basic or individual fees can show all the fees for the blockchain - this test will fail no matter what. 
+            Transactions: {expectedText: "Tron", entry_count: 81},
+            Wallets: {expectedText: "Tron", entry_count: 18},
+            WalletTransactions: {expectedText: "Tron", entry_count: 27}
+        }
+    },
     //internal transfers - couldn't find an alert about any of them. 
     //internal transfers > transactions - same thing, but with wallet transactions. Try creating one. 
 };

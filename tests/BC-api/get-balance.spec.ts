@@ -60,7 +60,8 @@ test.describe('/transactions/balance endpoint', () => {
                 const expected_balance = wallet.balances[currency.iso];
                 executionReport+= `Memorized balance: ${expected_balance} ${currency.iso}\n`
                 const response = await queryWalletTokenBalance(request, blockchain, wallet.address, currency);
-                expect(response.success).toBe(true);
+                executionReport+= `Recieved response: ${JSON.stringify(response)}`
+                expect(response.success, {message: executionReport}).toBe(true);
                 expect(response.balance, {message: executionReport}).toBeCloseTo(expected_balance, 3)
             });
         }

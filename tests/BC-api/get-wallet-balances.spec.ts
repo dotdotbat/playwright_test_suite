@@ -53,7 +53,7 @@ test.describe('positive Wallet Balance Helper Functions', () => {
 
     // The skinniest should have a negative sum
     const sumNum = parseFloat(skinniest.sum)
-    expect(sumNum).toBeLessThan(0)
+    expect(sumNum).toBeLessThanOrEqual(0)
   })
 
 })

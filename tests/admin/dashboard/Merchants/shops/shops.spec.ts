@@ -3,7 +3,7 @@ import { create_standard_entity_with_title, delete_all_entities_with_title, dele
 
 const entityType = "shop";
 test.describe("Shop", () => {
-  test("can be created", async ({ page, request, baseURL}) => {
+  test("can be created", async ({ page, request, baseURL }) => {
     // test.slow();
     const shop_title = 'Mayfly QA roboshop created for a creation test';
     await delete_all_entities_with_title(request, entityType, shop_title);
@@ -17,7 +17,7 @@ test.describe("Shop", () => {
       await page.getByRole('combobox', { name: 'Merchant' }).locator('span').click();
       await page.getByRole('textbox', { name: 'Type here...' }).click();
       await page.getByRole('textbox', { name: 'Type here...' }).pressSequentially('Qa robomerchant');
-      await page.getByRole('option', { name: 'QA robomerchant', exact:true }).click();
+      await page.getByRole('option', { name: 'QA robomerchant', exact: true }).click();
       await page.getByRole('textbox', { name: 'URL', exact: true }).fill('https://hello.com');
       await page.getByRole('textbox', { name: 'Callback URL' }).fill('https://callback.com');
       await page.getByRole('textbox', { name: 'Success URL' }).fill('https://success.com');
@@ -32,9 +32,11 @@ test.describe("Shop", () => {
 
     await page.getByRole('button', { name: 'Save' }).click();
 
+    const currentMonth = new Date().toLocaleString('en-US', { month: 'short' });
+
     const shop_uuid = await get_first_entity_by_title(request, entityType, shop_title)
     await expect(page.locator('mat-card').filter({ hasText: shop_title })).toMatchAriaSnapshot(`
-      - text: "/Mayfly Qa Roboshop Created For A Creation Test #${shop_uuid} Active \\\\d+, Aug \\\\d+ \\\\(\\\\d+:\\\\d+\\\\)/"
+      - text: "/Mayfly Qa Roboshop Created For A Creation Test #${shop_uuid} Active \\\\d+, ${currentMonth} \\\\d+ \\\\(\\\\d+:\\\\d+\\\\)/"
       - table:
         - row "Description This shop exists only a few moments and then should be deleted.":
           - cell "Description"

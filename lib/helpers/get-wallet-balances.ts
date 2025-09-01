@@ -167,7 +167,7 @@ const externalWallets: Record<string, Wallet[]> = {
     address: "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
     blockchain: getBlockchainByISO("BTC"),
     balances: {
-      "BTC":  248597.5793609,
+      "BTC": 248597.5793609,
     },
   }],
   'POL': [{
@@ -198,12 +198,12 @@ const externalWallets: Record<string, Wallet[]> = {
   },
   {
     address: "5zgGPtncJBgtpbmfyU5V6A59jxUeCtd7oV7U5Xt35Qhx",
-    balances: { "USDC": 707530.47536},
+    balances: { "USDC": 707530.47536 },
     blockchain: getBlockchainByISO("SOL")
   },
   {
     address: "Q6XprfkF8RQQKoQVG33xT88H7wi8Uk1B1CC7YAs69Gi",
-    balances: { "USDT": 338.65881},//it also has another token account with more usdt, but check resources returns this balance
+    balances: { "USDT": 338.65881 },//it also has another token account with more usdt, but check resources returns this balance
     blockchain: getBlockchainByISO("SOL")
   }
   ],
@@ -224,13 +224,15 @@ const externalWallets: Record<string, Wallet[]> = {
     blockchain: getBlockchainByISO("ETH"),
   },
   {
-    address: "0xaD354CfBAa4A8572DD6Df021514a3931A8329Ef5",
+    address: "0x804a7934bD8Cd166D35D8Fb5A1eb1035C8ee05ce",
     balances: {
-      "USDC": 1400000000.5
+      "ETH": 11.83432250129765747,
+      "USDC": 50000000.015,
+      "USDT": 25500000.03
     },
     blockchain: getBlockchainByISO("ETH"),
   }
-],
+  ],
   'TRON': [{
     address: "TCtVtrdy8sSXGMx1QYUjMrAvau1pduC2Aa",
     balances: {
@@ -259,7 +261,25 @@ const externalWallets: Record<string, Wallet[]> = {
     },
     blockchain: getBlockchainByISO("BSC"),
   }
-]
+  ],
+  "SOL-DEV":
+    [
+      {
+        address: 'jYBS6RidbiFH8geRwxQbAjmhraNo4SkkADkdLAbhq1r',
+        blockchain: getBlockchainByISO("SOL-DEV"),
+        balances: {
+          "SOL": 5,
+          "USDC": 0,
+          "USDT": 0,
+        }
+      // {
+      //   "seedPhrase": "tomato trim general transfer amount forest toilet blossom mercy logic anchor buzz",
+      //   "privateKey": "RWWuyUZVSLzPJBD2Pp7ByCHjQmwk8RtTzyPM19KLsyTZvrCvcc2Y2rc55Ubmn4FuwsWBWwPrfwoCU27r2W9tXEp",
+      //   "address": "jYBS6RidbiFH8geRwxQbAjmhraNo4SkkADkdLAbhq1r",
+      //   "network": "solanaDevnet"
+      // }
+    }
+  ]
 }
 
 export function getExternalWalletWithPositiveBalance(blockchain: Blockchain, currency: Currency): Wallet {

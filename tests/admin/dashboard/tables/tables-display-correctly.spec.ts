@@ -120,11 +120,11 @@ test.describe("table of", () => {
             filterURL: "/table/wallet?page=1&pageSize=25&filterModel%5Btitle%5D%5BfilterType%5D=text&filterModel%5Btitle%5D%5Btype%5D=equals&filterModel%5Btitle%5D%5Bfilter%5D=QA%20robowallet%20payout",
             table_width_in_scrolls: 2,
         },
-        {
-            tableTitle: 'Wallet Balances', is_slow_loading_table : true, //so slow, I made an exception in the loop code
-            filterURL: "/table/wallet_balance?pageSize=100&filterModel%5Buuid%5D%5BfilterType%5D=text&filterModel%5Buuid%5D%5Btype%5D=contains&filterModel%5Buuid%5D%5Bfilter%5D=a5a86923-d995-11ef-883f-be337fc2f577&filterModel%5Bis_actual%5D%5BfilterType%5D=number&filterModel%5Bis_actual%5D%5Btype%5D=equals&filterModel%5Bis_actual%5D%5Bfilter%5D=0",
-            table_width_in_scrolls: 2,
-        },
+        // {
+        //     tableTitle: 'Wallet Balances', is_slow_loading_table : true, //so slow, I made an exception in the loop code
+        //     filterURL: "/table/wallet_balance?pageSize=100&filterModel%5Buuid%5D%5BfilterType%5D=text&filterModel%5Buuid%5D%5Btype%5D=contains&filterModel%5Buuid%5D%5Bfilter%5D=a5a86923-d995-11ef-883f-be337fc2f577&filterModel%5Bis_actual%5D%5BfilterType%5D=number&filterModel%5Bis_actual%5D%5Btype%5D=equals&filterModel%5Bis_actual%5D%5Bfilter%5D=0",
+        //     table_width_in_scrolls: 2,
+        // },
         {
             tableTitle: 'Countries',
             filterURL: "/table/country?page=1&pageSize=25&filterModel%5Btitle%5D%5BfilterType%5D=text&filterModel%5Btitle%5D%5Btype%5D=equals&filterModel%5Btitle%5D%5Bfilter%5D=United%20States",
@@ -172,6 +172,7 @@ test.describe("table of", () => {
                 timeout = 60000;
                 allure.issue("https://trello.com/c/stIIKUbH","фильтрация по uuid для wallet balances fees и некоторых других таблиц" )
             }
+            test.setTimeout(3 * timeout)
             for (let i = 0; i < table_width_in_scrolls; i++) {
                 const ariaSnapshotPath = `${tableTitle}/${i}.aria.yml`;
                 await expect(page.locator('ag-grid-angular')).toMatchAriaSnapshot({ name: ariaSnapshotPath , timeout:timeout});

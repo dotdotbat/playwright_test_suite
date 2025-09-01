@@ -5,9 +5,10 @@ import path from 'path';
 import * as dotenv from 'dotenv';
 import { getBearerTokenFromJsonFile } from './get_Bearer_token_from_context';
 import { lookups } from '../memo/blockchains_and_currencies';
-import { expect } from 'playwright/test';
+import test, { expect } from 'playwright/test';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import { adminDashboardURL } from '../../playwright.config';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -87,7 +88,7 @@ export interface OutputFileLookups {
 
 
 // --- 1. CONFIGURATION ---
-const API_URL = "/api/grid/blockchainCurrencyLink";
+const API_URL = adminDashboardURL + "/api/grid/blockchainCurrencyLink";
 const API_AUTH_TOKEN = "Basic YWRtaW46a0cwYUNnS1prenAxcjI4SW95djE=";
 const API_MAX_RECORDS = 500;
 const OUTPUT_FILE_PATH_TS = path.join(__dirname, '..', 'memo', 'blockchains_and_currencies.ts');
@@ -209,7 +210,7 @@ export interface Blockchain extends ApiBlockchain {
 }
 
 // REFACTORED: This is the `Currency` object, which is an alias for now but can be extended later.
-export interface Currency extends ApiCurrency {}
+export interface Currency extends ApiCurrency { }
 
 
 /**
@@ -226,9 +227,11 @@ export function getBlockchainByISO(iso: string): Blockchain {
     }
 
     // Find the native currency from the linked currencies
-    const nativeCurrency = apiBlockchainData.currencies.find(c => c.is_native === 1)!;
-    //every blockchain should have a native currency. This will raise a runtime error if not. 
-    
+    const nativeCurrency = apiBlockchainData.currencies.find(c => c.is_native === 1);
+    if (!nativeCurrency) {
+        throw new Error(`Couldn't find the native currency for '${iso}' Blockchain`);
+    }
+
     return {
         ...apiBlockchainData,
         // REFACTORED: Add native currency ISO. Use nullish coalescing for safety.
@@ -267,9 +270,11 @@ function getAPIBlockchainTitle(title: string): string {
     const titleToApiLiteral: Record<string, string> = {
         'binance smart chain': 'binance',
         'the open network': 'ton',
+        'ton testnet': "tonTestnet",
+        'tron-nile' : 'nile',
     };
 
-    const apiLiteral = titleToApiLiteral[title.toLowerCase()] ?? title.toLowerCase();
+    const apiLiteral = titleToApiLiteral[title.toLowerCase()] ?? toCamelCase(title);
 
     const supportedNetworks = new Set([
         'polygon', 'binance', 'ethereum', 'hardhat', 'tron', 'nile',
@@ -297,20 +302,24 @@ export function getAllBlockchainISOs(): string[] {
     return Object.keys(blockchainsByISO).filter(iso => iso !== 'Fiat');
 }
 
-// REFACTORED: This function is now fixed and uses the new helpers.
 /**
  * Generates all possible pairs of supported blockchains and their associated currencies.
  * @returns An array of objects, each containing a `blockchain` and a `currency`.
  */
-export function getBlockchainCurrencyPairs(): {
+export function getBlockchainCurrencyPairs(include_testnets=false): {
     blockchain: Blockchain;
     currency: Currency;
 }[] {
+    const testnets = ["SOL-DEV", "TONT", "TBTC", "HETH", "TRON-NILE"]
     const pairs = [];
     // Use the new helper to get a clean list of ISOs to iterate over.
-    const blockchainISOs = getAllBlockchainISOs();
-
+    let blockchainISOs = getAllBlockchainISOs();
     for (const bcISO of blockchainISOs) {
+        if (testnets.includes(bcISO)){
+            if(!include_testnets){
+                continue;
+            }
+        }
         // Get the rich blockchain object.
         const blockchain = getBlockchainByISO(bcISO);
         // Iterate through the simple list of currency ISOs.
@@ -322,4 +331,14 @@ export function getBlockchainCurrencyPairs(): {
         }
     }
     return pairs;
+}
+
+function toCamelCase(input: string): string {
+  return input
+    .toLowerCase()
+    .split(' ')
+    .map((word, index) =>
+      index === 0 ? word : word.charAt(0).toUpperCase() + word.slice(1)
+    )
+    .join('');
 }
