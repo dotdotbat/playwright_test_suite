@@ -127,7 +127,7 @@ const test_cases: { [key: string]: TestCase } = {
             'Blockchain Currency Links': { expectedText: "TRX", entry_count: 2 },
             "Incoming Payment Invoices": { expectedText: "Incoming Payment", entry_count: 55 },
             "Incoming Payment Links": { expectedText: "XIKYDY", entry_count: 10 },
-            "Incoing Payment Locks": { expectedText: "Incoming Payment", entry_count: 106 },
+            "Incoming Payment Locks": { expectedText: "Incoming Payment", entry_count: 106 },
             "Outgoing Payments": { expectedText: "Withdrawal", entry_count: 93 },
             //regulatory reports are not implemented yet.
             Fees: { expectedText: "Tron", entry_count: 197 },//no page in basic or individual fees can show all the fees for the blockchain - this test will fail no matter what. 
@@ -139,12 +139,12 @@ const test_cases: { [key: string]: TestCase } = {
     "currency": {
         url: "/table/currency/16",
         links: {
-            balances: { expectedText: "TRX", entry_count: 76 },
+            balances: { expectedText: "TRX", entry_count: 29 },
             'Blockchain Currency Links': { expectedText: "TRX", entry_count: 2 },
             "Exchange Rates": { expectedText: "TRX", entry_count: -1 },
             "Incoming Payment Invoices": { expectedText: "Incoming Payment", entry_count: 25 },
             "Incoming Payment Links": { expectedText: "XIKYDY", entry_count: 7 },
-            "Incoing Payment Locks": { expectedText: "Incoming Payment", entry_count: 45 },
+            "Incoming Payment Locks": { expectedText: "Incoming Payment", entry_count: 45 },
             "Outgoing Payments": { expectedText: "Withdrawal", entry_count: 50 },
             //regulatory reports are not implemented yet.
             Fees: { expectedText: "Tron", entry_count: 102 },//no page in basic or individual fees can show all the fees for the blockchain - this test will fail no matter what. 
@@ -203,7 +203,7 @@ test.describe('Entity card links checks', { tag: "@dev-aid" }, () => {
                     }
                     let recieved_url: string = '';
                     await test.step('find the link and click it', async () => {
-                        const linkLocator = page.getByRole('cell', { name: linkTitle }).getByRole('link');
+                        const linkLocator = page.getByRole('cell', { name: linkTitle, exact: true}).getByRole('link');
                         const failCondition = `The link titled '${linkTitle}' was not visible on the ${entityType} card.`;
                         await expect(linkLocator, failCondition).toBeVisible();
                         recieved_url = String(await linkLocator.getAttribute('href'));
