@@ -104,7 +104,7 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
         test('identifies that a wallet has sufficient resources for a transaction', async ({ request }) => {
           if(blockchain.iso == "TON" && currency.iso == "USDT"){
             allure.issue("https://app.asana.com/1/1204389167704364/task/1211026042026812/comment/1211090188929004?focus=true", "Get balance TON выдает ноль на USDT.")
-            test.fail()
+            // test.fail()
           }
 
           let fatWallet = await getWalletWithPositiveBalance(request,blockchain, currency);     

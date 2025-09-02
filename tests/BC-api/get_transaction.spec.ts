@@ -1,7 +1,7 @@
 import test, { expect } from "@playwright/test";
 import * as allure from "allure-js-commons";
 
-test.fail(`gets Etherium ETH transaction by hash`, async ({ request }) => {
+test(`gets Etherium ETH transaction by hash`, async ({ request }) => {
   allure.issue("https://app.asana.com/1/1204389167704364/task/1211026042026812/comment/1211033861850197?focus=true", "transactions get by hash возвращает время сейчас в полях Created At и Updated At.")
   let report = "";
   const payload = {

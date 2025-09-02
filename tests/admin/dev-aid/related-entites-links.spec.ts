@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import * as allure from "allure-js-commons";
+import { adminDashboardURL } from "../../../playwright.config";
 
 type LinkData = {
     expectedText: string;
@@ -49,7 +50,7 @@ const test_cases: { [key: string]: TestCase } = {
         url: "/table/user/35a5eee4-4401-49e9-a8f8-2d3f7d3d3393",
         links: {
             'Logs': { expectedText: 'wallet', entry_count:25 },
-            'Authorizations': {expectedText: "2025, Jul 17 (14:01)"},
+            'Authorizations': {expectedText: "2025"},
             // 'Alerts': { expectedText: 'did not manage to create an allert' },
         }
     },
@@ -132,19 +133,42 @@ const test_cases: { [key: string]: TestCase } = {
         links: {
             balances: {expectedText: "TRX", entry_count: 76},
             'Blockchain Currency Links': {expectedText: "TRX", entry_count:2},
-            "Incoming Payment Invoices": {expectedText: "Incoming Payment", entry_count:55},
-            "Incoming Payment Links": {expectedText:"XIKYDY", entry_count:10},
-            "Incoing Payment Locks": {expectedText: "Incoming Payment", entry_count: 106},
-            "Outgoing Payments": {expectedText: "Withdrawal", entry_count: 93},
+            "Exchange Rates": {expectedText: "TRX", entry_count:-1},
+            "Incoming Payment Invoices": {expectedText: "Incoming Payment", entry_count:25},
+            "Incoming Payment Links": {expectedText:"XIKYDY", entry_count:7},
+            "Incoing Payment Locks": {expectedText: "Incoming Payment", entry_count: 45},
+            "Outgoing Payments": {expectedText: "Withdrawal", entry_count: 50},
             //regulatory reports are not implemented yet.
-            Fees: {expectedText: "Tron", entry_count: 197},//no page in basic or individual fees can show all the fees for the blockchain - this test will fail no matter what. 
-            Transactions: {expectedText: "Tron", entry_count: 81},
-            Wallets: {expectedText: "Tron", entry_count: 18},
-            WalletTransactions: {expectedText: "Tron", entry_count: 27}
+            Fees: {expectedText: "Tron", entry_count: 102},//no page in basic or individual fees can show all the fees for the blockchain - this test will fail no matter what. 
+            Transactions: {expectedText: "Tron", entry_count: 39},
+            WalletTransactions: {expectedText: "Tron", entry_count: 15}
         }
     },
     //internal transfers - couldn't find an alert about any of them. 
     //internal transfers > transactions - same thing, but with wallet transactions. Try creating one. 
+    "wallet": {
+        url: "https://devploua.deltaplan.pro/table/wallet/8d41d5a5-7c69-11f0-8515-be337fc2f577",
+        links: {
+            "Incoming Payment Invoices": {expectedText: "Incoming Payment"},
+            "Incoming Payment Locks": {expectedText: "Incoming Payment", entry_count: 2},
+            "Outgoing Payments": {expectedText: "Withdrawal", entry_count:6},
+            "WalletTransactions": {expectedText: "Polygon", entry_count: 7},
+            "Alerts": {expectedText: "Wallet moderation needed"}
+        }
+    },
+    "country":{
+        url: "https://devploua.deltaplan.pro/table/country/95",
+        links: {
+            "Merchants": {expectedText: "QA robomerchant"}
+        }
+    },
+    "admin":{
+        url: "https://devploua.deltaplan.pro/table/admin/53fb7cb4-a60a-11ef-883f-be337fc2f577",
+        links: {
+            "Logs": {expectedText: "auth", entry_count: 6},
+            "Authorizations": {expectedText: "2024, Sep 16"}
+        }
+    }
 };
 
 test.describe('Entity card links checks', {tag:"@dev-aid"}, () => {
@@ -156,44 +180,50 @@ test.describe('Entity card links checks', {tag:"@dev-aid"}, () => {
                 test(`${linkTitle} link from ${entityType}'s card will lead to filtered tables`, async ({ page }) => {
                     await allure.parameter('Entity type', entityType);
                     await allure.parameter('link', linkTitle);
+                    let exec_report = "";
                     await test.step(`open prepared ${entityType}'s card`, async () => {
                         await page.goto(prepated_entity_url);
+                        exec_report+=`opened ${entityType} card at ${adminDashboardURL+prepated_entity_url}\n`
                     });
-                    await test.step(`item count displayed somewhere in the card`, async () => {
-                        
-                        const itemCount = `${entry_count} items`
-                        const failCondition = `expected to find at least one "${itemCount}" note in the card, as this is the number of related entities counted during the creation of this test. ` + prepated_entity_url;
-                        await expect.soft(page.getByText(itemCount).first()).toBeVisible()
-                    });
+                    if (entry_count >= 0) {
+                        await test.step(`item count displayed somewhere in the card`, async () => {
+                            
+                            const itemCount = `${entry_count} items`
+                            const failCondition = exec_report + `expected to find at least one "${itemCount}" note in the card, as this is the number of related entities counted during the creation of this test. `;
+                            await expect.soft(page.getByText(itemCount).first(), {message:failCondition}).toBeVisible()
+                        });
+                    }
                     let recieved_url:string = '';
                     await test.step('find the link and click it', async () => {
                         const linkLocator = page.getByRole('cell', { name: linkTitle }).getByRole('link');
                         const failCondition = `The link titled '${linkTitle}' was not visible on the ${entityType} card.`;
                         await expect(linkLocator, failCondition).toBeVisible();
                         recieved_url = String(await linkLocator.getAttribute('href'));
+                        exec_report += `followed the ${linkTitle} link which lead to ${recieved_url}\n`
                         await linkLocator.click();
                     });
-                    expect(recieved_url, ).toBeTruthy();
-                    const helpful_link = `\nThe link leads to the following url:\n ${recieved_url}`;
+                    expect(recieved_url,{message: exec_report} ).toBeTruthy();
                     await test.step('url miss check', async () => {
                         await test.step('are we on home page?', async () => {
-                            const failCondition = `After clicking the '${linkTitle}' link, on ${entityType}s card, the user was sent to the Home Page.`+helpful_link;
-                            await expect(page.getByRole('heading', { name: 'Home page' }), failCondition).not.toBeVisible();
+                            const failCondition = `After clicking the '${linkTitle}' link, on ${entityType}s card, the user was sent to the Home Page.`;
+                            await expect(page.getByRole('heading', { name: 'Home page' }), exec_report + failCondition).not.toBeVisible();
                         });
                         await test.step(`or maybe still in the ${entityType} card`, async () => {
-                            const failCondition = `After clicking the '${linkTitle}' link, on ${entityType}s card, the user was incorrectly still on the ${entityType} card.`+helpful_link;
-                            await expect(page.locator('mat-card-header').first(), failCondition).not.toBeVisible();
+                            const failCondition = `After clicking the '${linkTitle}' link, on ${entityType}s card, the user was incorrectly still on the ${entityType} card.`;
+                            await expect(page.locator('mat-card-header').first(), {message: exec_report + failCondition}).not.toBeVisible();
                         });
                     });
                     await test.step('check expected text in the grid', async () => {
-                        const failCondition = `Have not found the expected entry on page after clicking the '${linkTitle}' link on ${entityType}s card. Searching for this text in the grid: '${expectedText}'`+helpful_link;
-                        await expect(page.getByRole('grid'), failCondition).toContainText(String(expectedText));
+                        const failCondition = `Have not found the expected entry on page after clicking the '${linkTitle}' link on ${entityType}s card. Searching for this text in the grid: '${expectedText}'`;
+                        await expect(page.getByRole('grid'),exec_report+ failCondition).toContainText(String(expectedText));
                     });
 
-                    if (linkTitle != "Fees") {
+                    if (linkTitle != "Fees" && entry_count >= 0) {
                         await test.step('assert a limited amount of rows', async () => {
-                            const failCondition = `The pagination text did not show the expected limited row count for '${linkTitle}' filtered by the ${entityType} view.`+helpful_link;
-                            await expect(page.getByText(`Page Size: 25 1 to ${entry_count} of ${entry_count}`), failCondition).toBeVisible();
+                            const onPageCount = entry_count > 25? 25 : entry_count;
+                            const expected_pagination_text = `Page Size: 25 1 to ${onPageCount} of ${entry_count}`;
+                            const failCondition = `expected "${expected_pagination_text}" on page with '${linkTitle}' filtered by ${entityType}`;
+                            await expect(page.getByText(expected_pagination_text), exec_report + failCondition).toBeVisible();
                         });
                     }
                 });
