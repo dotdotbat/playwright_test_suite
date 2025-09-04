@@ -1,8 +1,8 @@
 import { test, expect, request } from '@playwright/test';
 import { CheckResourcesPayload, checkWalletResourcesForTransaction, CheckResourcesResponse } from '../../lib/BC-API/check-resourses';
 import { getSkinniestWalletBalance, getWalletWithPositiveBalance } from '../../lib/helpers/get-wallet-balances';
-import { getBlockchainCurrencyPairs } from '../../lib/helpers/pull-blockchain-and-currency-list';
 import * as allure from "allure-js-commons";
+import { memoizedBlockchainWithCurrencies } from '../../lib/memo/blockchains_and_currencies';
 
 /**
  * NOTE: The 'request' object used in these tests is automatically configured
@@ -92,24 +92,33 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
       expect(error.message, { message: failReport }).toContain('Amount must be a valid number string');
     }
   });
+  test.describe(`Per blockchain behavior`, () => {
+    
+  
+  for (const [_, blockchain] of Object.entries(memoizedBlockchainWithCurrencies)) {
+    if (blockchain.isTestnet){
+      continue;
+    }
+    test.describe(`for ${blockchain.iso} blockchain`, () => {
 
-  const blockchain_currency_pairs = getBlockchainCurrencyPairs();
-  for (const {blockchain, currency} of blockchain_currency_pairs){  
+    
+
+    for (const [_, currency] of Object.entries(blockchain.currencies)) {
       test.describe(`for ${currency.iso} on the ${blockchain.iso}`, () => {
         const gasUnits = 'gwei' as const;
         blockchain.token_standard
-        const is_native = blockchain.native_currency_iso == currency.iso;
+        const is_native = currency.is_native;
         const APItokenISO = is_native ? null : currency.iso;
 
         test('identifies that a wallet has sufficient resources for a transaction', async ({ request }) => {
-          if(blockchain.iso == "TON" && currency.iso == "USDT"){
+          if (blockchain.iso == "TON" && currency.iso == "USDT") {
             allure.issue("https://app.asana.com/1/1204389167704364/task/1211026042026812/comment/1211090188929004?focus=true", "Get balance TON выдает ноль на USDT.")
             // test.fail()
           }
 
-          let fatWallet = await getWalletWithPositiveBalance(request,blockchain, currency);     
-          expect(fatWallet.balances[currency.iso], {message: 'a wallet with insufficient funds was chosen for this test'}).toBeGreaterThan(0);
-          console.log(blockchain.iso," wallet has ", fatWallet.balances[currency.iso], APItokenISO)   
+          let fatWallet = await getWalletWithPositiveBalance(request, blockchain, currency);
+          expect(fatWallet.balances[currency.iso], { message: 'a wallet with insufficient funds was chosen for this test' }).toBeGreaterThan(0);
+          console.log(blockchain.iso, " wallet has ", fatWallet.balances[currency.iso], APItokenISO)
           const payload: CheckResourcesPayload = {
             network: blockchain.bcApiLiteral,
             amount: "0.0001", // A very small amount
@@ -132,7 +141,7 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
               - Blockchain: ${blockchain.title} (id: ${blockchain.id})
               - Currency: ${currency.title} (id: ${currency.id})
               - Wallet Address: ${fatWallet.address}
-              - Wallet's native balance: ${fatWallet.balances[fatWallet.blockchain.native_currency_iso]!}
+              - Wallet's native balance: ${fatWallet.balances[fatWallet.blockchain.native_currency.iso]!}
               - Wallet's Balance Record: ${fatWallet.balances[currency.iso]} ${currency.title}
             
             - PAYLOAD SENT:
@@ -149,7 +158,7 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
         });
 
         test('identifies that a wallet has insufficient balance for a transaction', async ({ request }) => {
-          if(blockchain.iso == "TON" && currency.iso == "TON"){
+          if (blockchain.iso == "TON" && currency.iso == "TON") {
             allure.issue("https://trello.com/c/Jt4qnAdD#comment-688cab5035f9f8983165784f", "792-проверка-эндпойнтов")
           }
           const skinnyWallet = await getSkinniestWalletBalance(request, blockchain.id, currency.id);
@@ -189,7 +198,7 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
         });
 
         test('returns a failure for a syntactically invalid wallet address', async ({ request }) => {
-          if(blockchain.iso == "TON" && currency.iso == "TON"){
+          if (blockchain.iso == "TON" && currency.iso == "TON") {
             allure.issue("https://trello.com/c/Jt4qnAdD#comment-688cab5035f9f8983165784f", "792-проверка-эндпойнтов")
           }
           const payloadWithInvalidWallet: CheckResourcesPayload = {
@@ -221,7 +230,7 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
             `;
             expect(error.message, { message: failReport }).toContain('failed with status 500');
           }
-          if(request_did_NOT_produce_an_error){
+          if (request_did_NOT_produce_an_error) {
             const failCondition = `
               TEST: Returns a failure for a syntactically invalid wallet address
               FAILURE: The API call returned a success for a non-existant wallet
@@ -233,12 +242,15 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
               - RESPONSE RECEIVED
               ${response ? JSON.stringify(response, null, 2) : ""}
             `;
-            expect(response?.results[0].result, {message: failCondition}).toBe('fail')
+            expect(response?.results[0].result, { message: failCondition }).toBe('fail')
           }
         });
       });
-    
+
+    }
+    })
   }
+  });
 });
 
 

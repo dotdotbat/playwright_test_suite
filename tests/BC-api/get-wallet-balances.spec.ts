@@ -6,9 +6,9 @@ import {
   APIWalletBalanceRow,
   getWalletWithPositiveBalance,
 } from '../../lib/helpers/get-wallet-balances'
-import { getBlockchainCurrencyPairs } from '../../lib/helpers/pull-blockchain-and-currency-list'
+import { memoizedBlockchainWithCurrencies } from '../../lib/memo/blockchains_and_currencies'
 
-test.describe('Get Wallet Balances via admin dashboard API', {tag:"@internal-dev"}, () => {
+test.describe('Get Wallet Balances via admin dashboard API', { tag: "@internal-dev" }, () => {
   test('returns a non-empty array of wallet balance rows', async ({ request }) => {
     const rows = await getWalletBalances(request, 0, 1, 4, 6, true)
     expect(Array.isArray(rows)).toBeTruthy()
@@ -24,21 +24,29 @@ test.describe('Get Wallet Balances via admin dashboard API', {tag:"@internal-dev
 
 test.describe('positive Wallet Balance Helper Functions', () => {
   test.describe('get positive wallet can return a wallet for every blockchain currency combo', () => {
-    const pairs = getBlockchainCurrencyPairs()
-    for (const {blockchain, currency} of pairs){
-      test(`get sufficient wallet can return a wallet for ${blockchain.iso} and ${currency.iso}`, async ({request})=>{
-        // Fetch the fattest wallet for the given blockchain & currency
-        const fattest = await getWalletWithPositiveBalance(request, blockchain, currency)
-          // Verify the filters were applied
-          expect(fattest.blockchain.iso).toBe(blockchain.iso)
-          expect(Object.keys(fattest.balances)).toContain(currency.iso)
-          // The fattest should have a positive sum
-      
-          expect(fattest.balances[currency.iso]).toBeGreaterThan(0)
-          
-        });
+    for (const [blockchainISO, blockchain] of Object.entries(memoizedBlockchainWithCurrencies)) {
+      if (blockchain.isTestnet) {
+        continue;
       }
+      test.describe(`get sufficient wallet can return a wallet for ${blockchain.iso}`, () => {
+        for (const [currencyISO, currency] of Object.entries(blockchain.currencies)) {
+          test(`get sufficient wallet can return a wallet for ${blockchain.iso} and ${currency.iso}`, async ({ request }) => {
+            // Fetch the fattest wallet for the given blockchain & currency
+            const fattest = await getWalletWithPositiveBalance(request, blockchain, currency)
+            // Verify the filters were applied
+            expect(fattest.blockchain.iso).toBe(blockchain.iso)
+            expect(Object.keys(fattest.balances)).toContain(currency.iso)
+            // The fattest should have a positive sum
+
+            expect(fattest.balances[currency.iso]).toBeGreaterThan(0)
+
+          });
+        }
+      })
+    }
   })
+
+
 
   test('getSkinniestWalletBalance returns the lowest balance < 0 and matches filters', async ({ request }) => {
     const blockchainId = 8

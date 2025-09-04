@@ -1,11 +1,10 @@
-//this is ai generated.
 import fetch from 'node-fetch';
 import { promises as fs } from 'fs';
 import path from 'path';
 import * as dotenv from 'dotenv';
 import { getBearerTokenFromJsonFile } from './get_Bearer_token_from_context';
-import { lookups } from '../memo/blockchains_and_currencies';
-import test, { expect } from 'playwright/test';
+import { memoizedBlockchainWithCurrencies } from '../memo/blockchains_and_currencies';
+import { expect } from 'playwright/test';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import { adminDashboardURL } from '../../playwright.config';
@@ -30,7 +29,7 @@ interface ApiBlockchain {
     explorer_tx_url: string | null;
     block_confirmations: number;
     external_relations_counts: any[];
-    decimals: number;
+    decimals: number;//should be ignored, the decimals are better taken directly from the link
     is_active: number;
 }
 
@@ -60,32 +59,23 @@ interface ApiResponse {
     rows: ApiRow[];
 }
 
-interface LinkedCurrency {
-    id: number;
-    title: string;
-    iso: string;
+export interface LinkedCurrency extends ApiCurrency {
     link_id: number;
     is_native: number;
     contract_address: string | null;
+    decimals: number | null;
 }
 
-interface LinkedBlockchain {
-    id: number;
-    title: string;
-    iso: string;
-    link_id: number;
-    is_native: number;
-    contract_address: string | null;
+export interface Blockchain extends ApiBlockchain {
+    /** The ISO code of the native currency for this blockchain (e.g., 'ETH' for 'Ethereum'). */
+    native_currency: LinkedCurrency;
+    /** The literal string required by the BC API. */
+    bcApiLiteral: string;
+    currencies: Record<string, LinkedCurrency>;
+    isTestnet: boolean;
 }
 
-type BlockchainLookup = Record<string, ApiBlockchain & { currencies: LinkedCurrency[] }>;
-type CurrencyLookup = Record<string, ApiCurrency & { blockchains: LinkedBlockchain[] }>;
-
-export interface OutputFileLookups {
-    blockchainsByISO: BlockchainLookup;
-    currenciesByISO: CurrencyLookup;
-}
-
+export type BlockchainLookup = Record<string, Blockchain>;
 
 // --- 1. CONFIGURATION ---
 const API_URL = adminDashboardURL + "/api/grid/blockchainCurrencyLink";
@@ -128,52 +118,53 @@ async function fetchBlockchainCurrencyLinks(): Promise<ApiResponse> {
 /**
  * Transforms the raw API data into structured lookup tables.
  */
-function transformLinksToLookups(rows: ApiRow[]): OutputFileLookups {
+function transformLinksToLookups(rows: ApiRow[]): BlockchainLookup {
     const blockchainsByISO: BlockchainLookup = {};
-    const currenciesByISO: CurrencyLookup = {};
+    const blockchain_links = rows.filter(row=> row.blockchain.iso != "Fiat")
+    const active_rows = blockchain_links.filter(row => row.is_active);
+    const native_rows = active_rows.filter(row => row.is_native)
+    
+    for (const native_row of native_rows) { //create all the blockchains from native currencies
+        const testnets = ["SOL-DEV", "TONT", "TBTC", "HETH", "TRON-NILE"]
 
-    for (const row of rows) {
-        if (!row.is_active) {
-            continue;
+        blockchainsByISO[native_row.blockchain.iso] = {
+            isTestnet:testnets.includes(native_row.blockchain.iso),
+            ...native_row.blockchain,
+            bcApiLiteral: getAPIBlockchainLiteral(native_row.blockchain.title),
+            currencies:{},
+            native_currency: {
+                ...native_row.currency,
+                is_native: native_row.is_native,
+                link_id: native_row.id,
+                contract_address: native_row.contract_address,
+                decimals: native_row.decimals
+            },
         }
-        const { blockchain, currency, id: link_id, ...linkDetails } = row;
-        if (!blockchainsByISO[blockchain.iso]) {
-            blockchainsByISO[blockchain.iso] = { ...blockchain, currencies: [] };
+    }
+    console.log(`created ${Object.entries(blockchainsByISO).length} blockchains`)
+    for (const active_row of active_rows) {//populate the created blockchains with currencies
+        blockchainsByISO[active_row.blockchain.iso].currencies[active_row.currency.iso] = {
+            ...active_row.currency,
+            is_native: active_row.is_native,
+            link_id: active_row.id,
+            contract_address: active_row.contract_address,
+            decimals: active_row.decimals
         }
-        blockchainsByISO[blockchain.iso].currencies.push({
-            iso: currency.iso,
-            title: currency.title,
-            id: currency.id,
-            link_id: link_id,
-            is_native: linkDetails.is_native,
-            contract_address: linkDetails.contract_address,
-        });
-        if (!currenciesByISO[currency.iso]) {
-            currenciesByISO[currency.iso] = { ...currency, blockchains: [] };
-        }
-        currenciesByISO[currency.iso].blockchains.push({
-            iso: blockchain.iso,
-            title: blockchain.title,
-            id: blockchain.id,
-            link_id: link_id,
-            is_native: linkDetails.is_native,
-            contract_address: linkDetails.contract_address,
-        });
     }
     console.log('Data transformation complete.');
-    return { blockchainsByISO, currenciesByISO };
+    return blockchainsByISO;
 }
 
 /**
  * Writes the structured data to a TypeScript file that exports the lookups as a constant.
  */
-async function saveLookupsToTsFile(data: OutputFileLookups, filePath: string): Promise<void> {
+async function saveLookupsToTsFile(data: BlockchainLookup, filePath: string): Promise<void> {
     await fs.mkdir(path.dirname(filePath), { recursive: true });
     const fileContent = `
 // This file is auto-generated by a script. Do not edit manually.
-import type { OutputFileLookups } from "../helpers/pull-blockchain-and-currency-list";
+import type { BlockchainLookup } from "../helpers/pull-blockchain-and-currency-list";
 
-export const lookups: OutputFileLookups = ${JSON.stringify(data, null, 2)};
+export const memoizedBlockchainWithCurrencies: BlockchainLookup = ${JSON.stringify(data, null, 2)};
 `;
     await fs.writeFile(filePath, fileContent.trim());
     console.log(`✅ Successfully wrote processed data to ${filePath}`);
@@ -184,8 +175,8 @@ export const lookups: OutputFileLookups = ${JSON.stringify(data, null, 2)};
 /**
  * Orchestrates the process of fetching, transforming, and saving data.
  */
-export async function generateBlockchainCurrencyLookups() {
-    console.log('Starting script to generate blockchain-currency lookups...');
+export async function generateBlockchainCurrencyLookup() {
+    console.log('Starting script to generate blockchain-currency lookup...');
     try {
         const apiResponse = await fetchBlockchainCurrencyLinks();
         const lookupData = transformLinksToLookups(apiResponse.rows);
@@ -197,21 +188,6 @@ export async function generateBlockchainCurrencyLookups() {
 }
 
 
-// --- 4. REFACTORED DOMAIN MODELS & HELPERS ---
-
-// REFACTORED: This is the rich `Blockchain` object you'll use throughout your project.
-export interface Blockchain extends ApiBlockchain {
-    /** The ISO code of the native currency for this blockchain (e.g., 'ETH' for 'Ethereum'). */
-    native_currency_iso: string;
-    /** A list of ISO codes for all currencies supported on this blockchain. */
-    currency_isos: string[];
-    /** The literal string required by the second API. */
-    bcApiLiteral: string;
-}
-
-// REFACTORED: This is the `Currency` object, which is an alias for now but can be extended later.
-export interface Currency extends ApiCurrency { }
-
 
 /**
  * Retrieves and builds a rich Blockchain object for a given ISO code.
@@ -219,46 +195,11 @@ export interface Currency extends ApiCurrency { }
  * @returns The fully constructed Blockchain object.
  */
 export function getBlockchainByISO(iso: string): Blockchain {
-    const { blockchainsByISO } = lookups;
-    const apiBlockchainData = blockchainsByISO[iso];
-
+    const apiBlockchainData = memoizedBlockchainWithCurrencies[iso];
     if (!apiBlockchainData) {
         throw new Error(`Blockchain with ISO '${iso}' not found in lookups.`);
     }
-
-    // Find the native currency from the linked currencies
-    const nativeCurrency = apiBlockchainData.currencies.find(c => c.is_native === 1);
-    if (!nativeCurrency) {
-        throw new Error(`Couldn't find the native currency for '${iso}' Blockchain`);
-    }
-
-    return {
-        ...apiBlockchainData,
-        // REFACTORED: Add native currency ISO. Use nullish coalescing for safety.
-        native_currency_iso: nativeCurrency.iso,
-        // REFACTORED: Create a simple array of currency ISOs.
-        currency_isos: apiBlockchainData.currencies.map(c => c.iso),
-        // REFACTORED: Add the API literal.
-        bcApiLiteral: getAPIBlockchainTitle(apiBlockchainData.title)
-    };
-}
-
-/**
- * Retrieves a Currency object for a given ISO code.
- * @param iso The ISO code of the currency (e.g., 'USDT').
- * @returns The Currency object.
- */
-export function getCurrencyByISO(iso: string): Currency {
-    const { currenciesByISO } = lookups;
-    const apiCurrencyData = currenciesByISO[iso];
-
-    if (!apiCurrencyData) {
-        throw new Error(`Currency with ISO '${iso}' not found in lookups.`);
-    }
-
-    return {
-        ...apiCurrencyData,
-    };
+    return memoizedBlockchainWithCurrencies[iso];
 }
 
 /**
@@ -266,12 +207,12 @@ export function getCurrencyByISO(iso: string): Currency {
  * @param title The title of the blockchain (e.g., 'The Open Network').
  * @returns The API literal for the second API (e.g., 'ton').
  */
-function getAPIBlockchainTitle(title: string): string {
+function getAPIBlockchainLiteral(title: string): string {
     const titleToApiLiteral: Record<string, string> = {
         'binance smart chain': 'binance',
         'the open network': 'ton',
         'ton testnet': "tonTestnet",
-        'tron-nile' : 'nile',
+        'tron-nile': 'nile',
     };
 
     const apiLiteral = titleToApiLiteral[title.toLowerCase()] ?? toCamelCase(title);
@@ -297,48 +238,19 @@ function getAPIBlockchainTitle(title: string): string {
  * @returns An array of blockchain ISO strings.
  */
 export function getAllBlockchainISOs(): string[] {
-    const { blockchainsByISO } = lookups;
+    const blockchainsByISO = memoizedBlockchainWithCurrencies;
     // Get all keys and filter out 'Fiat' as it's not a real blockchain.
     return Object.keys(blockchainsByISO).filter(iso => iso !== 'Fiat');
 }
 
-/**
- * Generates all possible pairs of supported blockchains and their associated currencies.
- * @returns An array of objects, each containing a `blockchain` and a `currency`.
- */
-export function getBlockchainCurrencyPairs(include_testnets=false): {
-    blockchain: Blockchain;
-    currency: Currency;
-}[] {
-    const testnets = ["SOL-DEV", "TONT", "TBTC", "HETH", "TRON-NILE"]
-    const pairs = [];
-    // Use the new helper to get a clean list of ISOs to iterate over.
-    let blockchainISOs = getAllBlockchainISOs();
-    for (const bcISO of blockchainISOs) {
-        if (testnets.includes(bcISO)){
-            if(!include_testnets){
-                continue;
-            }
-        }
-        // Get the rich blockchain object.
-        const blockchain = getBlockchainByISO(bcISO);
-        // Iterate through the simple list of currency ISOs.
-        for (const curISO of blockchain.currency_isos) {
-            pairs.push({
-                blockchain: blockchain,
-                currency: getCurrencyByISO(curISO),
-            });
-        }
-    }
-    return pairs;
-}
+
 
 function toCamelCase(input: string): string {
-  return input
-    .toLowerCase()
-    .split(' ')
-    .map((word, index) =>
-      index === 0 ? word : word.charAt(0).toUpperCase() + word.slice(1)
-    )
-    .join('');
+    return input
+        .toLowerCase()
+        .split(' ')
+        .map((word, index) =>
+            index === 0 ? word : word.charAt(0).toUpperCase() + word.slice(1)
+        )
+        .join('');
 }

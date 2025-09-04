@@ -1,6 +1,6 @@
 import { expect, type APIRequestContext } from '@playwright/test'
 import { getBearerTokenFromContext } from './get_Bearer_token_from_context'
-import { Blockchain, Currency, getBlockchainByISO, getCurrencyByISO } from './pull-blockchain-and-currency-list'
+import { Blockchain, getBlockchainByISO, LinkedCurrency} from './pull-blockchain-and-currency-list'
 
 export interface APIWalletSettings {
   auto: boolean
@@ -148,8 +148,13 @@ export async function getSkinniestWalletBalance(
   blockchainId?: number,
   currencyId?: number,
 ): Promise<APIWalletBalanceRow> {
+  const requestString = 
+  `blockchain id: ${blockchainId},
+  currency id: ${currencyId}
+  `
+
   const balances = await getWalletBalances(request, 0, 1, blockchainId, currencyId, false);
-  expect(balances).toHaveLength(1);
+  expect(balances, {message:requestString}).toHaveLength(1);
   return balances[0];
 }
 
@@ -282,7 +287,7 @@ const externalWallets: Record<string, Wallet[]> = {
   ]
 }
 
-export function getExternalWalletWithPositiveBalance(blockchain: Blockchain, currency: Currency): Wallet {
+export function getExternalWalletWithPositiveBalance(blockchain: Blockchain, currency: LinkedCurrency): Wallet {
   // Example hardcoded wallets for test purposes
   if (externalWallets[blockchain.iso]) {
     for (const wallet of externalWallets[blockchain.iso]) {
@@ -300,7 +305,7 @@ export function getExternalWalletWithPositiveBalance(blockchain: Blockchain, cur
 export async function getWalletWithPositiveBalance(
   request: APIRequestContext,
   blockchain: Blockchain,
-  currency: Currency,
+  currency: LinkedCurrency,
 ): Promise<Wallet> {
   try {
     return getExternalWalletWithPositiveBalance(blockchain, currency);
