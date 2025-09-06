@@ -3,6 +3,7 @@ import { CheckResourcesPayload, checkWalletResourcesForTransaction, CheckResourc
 import { getSkinniestWalletBalance, getWalletWithPositiveBalance } from '../../lib/helpers/get-wallet-balances';
 import * as allure from "allure-js-commons";
 import { memoizedBlockchainWithCurrencies } from '../../lib/memo/blockchains_and_currencies';
+import { LinkedCurrency } from '../../lib/helpers/pull-blockchain-and-currency-list';
 
 /**
  * NOTE: The 'request' object used in these tests is automatically configured
@@ -93,46 +94,42 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
     }
   });
   test.describe(`Per blockchain behavior`, () => {
-    
-  
-  for (const [_, blockchain] of Object.entries(memoizedBlockchainWithCurrencies)) {
-    if (blockchain.isTestnet){
-      continue;
-    }
-    test.describe(`for ${blockchain.iso} blockchain`, () => {
 
-    
 
-    for (const [_, currency] of Object.entries(blockchain.currencies)) {
-      test.describe(`for ${currency.iso} on the ${blockchain.iso}`, () => {
-        const gasUnits = 'gwei' as const;
-        blockchain.token_standard
-        const is_native = currency.is_native;
-        const APItokenISO = is_native ? null : currency.iso;
-
-        test('identifies that a wallet has sufficient resources for a transaction', async ({ request }) => {
-          if (blockchain.iso == "TON" && currency.iso == "USDT") {
-            allure.issue("https://app.asana.com/1/1204389167704364/task/1211026042026812/comment/1211090188929004?focus=true", "Get balance TON выдает ноль на USDT.")
-            // test.fail()
-          }
-
-          let fatWallet = await getWalletWithPositiveBalance(request, blockchain, currency);
-          expect(fatWallet.balances[currency.iso], { message: 'a wallet with insufficient funds was chosen for this test' }).toBeGreaterThan(0);
-          console.log(blockchain.iso, " wallet has ", fatWallet.balances[currency.iso], APItokenISO)
-          const payload: CheckResourcesPayload = {
-            network: blockchain.bcApiLiteral,
-            amount: "0.0001", // A very small amount
-            token: APItokenISO,
-            gasUnits: gasUnits,
-            wallets: [fatWallet.address]
-          };
-
-          const response = await checkWalletResourcesForTransaction(request, payload);
-          const result = response.results[0];
+    for (const [_, blockchain] of Object.entries(memoizedBlockchainWithCurrencies)) {
+      if (blockchain.isTestnet) {
+        continue;
+      }
+      test.describe(`for ${blockchain.iso} blockchain`, () => {
 
 
 
-          const failReport = `
+        for (const [_, currency] of Object.entries(blockchain.currencies)) {
+          test.describe(`for ${currency.iso} on the ${blockchain.iso}`, () => {
+            const gasUnits = 'gwei' as const;
+            blockchain.token_standard
+            const is_native = currency.is_native;
+            const APItokenISO = is_native ? null : currency.iso;
+
+            test('identifies that a wallet has sufficient resources for a transaction', async ({ request }) => {
+
+              let fatWallet = await getWalletWithPositiveBalance(request, blockchain, currency);
+              expect(fatWallet.balances[currency.iso], { message: 'a wallet with insufficient funds was chosen for this test' }).toBeGreaterThan(0);
+              console.log(blockchain.iso, " wallet has ", fatWallet.balances[currency.iso], APItokenISO)
+              const payload: CheckResourcesPayload = {
+                network: blockchain.bcApiLiteral,
+                amount: smallAmountWithThisManyDecimals(currency.decimals),
+                token: APItokenISO,
+                gasUnits: gasUnits,
+                wallets: [fatWallet.address]
+              };
+
+              const response = await checkWalletResourcesForTransaction(request, payload);
+              const result = response.results[0];
+
+
+
+              const failReport = `
             TEST: Identifies that a wallet has sufficient resources
             FAILURE: A wallet known to have sufficient funds was incorrectly flagged as failing the resource check.
             REASON: Expected result to be 'success', but it was '${result.result}'.
@@ -152,29 +149,26 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
             --------------------------------------------------------------------------------
           `;
 
-          expect(result.result, { message: failReport }).toBe('success');
-          expect(result.wallet, { message: failReport }).toBe(payload.wallets[0]);
-          expect(result.resources.estimatedFee, { message: failReport }).not.toBe('');
-        });
+              expect(result.result, { message: failReport }).toBe('success');
+              expect(result.wallet, { message: failReport }).toBe(payload.wallets[0]);
+              expect(result.resources.estimatedFee, { message: failReport }).not.toBe('');
+            });
 
-        test('identifies that a wallet has insufficient balance for a transaction', async ({ request }) => {
-          if (blockchain.iso == "TON" && currency.iso == "TON") {
-            allure.issue("https://trello.com/c/Jt4qnAdD#comment-688cab5035f9f8983165784f", "792-проверка-эндпойнтов")
-          }
-          const skinnyWallet = await getSkinniestWalletBalance(request, blockchain.id, currency.id);
+            test('identifies that a wallet has insufficient balance for a transaction', async ({ request }) => {
+              const skinnyWallet = await getSkinniestWalletBalance(request, blockchain.id, currency.id);
 
-          const payload: CheckResourcesPayload = {
-            network: blockchain.bcApiLiteral,
-            amount: "9999999999999999999999999999999999999", // An impossibly large amount
-            token: APItokenISO,
-            gasUnits: gasUnits,
-            wallets: [skinnyWallet.wallet.address]
-          };
+              const payload: CheckResourcesPayload = {
+                network: blockchain.bcApiLiteral,
+                amount: "9999999999999999999999999999999999999", // An impossibly large amount
+                token: APItokenISO,
+                gasUnits: gasUnits,
+                wallets: [skinnyWallet.wallet.address]
+              };
 
-          const response = await checkWalletResourcesForTransaction(request, payload);
-          const firstResult = response.results[0];
+              const response = await checkWalletResourcesForTransaction(request, payload);
+              const firstResult = response.results[0];
 
-          const failReport = `
+              const failReport = `
             TEST: Identifies that a wallet has insufficient balance
             FAILURE: A wallet with insufficient funds was incorrectly approved for a transaction with an astronomical amount.
             REASON: Expected result to be 'fail', but it was '${firstResult.result}'. This is a critical error.
@@ -193,33 +187,29 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
             --------------------------------------------------------------------------------
           `;
 
-          expect(firstResult.result, { message: failReport }).toBe('fail');
-          expect(firstResult.wallet, { message: failReport }).toBe(payload.wallets[0]);
-        });
+              expect(firstResult.result, { message: failReport }).toBe('fail');
+              expect(firstResult.wallet, { message: failReport }).toBe(payload.wallets[0]);
+            });
 
-        test('returns a failure for a syntactically invalid wallet address', async ({ request }) => {
-          if (blockchain.iso == "TON" && currency.iso == "TON") {
-            allure.issue("https://trello.com/c/Jt4qnAdD#comment-688cab5035f9f8983165784f", "792-проверка-эндпойнтов")
-          }
-          const payloadWithInvalidWallet: CheckResourcesPayload = {
-            network: blockchain.bcApiLiteral,
-            amount: "100",
-            token: APItokenISO,
-            gasUnits: gasUnits,
-            wallets: ["this-is-not-a-wallet"]
-          };
-          let request_did_NOT_produce_an_error = false;
-          let response: CheckResourcesResponse | undefined;
-          try {
-            response = await checkWalletResourcesForTransaction(request, payloadWithInvalidWallet);
-            request_did_NOT_produce_an_error = true;
-          } catch (error: any) {
-            // NOTE: The test currently expects a 500 because address validation is not yet implemented.
-            // This should ideally be a 400 Bad Request.
-            const failReport = `
+            test('returns a failure for a syntactically invalid wallet address', async ({ request }) => {
+              const payloadWithInvalidWallet: CheckResourcesPayload = {
+                network: blockchain.bcApiLiteral,
+                amount: smallAmountWithThisManyDecimals(currency.decimals),
+                token: APItokenISO,
+                gasUnits: gasUnits,
+                wallets: ["this-is-not-a-wallet"]
+              };
+              let request_did_NOT_produce_an_error = false;
+              let response: CheckResourcesResponse | undefined;
+              try {
+                response = await checkWalletResourcesForTransaction(request, payloadWithInvalidWallet);
+                request_did_NOT_produce_an_error = true;
+              } catch (error: any) {
+                // NOTE: The test currently expects a 500 because address validation is not yet implemented.
+                // This should ideally be a 400 Bad Request.
+                const failReport = `
               TEST: Returns a failure for a syntactically invalid wallet address
-              FAILURE: The API threw an error as expected, but it was not the expected 500 Internal Server Error.
-              REASON: Address validation is not yet implemented, so we expect a generic server error for now. This should be updated to a 400 error when validation is added.
+              FAILURE: The API threw an error as expected, but the wallet address was not mentioned in it 
               --------------------------------------------------------------------------------
               - PAYLOAD SENT:
               ${JSON.stringify(payloadWithInvalidWallet, null, 2)}
@@ -228,13 +218,11 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
               ${error.message}
               --------------------------------------------------------------------------------
             `;
-            expect(error.message, { message: failReport }).toContain('failed with status 500');
-          }
-          if (request_did_NOT_produce_an_error) {
-            const failCondition = `
-              TEST: Returns a failure for a syntactically invalid wallet address
-              FAILURE: The API call returned a success for a non-existant wallet
-              REASON: A syntactically invalid wallet address was provided, which should have resulted in an error.
+                expect(String(error.message).toLowerCase(), { message: failReport }).toContain('address');
+              }
+              let failCondition = `
+              A nonsense address was provided, but no error was raised, 
+              And check Resources marked it as a SUCCESS!
               --------------------------------------------------------------------------------
               - PAYLOAD SENT:
               ${JSON.stringify(payloadWithInvalidWallet, null, 2)}
@@ -242,15 +230,81 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
               - RESPONSE RECEIVED
               ${response ? JSON.stringify(response, null, 2) : ""}
             `;
-            expect(response?.results[0].result, { message: failCondition }).toBe('fail')
-          }
-        });
-      });
 
+            expect(response?.results[0].result, {message:failCondition}).toBe("failed")
+              failCondition = `
+              A nonsense address was provided, but no error was raised!
+              --------------------------------------------------------------------------------
+              - PAYLOAD SENT:
+              ${JSON.stringify(payloadWithInvalidWallet, null, 2)}
+              --------------------------------------------------------------------------------
+              - RESPONSE RECEIVED
+              ${response ? JSON.stringify(response, null, 2) : ""}
+            `;
+              expect(request_did_NOT_produce_an_error, { message: failCondition }).toBe(false);
+
+            });
+
+            test('returns a failure for an amount with too much decimal places', async ({ request }) => {
+              const payloadWithAmountTooSmall: CheckResourcesPayload = {
+                network: blockchain.bcApiLiteral,
+                amount: smallAmountWithThisManyDecimals(currency.decimals + 1),
+                token: APItokenISO,
+                gasUnits: gasUnits,
+                wallets: ["this-is-not-a-wallet-but-thats-not-what-we-are-checking"]
+              };
+              let request_did_NOT_produce_an_error = false;
+              let response: CheckResourcesResponse | undefined;
+              try {
+                response = await checkWalletResourcesForTransaction(request, payloadWithAmountTooSmall);
+                request_did_NOT_produce_an_error = true;
+              } catch (error: any) {
+                // NOTE: The test currently expects a 500 because address validation is not yet implemented.
+                // This should ideally be a 400 Bad Request.
+                const failReport = `
+              TEST: Returns a failure for a syntactically invalid wallet address
+              FAILURE: The API threw an error as expected, but it was not the expected 500 Internal Server Error.
+              REASON: Address validation is not yet implemented, so we expect a generic server error for now. This should be updated to a 400 error when validation is added.
+              --------------------------------------------------------------------------------
+              - Decimals on file: ${currency.decimals}
+              - PAYLOAD SENT:
+              ${JSON.stringify(payloadWithAmountTooSmall, null, 2)}
+              
+              - ACTUAL ERROR MESSAGE:
+              ${error.message}
+              --------------------------------------------------------------------------------
+            `;
+                // expect(error.message, { message: failReport }).toContain('failed with status 400');
+                expect(String(error.message).toLowerCase(), { message: failReport }).toContain('amount');
+
+              }
+              const failCondition = `
+              TEST: Returns a validation error for an amount just below requirements
+              FAILURE: Did not produce an error at all.
+              --------------------------------------------------------------------------------
+              - Decimals on file: ${currency.decimals}
+              - PAYLOAD SENT:
+              ${JSON.stringify(payloadWithAmountTooSmall, null, 2)}
+              --------------------------------------------------------------------------------
+              - RESPONSE RECEIVED
+              ${response ? JSON.stringify(response, null, 2) : ""}
+            `;
+              expect(request_did_NOT_produce_an_error, { message: failCondition }).toBe(false);
+
+
+            });
+
+
+          });
+
+        }
+      })
     }
-    })
-  }
   });
 });
 
 
+function smallAmountWithThisManyDecimals(decimals: number): string {
+  const amount = "0." + "0".repeat(decimals - 1) + "1";
+  return amount;
+}

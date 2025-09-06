@@ -48,7 +48,7 @@ interface ApiRow {
     is_native: number;
     is_for_outgoing: number;
     is_for_incoming: number;
-    decimals: number | null;
+    decimals: number;//it better not be null!
     contract_address: string | null;
     is_active: number;
     blockchain: ApiBlockchain;
@@ -63,7 +63,7 @@ export interface LinkedCurrency extends ApiCurrency {
     link_id: number;
     is_native: number;
     contract_address: string | null;
-    decimals: number | null;
+    decimals: number;
 }
 
 export interface Blockchain extends ApiBlockchain {
@@ -126,8 +126,11 @@ function transformLinksToLookups(rows: ApiRow[]): BlockchainLookup {
     
     for (const native_row of native_rows) { //create all the blockchains from native currencies
         const testnets = ["SOL-DEV", "TONT", "TBTC", "HETH", "TRON-NILE"]
-
+        if (native_row.decimals){
+            throw new Error("Expected decimals to be present in every currency link")
+        }
         blockchainsByISO[native_row.blockchain.iso] = {
+
             isTestnet:testnets.includes(native_row.blockchain.iso),
             ...native_row.blockchain,
             bcApiLiteral: getAPIBlockchainLiteral(native_row.blockchain.title),
@@ -143,6 +146,9 @@ function transformLinksToLookups(rows: ApiRow[]): BlockchainLookup {
     }
     console.log(`created ${Object.entries(blockchainsByISO).length} blockchains`)
     for (const active_row of active_rows) {//populate the created blockchains with currencies
+        if (active_row.decimals){
+            throw new Error("Expected decimals to be present in every currency link")
+        }
         blockchainsByISO[active_row.blockchain.iso].currencies[active_row.currency.iso] = {
             ...active_row.currency,
             is_native: active_row.is_native,
