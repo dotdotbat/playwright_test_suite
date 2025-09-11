@@ -15,16 +15,16 @@
     - row /\d+ admin QA roboadmin read authorization 0 checked \d+, May \d+ \(\d+:\d+\)/:
       - gridcell /\d+/:
         - link /\d+/:
-          - /url: https://dev2ploa.deltaplan.pro/table/log/109805
+          - /url: https://devploua.deltaplan.pro/table/log/109805
       - gridcell "admin"
       - gridcell "QA roboadmin":
         - link "QA roboadmin":
-          - /url: https://dev2ploa.deltaplan.pro/table/admin/ae8cdc5f-030e-431e-8c6b-17ab7d84278c
+          - /url: https://devploua.deltaplan.pro/table/admin/ae8cdc5f-030e-431e-8c6b-17ab7d84278c
       - gridcell "read"
       - gridcell "authorization"
       - gridcell "0":
         - link "0":
-          - /url: https://dev2ploa.deltaplan.pro/table/authorization/0
+          - /url: https://devploua.deltaplan.pro/table/authorization/0
       - gridcell
       - gridcell "checked":
         - checkbox "checked" [checked] [disabled]

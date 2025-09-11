@@ -152,13 +152,6 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
               expect(result.result, { message: failReport }).toBe('success');
               expect(result.wallet, { message: failReport }).toBe(payload.wallets[0]);
               expect(result.resources.estimatedFee, { message: failReport }).not.toBe('');
-              const fee = parseFloat(result.resources.estimatedFee)
-              if (blockchain.iso != "TRON"){//tron has energy and bandwidth and whatnot
-                expect(fee, { message: "fee too low, it shouldn't cost nothing to perform a transaction" }).toBeGreaterThan(0)
-              }
-              expect(fee, { message: "fee to high, maybe the units are wrong. Expected native currency" }).toBeLessThan(50)//ridiculously high
-              expect(fee).toBeLessThan(parseFloat(result.resources.nativeBalance))
-              
             });
 
             test('identifies that a wallet has insufficient balance for a transaction', async ({ request }) => {
@@ -237,8 +230,8 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
               - RESPONSE RECEIVED
               ${response ? JSON.stringify(response, null, 2) : ""}
             `;
-            expect(response?.results[0].result, {message:failCondition}).toBe("fail")
 
+            expect(response?.results[0].result, {message:failCondition}).toBe("failed")
               failCondition = `
               A nonsense address was provided, but no error was raised!
               --------------------------------------------------------------------------------

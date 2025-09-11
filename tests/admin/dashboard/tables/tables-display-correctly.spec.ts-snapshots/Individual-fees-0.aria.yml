@@ -25,10 +25,10 @@
         - checkbox "Press Space to toggle row selection (unchecked)"
       - gridcell /\d+\.\.\.85a5/:
         - link /\d+\.\.\.85a5/:
-          - /url: https://dev2ploa.deltaplan.pro/table/fee/8898a76a-710a-4f78-99ac-ee524da985a5
+          - /url: https://devploua.deltaplan.pro/table/fee/8898a76a-710a-4f78-99ac-ee524da985a5
       - gridcell:
         - link:
-          - /url: https://dev2ploa.deltaplan.pro/table/merchant/0
+          - /url: https://devploua.deltaplan.pro/table/merchant/0
       - gridcell "Outgoing Payment"
       - gridcell "Polygon"
       - gridcell "POL"

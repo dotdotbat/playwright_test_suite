@@ -24,13 +24,13 @@
       - gridcell "Full"
       - gridcell "QA robowallet payout":
         - link "QA robowallet payout":
-          - /url: https://dev2ploa.deltaplan.pro/table/wallet/95f37487-79f5-403d-b56f-5c7a53f5c07a
+          - /url: https://devploua.deltaplan.pro/table/wallet/95f37487-79f5-403d-b56f-5c7a53f5c07a
       - gridcell "Polygon"
       - gridcell "USDT"
       - gridcell /\d+\.\d+/
       - gridcell "3f72...d65a":
         - link "3f72...d65a":
-          - /url: https://dev2ploa.deltaplan.pro/table/fee/3f727204-2189-4a5e-b198-44a4e586d65a
+          - /url: https://devploua.deltaplan.pro/table/fee/3f727204-2189-4a5e-b198-44a4e586d65a
       - gridcell /\d+\.\d+/
       - gridcell /\d+/
       - gridcell /\d+\.\d+/

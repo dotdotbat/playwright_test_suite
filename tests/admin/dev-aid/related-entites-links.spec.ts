@@ -47,7 +47,7 @@ const test_cases: { [key: string]: TestCase } = {
         }
     },
     'shop with alert': {
-        url: "https://dev2ploa.deltaplan.pro/table/shop/6b2038e5-a60a-11ef-883f-be337fc2f577",
+        url: "https://devploua.deltaplan.pro/table/shop/6b2038e5-a60a-11ef-883f-be337fc2f577",
         links: { "Alerts": { expectedText: "Top balance (Shop #1)", entry_count: 2 } }
     },
     user: {
@@ -59,7 +59,7 @@ const test_cases: { [key: string]: TestCase } = {
         }
     },
     'user with alert': {
-        url: "https://dev2ploa.deltaplan.pro/table/user/89512fa3-c6ff-42c1-b84f-6c10b4a7f11b",
+        url: "https://devploua.deltaplan.pro/table/user/89512fa3-c6ff-42c1-b84f-6c10b4a7f11b",
         links: { "Alerts": { expectedText: "Support Inquiry" } }
     },
     role: {
@@ -155,7 +155,7 @@ const test_cases: { [key: string]: TestCase } = {
     //internal transfers - couldn't find an alert about any of them. 
     //internal transfers > transactions - same thing, but with wallet transactions. Try creating one. 
     "wallet": {
-        url: "https://dev2ploa.deltaplan.pro/table/wallet/8d41d5a5-7c69-11f0-8515-be337fc2f577",
+        url: "https://devploua.deltaplan.pro/table/wallet/8d41d5a5-7c69-11f0-8515-be337fc2f577",
         links: {
             "Incoming Payment Invoices": { expectedText: "Incoming Payment" },
             "Incoming Payment Locks": { expectedText: "Incoming Payment", entry_count: 2 },
@@ -165,13 +165,13 @@ const test_cases: { [key: string]: TestCase } = {
         }
     },
     "country": {
-        url: "https://dev2ploa.deltaplan.pro/table/country/95",
+        url: "https://devploua.deltaplan.pro/table/country/95",
         links: {
             "Merchants": { expectedText: "QA robomerchant" }
         }
     },
     "admin": {
-        url: "https://dev2ploa.deltaplan.pro/table/admin/53fb7cb4-a60a-11ef-883f-be337fc2f577",
+        url: "https://devploua.deltaplan.pro/table/admin/53fb7cb4-a60a-11ef-883f-be337fc2f577",
         links: {
             "Logs": { expectedText: "auth", entry_count: 6 },
             "Authorizations": { expectedText: "2024, Sep 16" }

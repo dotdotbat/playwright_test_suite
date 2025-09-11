@@ -21,14 +21,14 @@
       - gridcell "QA Roboregistery"
       - gridcell "QA robomerchant":
         - link "QA robomerchant":
-          - /url: https://dev2ploa.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+          - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
       - gridcell "QA roboshop":
         - link "QA roboshop":
-          - /url: https://dev2ploa.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
+          - /url: https://devploua.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
       - gridcell "Full"
       - gridcell "2":
         - link "2":
-          - /url: https://dev2ploa.deltaplan.pro/table/outgoing_payment?filterModel%5Boutgoing_registry_id%5D%5BfilterType%5D=text&filterModel%5Boutgoing_registry_id%5D%5Btype%5D=equals&filterModel%5Boutgoing_registry_id%5D%5Bfilter%5D=5c0b2827-7232-48f3-ac46-85ca7b096ace
+          - /url: https://devploua.deltaplan.pro/table/outgoing_payment?filterModel%5Boutgoing_registry_id%5D%5BfilterType%5D=text&filterModel%5Boutgoing_registry_id%5D%5Btype%5D=equals&filterModel%5Boutgoing_registry_id%5D%5Bfilter%5D=5c0b2827-7232-48f3-ac46-85ca7b096ace
       - gridcell "Press SPACE to toggle cell value (unchecked)":
         - checkbox "Press SPACE to toggle cell value (unchecked)"
       - gridcell "Press SPACE to toggle cell value (checked)":

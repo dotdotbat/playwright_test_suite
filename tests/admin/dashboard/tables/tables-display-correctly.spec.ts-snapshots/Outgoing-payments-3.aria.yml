@@ -21,7 +21,7 @@
     - row /QA robowallet payout \d+\.\d+ 3 \d+\.\d+ \d+\.\d+ th@tstheproduct\.reference single \d+, May \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\)/:
       - gridcell "QA robowallet payout":
         - link "QA robowallet payout":
-          - /url: https://dev2ploa.deltaplan.pro/table/wallet/95f37487-79f5-403d-b56f-5c7a53f5c07a
+          - /url: https://devploua.deltaplan.pro/table/wallet/95f37487-79f5-403d-b56f-5c7a53f5c07a
       - gridcell
       - gridcell /\d+\.\d+/
       - gridcell "3"

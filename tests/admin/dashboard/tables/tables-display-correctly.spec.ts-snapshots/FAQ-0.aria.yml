@@ -18,7 +18,7 @@
     - row /1 What is DeltaPlan\? DeltaPlan is a service for creating outgoing and incoming payments in crypto currencies\. about 1 English All Press SPACE to toggle cell value \(checked\) \d+, Oct \d+ \(\d+:\d+\) \d+, Apr \d+ \(\d+:\d+\)/:
       - gridcell "1":
         - link "1":
-          - /url: https://dev2ploa.deltaplan.pro/table/faq/1
+          - /url: https://devploua.deltaplan.pro/table/faq/1
       - gridcell "What is DeltaPlan?"
       - gridcell "DeltaPlan is a service for creating outgoing and incoming payments in crypto currencies."
       - gridcell "about"

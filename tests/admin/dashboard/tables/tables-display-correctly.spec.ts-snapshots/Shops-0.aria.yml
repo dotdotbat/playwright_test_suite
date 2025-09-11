@@ -18,7 +18,7 @@
       - gridcell "shop used for automated testing by the server at https://v2202505271859338500.powersrv.de/"
       - gridcell "QA robomerchant":
         - link "QA robomerchant":
-          - /url: https://dev2ploa.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+          - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
       - gridcell "not_needed"
       - gridcell "1"
       - gridcell "https://v2202505271859338500.powersrv.de/":

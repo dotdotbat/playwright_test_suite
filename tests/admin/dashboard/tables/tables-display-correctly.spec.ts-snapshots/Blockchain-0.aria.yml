@@ -15,7 +15,7 @@
     - 'row /8 Polygon POL ERC-\d+ evm \d+ wei \^0x\[a-fA-F0-9\]\{\d+\}\$ https:\/\/polygonscan\.com\/address\/\{%id%\}/':
       - gridcell "8":
         - link "8":
-          - /url: https://dev2ploa.deltaplan.pro/table/blockchain/8
+          - /url: https://devploua.deltaplan.pro/table/blockchain/8
       - gridcell "Polygon"
       - gridcell "POL"
       - gridcell /ERC-\d+/

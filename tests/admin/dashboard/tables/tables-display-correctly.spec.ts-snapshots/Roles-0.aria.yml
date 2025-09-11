@@ -16,7 +16,7 @@
     - row /\d+ Robot Role created for automatic QA testing\. 3 Press SPACE to toggle cell value \(unchecked\) \d+, May \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\)/:
       - gridcell /\d+/:
         - link /\d+/:
-          - /url: https://dev2ploa.deltaplan.pro/table/role/10
+          - /url: https://devploua.deltaplan.pro/table/role/10
       - gridcell "Robot"
       - gridcell "Role created for automatic QA testing."
       - gridcell "3"

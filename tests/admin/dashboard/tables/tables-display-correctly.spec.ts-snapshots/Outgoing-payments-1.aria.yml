@@ -27,7 +27,7 @@
       - gridcell "2"
       - gridcell "withdrawal":
         - link "withdrawal":
-          - /url: https://dev2ploa.deltaplan.pro/table/tariff/037dac43-c42c-4282-87e1-d16750fc0377
+          - /url: https://devploua.deltaplan.pro/table/tariff/037dac43-c42c-4282-87e1-d16750fc0377
       - gridcell "created"
       - gridcell "QA robobeneficiary"
       - gridcell /refertomyshinymetal@s[\d,.]+[hmsp]+/:
@@ -40,7 +40,7 @@
           - /url: https://polygonscan.com/address/Directly below the sewers of New York
       - gridcell "QA robowallet payout":
         - link "QA robowallet payout":
-          - /url: https://dev2ploa.deltaplan.pro/table/wallet/95f37487-79f5-403d-b56f-5c7a53f5c07a
+          - /url: https://devploua.deltaplan.pro/table/wallet/95f37487-79f5-403d-b56f-5c7a53f5c07a
   - rowgroup
   - rowgroup
   - rowgroup
