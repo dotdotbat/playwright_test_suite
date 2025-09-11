@@ -19,7 +19,7 @@
       - gridcell "Polygon"
       - gridcell "QA robomerchant":
         - link "QA robomerchant":
-          - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+          - /url: https://dev2ploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
       - gridcell "—"
       - gridcell "somek...dress":
         - link "somek...dress":
@@ -29,7 +29,7 @@
       - gridcell "0"
       - gridcell "0":
         - link "0":
-          - /url: https://devploua.deltaplan.pro/table/wallet_balance?filterModel%5Bsubject_id%5D%5BfilterType%5D=text&filterModel%5Bsubject_id%5D%5Btype%5D=equals&filterModel%5Bsubject_id%5D%5Bfilter%5D=95f37487-79f5-403d-b56f-5c7a53f5c07a
+          - /url: https://dev2ploua.deltaplan.pro/table/wallet_balance?filterModel%5Bsubject_id%5D%5BfilterType%5D=text&filterModel%5Bsubject_id%5D%5Btype%5D=equals&filterModel%5Bsubject_id%5D%5Bfilter%5D=95f37487-79f5-403d-b56f-5c7a53f5c07a
       - gridcell "Press SPACE to toggle cell value (checked)":
         - checkbox "Press SPACE to toggle cell value (checked)" [checked]
   - rowgroup

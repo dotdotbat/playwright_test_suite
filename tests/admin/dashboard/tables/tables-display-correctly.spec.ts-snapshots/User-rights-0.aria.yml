@@ -12,7 +12,7 @@
     - 'row /\d+ Robot Rights A fight lost before it even started\. Two questions remains: Who lost and who won\. Press SPACE to toggle cell value \(checked\) Press SPACE to toggle cell value \(unchecked\) Press SPACE to toggle cell value \(checked\)/':
       - gridcell /\d+/:
         - link /\d+/:
-          - /url: https://devploua.deltaplan.pro/table/user_privileges_list/18
+          - /url: https://dev2ploua.deltaplan.pro/table/user_privileges_list/18
       - gridcell "Robot Rights"
       - 'gridcell "A fight lost before it even started. Two questions remains: Who lost and who won."'
       - gridcell "Press SPACE to toggle cell value (checked)":

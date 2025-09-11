@@ -10,7 +10,7 @@
     - row /\d+ United States us Press SPACE to toggle cell value \(checked\)/:
       - gridcell /\d+/:
         - link /\d+/:
-          - /url: https://devploua.deltaplan.pro/table/country/209
+          - /url: https://dev2ploua.deltaplan.pro/table/country/209
       - gridcell "United States"
       - gridcell "us"
       - gridcell "Press SPACE to toggle cell value (checked)":

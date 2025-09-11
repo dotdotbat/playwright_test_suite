@@ -29,13 +29,13 @@
       - gridcell "—"
       - gridcell "TOQOZB":
         - link "TOQOZB":
-          - /url: https://devploua.deltaplan.pro/table/incoming_payment_link/68bc5ecf-1159-11f0-8f41-be337fc2f577
+          - /url: https://dev2ploua.deltaplan.pro/table/incoming_payment_link/68bc5ecf-1159-11f0-8f41-be337fc2f577
       - gridcell "payment":
         - link "payment":
-          - /url: https://devploua.deltaplan.pro/table/incoming_payment_lock/020c0f90-214a-11f0-91b8-be337fc2f577
+          - /url: https://dev2ploua.deltaplan.pro/table/incoming_payment_lock/020c0f90-214a-11f0-91b8-be337fc2f577
       - gridcell "outgoing_payment":
         - link "outgoing_payment":
-          - /url: https://devploua.deltaplan.pro/table/wallet_transaction/bcfdf2d1-d995-11ef-883f-be337fc2f577
+          - /url: https://dev2ploua.deltaplan.pro/table/wallet_transaction/bcfdf2d1-d995-11ef-883f-be337fc2f577
       - gridcell
   - rowgroup
   - rowgroup

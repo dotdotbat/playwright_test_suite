@@ -11,7 +11,7 @@
     - row "1 Tether USDT Press SPACE to toggle cell value (checked) Ethereum, Binance Smart Chain, Polygon, Tron, The Open Network, Solana, Nile, Hardhat, TON Testnet, Solana Devnet":
       - gridcell "1":
         - link "1":
-          - /url: https://devploua.deltaplan.pro/table/currency/1
+          - /url: https://dev2ploua.deltaplan.pro/table/currency/1
       - gridcell "Tether"
       - gridcell "USDT"
       - gridcell "Press SPACE to toggle cell value (checked)":

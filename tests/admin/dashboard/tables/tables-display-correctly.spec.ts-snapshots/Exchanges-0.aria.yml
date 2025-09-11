@@ -14,7 +14,7 @@
     - row /1 ETH USDT \d+\.\d+ 0 binance Press SPACE to toggle cell value \(checked\) \d+, Sep \d+ \(\d+:\d+\)/:
       - gridcell "1":
         - link "1":
-          - /url: https://devploua.deltaplan.pro/table/exchange/1
+          - /url: https://dev2ploua.deltaplan.pro/table/exchange/1
       - gridcell "ETH"
       - gridcell "USDT"
       - gridcell /\d+\.\d+/

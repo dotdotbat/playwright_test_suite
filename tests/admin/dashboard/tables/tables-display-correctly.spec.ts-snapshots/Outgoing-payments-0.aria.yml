@@ -21,20 +21,20 @@
       - gridcell "Outgoing Payment"
       - gridcell "QA Roboregistery":
         - link "QA Roboregistery":
-          - /url: https://devploua.deltaplan.pro/table/outgoing_registry/5c0b2827-7232-48f3-ac46-85ca7b096ace
+          - /url: https://dev2ploua.deltaplan.pro/table/outgoing_registry/5c0b2827-7232-48f3-ac46-85ca7b096ace
       - gridcell "QA robomerchant":
         - link "QA robomerchant":
-          - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+          - /url: https://dev2ploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
       - gridcell "QA roboshop":
         - link "QA roboshop":
-          - /url: https://devploua.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
+          - /url: https://dev2ploua.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
       - gridcell "Full"
       - gridcell "Polygon"
       - gridcell "USDT"
       - gridcell "2"
       - gridcell "withdrawal":
         - link "withdrawal":
-          - /url: https://devploua.deltaplan.pro/table/tariff/037dac43-c42c-4282-87e1-d16750fc0377
+          - /url: https://dev2ploua.deltaplan.pro/table/tariff/037dac43-c42c-4282-87e1-d16750fc0377
   - rowgroup
   - rowgroup
   - rowgroup
