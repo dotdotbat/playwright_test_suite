@@ -18,7 +18,7 @@
     - row /QA roboshop Full Polygon USDT \d+\.\d+ — \d+, May \d+ \(\d+:\d+\)/:
       - gridcell "QA roboshop":
         - link "QA roboshop":
-          - /url: https://devploua.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
+          - /url: https://dev2ploa.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
       - gridcell "Full"
       - gridcell "Polygon"
       - gridcell "USDT"

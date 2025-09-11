@@ -18,16 +18,16 @@
       - gridcell "solved"
       - gridcell /\d+/:
         - link /\d+/:
-          - /url: https://devploua.deltaplan.pro/table/alert/297
+          - /url: https://dev2ploa.deltaplan.pro/table/alert/297
       - gridcell "Support Inquiry"
       - gridcell "View"
       - gridcell "user"
       - gridcell "QA robouser owner":
         - link "QA robouser owner":
-          - /url: https://devploua.deltaplan.pro/table/user/89512fa3-c6ff-42c1-b84f-6c10b4a7f11b
+          - /url: https://dev2ploa.deltaplan.pro/table/user/89512fa3-c6ff-42c1-b84f-6c10b4a7f11b
       - gridcell:
         - link:
-          - /url: https://devploua.deltaplan.pro/table/merchant/0
+          - /url: https://dev2ploa.deltaplan.pro/table/merchant/0
       - gridcell /\d+, Jun \d+ \(\d+:\d+\)/
       - gridcell /\d+, Jun \d+ \(\d+:\d+\)/
   - rowgroup

@@ -15,7 +15,7 @@
     - row /\d+ ETOZHECOIN \(Inactive\) USDT Press SPACE to toggle cell value \(unchecked\) Press SPACE to toggle cell value \(unchecked\) 1 https:\/\/Test_Shop_M\.com Press SPACE to toggle cell value \(unchecked\) Press SPACE to toggle cell value \(unchecked\)/:
       - gridcell /\d+/:
         - link /\d+/:
-          - /url: https://devploua.deltaplan.pro/table/blockchain_currency_link/23
+          - /url: https://dev2ploa.deltaplan.pro/table/blockchain_currency_link/23
       - gridcell "ETOZHECOIN (Inactive)"
       - gridcell "USDT"
       - gridcell "Press SPACE to toggle cell value (unchecked)":

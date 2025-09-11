@@ -1,5 +1,5 @@
-import test, { expect } from "@playwright/test";
-import * as allure from "allure-js-commons";
+import test, { expect } from "playwright/test";
+import { allure } from "../../lib/helpers/allure";
 
 test(`gets Etherium ETH transaction by hash`, async ({ request }) => {
   allure.issue("https://app.asana.com/1/1204389167704364/task/1211026042026812/comment/1211033861850197?focus=true", "transactions get by hash возвращает время сейчас в полях Created At и Updated At.")
@@ -43,8 +43,8 @@ test(`gets Etherium ETH transaction by hash`, async ({ request }) => {
   };
 
   const checkEqual = (label: string, actual: unknown, expectedValue: unknown) => {
-    if (actual!=expectedValue) {
-        addToReport(label, actual, expectedValue);
+    if (actual != expectedValue) {
+      addToReport(label, actual, expectedValue);
     }
     expect.soft(actual, { message: report }).toEqual(expectedValue);
   };

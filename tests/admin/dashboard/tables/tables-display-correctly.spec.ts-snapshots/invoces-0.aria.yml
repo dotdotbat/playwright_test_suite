@@ -21,14 +21,14 @@
       - gridcell "An incoming payment invoice created for automatic QA testing purposes."
       - gridcell "QA robomerchant":
         - link "QA robomerchant":
-          - /url: https://devploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
+          - /url: https://dev2ploa.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
       - gridcell "QA roboshop":
         - link "QA roboshop":
-          - /url: https://devploua.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
+          - /url: https://dev2ploa.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
       - gridcell "Full"
       - gridcell "QA robowallet payout":
         - link "QA robowallet payout":
-          - /url: https://devploua.deltaplan.pro/table/wallet/95f37487-79f5-403d-b56f-5c7a53f5c07a
+          - /url: https://dev2ploa.deltaplan.pro/table/wallet/95f37487-79f5-403d-b56f-5c7a53f5c07a
       - gridcell "Polygon"
       - gridcell "USDT"
   - rowgroup

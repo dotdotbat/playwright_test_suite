@@ -20,11 +20,11 @@
     - row /QA roboshop Full 0 qa_robopayment_link Polygon USDT 4\.2 checked \d+, May \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\)/:
       - gridcell "QA roboshop":
         - link "QA roboshop":
-          - /url: https://devploua.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
+          - /url: https://dev2ploa.deltaplan.pro/table/shop/3f7fbd16-8c63-443e-8142-05e5be2c0bdd
       - gridcell "Full"
       - gridcell "0":
         - link "0":
-          - /url: https://devploua.deltaplan.pro/table/incoming_payment_invoice?filterModel%5Bincoming_payment_link_id%5D%5BfilterType%5D=text&filterModel%5Bincoming_payment_link_id%5D%5Btype%5D=equals&filterModel%5Bincoming_payment_link_id%5D%5Bfilter%5D=8c02fd64-91f0-42e3-8e22-36ef7e90273b
+          - /url: https://dev2ploa.deltaplan.pro/table/incoming_payment_invoice?filterModel%5Bincoming_payment_link_id%5D%5BfilterType%5D=text&filterModel%5Bincoming_payment_link_id%5D%5Btype%5D=equals&filterModel%5Bincoming_payment_link_id%5D%5Bfilter%5D=8c02fd64-91f0-42e3-8e22-36ef7e90273b
       - gridcell "qa_robopayment_link":
         - link "qa_robopayment_link":
           - /url: qa_robopayment_link

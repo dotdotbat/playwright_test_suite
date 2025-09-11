@@ -23,7 +23,7 @@
       - gridcell "Ora ora"
       - gridcell:
         - link:
-          - /url: https://devploua.deltaplan.pro/table/incoming_payment_invoice/110
+          - /url: https://dev2ploa.deltaplan.pro/table/incoming_payment_invoice/110
       - gridcell
       - gridcell
       - gridcell /\d+, May \d+ \(\d+:\d+\)/

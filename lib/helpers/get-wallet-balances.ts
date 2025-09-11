@@ -180,8 +180,8 @@ const externalWallets: Record<string, Wallet[]> = {
     blockchain: getBlockchainByISO("POL"),
     balances: {
       "USDC": 50014.1442,
-      "POL": 40.2905,
-      "USDT": 112846.4095
+      "POL": 40.289,
+      "USDT": 107846.41
     }
   },
   {
