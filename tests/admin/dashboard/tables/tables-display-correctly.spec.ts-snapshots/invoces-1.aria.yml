@@ -5,9 +5,10 @@
       - columnheader "Trade"
       - columnheader "Ecosystem"
       - columnheader "Fee"
-    - row "Law Type Wallet Blockchain Currency Sum Fee Sum Percent Notless Fix Reference Scope Status":
+    - row "Law Type Wallet Payer Blockchain Currency Sum Fee Sum Percent Notless Fix Reference":
       - columnheader "Law Type"
       - columnheader "Wallet"
+      - columnheader "Payer"
       - columnheader "Blockchain"
       - columnheader "Currency"
       - columnheader "Sum"
@@ -17,14 +18,15 @@
       - columnheader "Notless"
       - columnheader "Fix"
       - columnheader "Reference"
-      - columnheader "Scope"
-      - columnheader "Status"
   - rowgroup:
-    - row /Full QA robowallet payout Polygon USDT \d+\.\d+ 3f72\.\.\.d65a \d+\.\d+ \d+ \d+\.\d+ \d+\.\d+ oxford link failed/:
+    - row /Full QA robowallet payout Polygon USDT \d+\.\d+ 3f72\.\.\.d65a \d+\.\d+ \d+ \d+\.\d+ \d+\.\d+ oxford/:
       - gridcell "Full"
       - gridcell "QA robowallet payout":
         - link "QA robowallet payout":
           - /url: https://dev2ploua.deltaplan.pro/table/wallet/95f37487-79f5-403d-b56f-5c7a53f5c07a
+      - gridcell:
+        - link:
+          - /url: https://dev2ploua.deltaplan.pro/table/payer/0
       - gridcell "Polygon"
       - gridcell "USDT"
       - gridcell /\d+\.\d+/
@@ -36,8 +38,6 @@
       - gridcell /\d+\.\d+/
       - gridcell /\d+\.\d+/
       - gridcell "oxford"
-      - gridcell "link"
-      - gridcell "failed"
   - rowgroup
   - rowgroup
   - rowgroup

@@ -1,0 +1,16 @@
+{
+  "payer": ["r"],
+  "withdrawal": ["r", "w"],
+  "api": ["r"],
+  "tariff": ["r"],
+  "exchange": ["r"],
+  "support": ["r", "w"],
+  "incoming_payment": ["r", "w"],
+  "outgoing_payment_signature": ["r", "w"],
+  "outgoing_payment": ["r", "w"],
+  "transaction": ["r"],
+  "balance": ["r"],
+  "wallet": ["r", "w"],
+  "shop": ["r"],
+  "user": ["r"]
+}

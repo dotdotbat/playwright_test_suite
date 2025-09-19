@@ -126,8 +126,8 @@ function transformLinksToLookups(rows: ApiRow[]): BlockchainLookup {
     
     for (const native_row of native_rows) { //create all the blockchains from native currencies
         const testnets = ["SOL-DEV", "TONT", "TBTC", "HETH", "TRON-NILE"]
-        if (native_row.decimals){
-            throw new Error("Expected decimals to be present in every currency link")
+        if (!native_row.decimals){
+            throw new Error(`Expected decimals to be present in every currency link, but ${native_row.blockchain.iso} > ${native_row.currency.iso} doesn't`)
         }
         blockchainsByISO[native_row.blockchain.iso] = {
 
@@ -146,8 +146,8 @@ function transformLinksToLookups(rows: ApiRow[]): BlockchainLookup {
     }
     console.log(`created ${Object.entries(blockchainsByISO).length} blockchains`)
     for (const active_row of active_rows) {//populate the created blockchains with currencies
-        if (active_row.decimals){
-            throw new Error("Expected decimals to be present in every currency link")
+        if (!active_row.decimals){
+            throw new Error(`Expected decimals to be present in every currency link, but ${active_row.blockchain.iso} > ${active_row.currency.iso} doesn't`)
         }
         blockchainsByISO[active_row.blockchain.iso].currencies[active_row.currency.iso] = {
             ...active_row.currency,

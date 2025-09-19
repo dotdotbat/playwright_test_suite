@@ -18,10 +18,10 @@
       - columnheader "Created"
       - columnheader "Updated"
   - rowgroup:
-    - row /8898a76a-710a-4f78-99ac-ee524da985a5 Press SPACE to toggle cell value \(checked\) 1 0 0 Plus 0 \d+, May \d+ \(\d+:\d+\) \d+, Dec \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\) \d+, Jun \d+ \(\d+:\d+\)/:
+    - row /8898a76a-710a-4f78-99ac-ee524da985a5 Press SPACE to toggle cell value \(unchecked\) 1 0 0 Plus 0 \d+, May \d+ \(\d+:\d+\) \d+, Dec \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\) \d+, Sep \d+ \(\d+:\d+\)/:
       - gridcell "8898a76a-710a-4f78-99ac-ee524da985a5"
-      - gridcell "Press SPACE to toggle cell value (checked)":
-        - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+      - gridcell "Press SPACE to toggle cell value (unchecked)":
+        - checkbox "Press SPACE to toggle cell value (unchecked)"
       - gridcell "1"
       - gridcell "0"
       - gridcell "0"
@@ -30,7 +30,7 @@
       - gridcell /\d+, May \d+ \(\d+:\d+\)/
       - gridcell /\d+, Dec \d+ \(\d+:\d+\)/
       - gridcell /\d+, May \d+ \(\d+:\d+\)/
-      - gridcell /\d+, Jun \d+ \(\d+:\d+\)/
+      - gridcell /\d+, Sep \d+ \(\d+:\d+\)/
   - rowgroup
   - rowgroup
   - rowgroup

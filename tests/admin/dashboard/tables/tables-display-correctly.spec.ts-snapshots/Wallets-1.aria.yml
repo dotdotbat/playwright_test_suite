@@ -2,25 +2,28 @@
 - grid:
   - rowgroup:
     - row
-    - row "Moderation Blockchain Merchant Shops Address Incoming Priority Outgoing Priority Native Currency USD Active":
+    - row "Moderation Blockchain Merchant Shops Payer Address Incoming Priority Outgoing Priority Native Currency USD":
       - columnheader "Moderation"
       - columnheader "Blockchain"
       - columnheader "Merchant"
       - columnheader "Shops"
+      - columnheader "Payer"
       - columnheader "Address"
       - columnheader "Incoming Priority"
       - columnheader "Outgoing Priority"
       - columnheader "Native Currency"
       - columnheader "USD"
-      - columnheader "Active"
   - rowgroup:
-    - row "not_needed Polygon QA robomerchant — somek...dress 4 3 0 0 Press SPACE to toggle cell value (checked)":
+    - row "not_needed Polygon QA robomerchant — somek...dress 4 3 0 0":
       - gridcell "not_needed"
       - gridcell "Polygon"
       - gridcell "QA robomerchant":
         - link "QA robomerchant":
           - /url: https://dev2ploua.deltaplan.pro/table/merchant/e0f63f86-c399-4d6a-8506-e0bfec7b9057
       - gridcell "—"
+      - gridcell:
+        - link:
+          - /url: https://dev2ploua.deltaplan.pro/table/payer/0
       - gridcell "somek...dress":
         - link "somek...dress":
           - /url: https://polygonscan.com/address/somekindofaddress
@@ -30,8 +33,6 @@
       - gridcell "0":
         - link "0":
           - /url: https://dev2ploua.deltaplan.pro/table/wallet_balance?filterModel%5Bsubject_id%5D%5BfilterType%5D=text&filterModel%5Bsubject_id%5D%5Btype%5D=equals&filterModel%5Bsubject_id%5D%5Bfilter%5D=95f37487-79f5-403d-b56f-5c7a53f5c07a
-      - gridcell "Press SPACE to toggle cell value (checked)":
-        - checkbox "Press SPACE to toggle cell value (checked)" [checked]
   - rowgroup
   - rowgroup
   - rowgroup

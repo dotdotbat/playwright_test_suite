@@ -4,19 +4,18 @@
     - row "Trade Ecosystem":
       - columnheader "Trade"
       - columnheader "Ecosystem"
-    - row "UUID Type Merchant Shop Law Type Wallet To Blockchain Currency Sum Reference":
+    - row "UUID Type Merchant Shop Law Type Wallet To Payer Blockchain Currency":
       - columnheader "UUID"
       - columnheader "Type"
       - columnheader "Merchant"
       - columnheader "Shop"
       - columnheader "Law Type"
       - columnheader "Wallet To"
+      - columnheader "Payer"
       - columnheader "Blockchain"
       - columnheader "Currency"
-      - columnheader "Sum"
-      - columnheader "Reference"
   - rowgroup:
-    - row /b77638c3-\d+-45cc-a627-21af33cb1649 Incoming Payment QA robomerchant QA roboshop Full QA robowallet payout Polygon USDT 2\.4 Ora ora/:
+    - row /b77638c3-\d+-45cc-a627-21af33cb1649 Incoming Payment QA robomerchant QA roboshop Full QA robowallet payout Polygon USDT/:
       - gridcell /b77638c3-\d+-45cc-a627-21af33cb1649/
       - gridcell "Incoming Payment"
       - gridcell "QA robomerchant":
@@ -29,10 +28,11 @@
       - gridcell "QA robowallet payout":
         - link "QA robowallet payout":
           - /url: https://dev2ploua.deltaplan.pro/table/wallet/95f37487-79f5-403d-b56f-5c7a53f5c07a
+      - gridcell:
+        - link:
+          - /url: https://dev2ploua.deltaplan.pro/table/payer/0
       - gridcell "Polygon"
       - gridcell "USDT"
-      - gridcell "2.4"
-      - gridcell "Ora ora"
   - rowgroup
   - rowgroup
   - rowgroup

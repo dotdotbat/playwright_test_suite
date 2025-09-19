@@ -4,7 +4,7 @@
     - row "Trade Ecosystem":
       - columnheader "Trade"
       - columnheader "Ecosystem"
-    - row "UUID Type Description Merchant Shop Law Type Wallet Blockchain Currency":
+    - row "UUID Type Description Merchant Shop Law Type Wallet Payer Blockchain":
       - columnheader "UUID"
       - columnheader "Type"
       - columnheader "Description"
@@ -12,10 +12,10 @@
       - columnheader "Shop"
       - columnheader "Law Type"
       - columnheader "Wallet"
+      - columnheader "Payer"
       - columnheader "Blockchain"
-      - columnheader "Currency"
   - rowgroup:
-    - row /e3b91290-a769-[\d,.]+[bkmBKM]+-a288-c481031c281e Incoming Payment An incoming payment invoice created for automatic QA testing purposes\. QA robomerchant QA roboshop Full QA robowallet payout Polygon USDT/:
+    - row /e3b91290-a769-[\d,.]+[bkmBKM]+-a288-c481031c281e Incoming Payment An incoming payment invoice created for automatic QA testing purposes\. QA robomerchant QA roboshop Full QA robowallet payout Polygon/:
       - gridcell /e3b91290-a769-[\d,.]+[bkmBKM]+-a288-c481031c281e/
       - gridcell "Incoming Payment"
       - gridcell "An incoming payment invoice created for automatic QA testing purposes."
@@ -29,8 +29,10 @@
       - gridcell "QA robowallet payout":
         - link "QA robowallet payout":
           - /url: https://dev2ploua.deltaplan.pro/table/wallet/95f37487-79f5-403d-b56f-5c7a53f5c07a
+      - gridcell:
+        - link:
+          - /url: https://dev2ploua.deltaplan.pro/table/payer/0
       - gridcell "Polygon"
-      - gridcell "USDT"
   - rowgroup
   - rowgroup
   - rowgroup

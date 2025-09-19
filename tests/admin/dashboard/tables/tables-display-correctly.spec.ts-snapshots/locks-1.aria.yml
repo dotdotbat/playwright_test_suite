@@ -4,7 +4,8 @@
     - row "Ecosystem Info":
       - columnheader "Ecosystem"
       - columnheader "Info"
-    - row "Blockchain Currency Sum Reference Invoice Inv. Status TX Finish At Created Updated":
+    - row "Payer Blockchain Currency Sum Reference Invoice Inv. Status TX Finish At Created Updated":
+      - columnheader "Payer"
       - columnheader "Blockchain"
       - columnheader "Currency"
       - columnheader "Sum"
@@ -17,6 +18,9 @@
       - columnheader "Updated"
   - rowgroup:
     - row /Polygon USDT 2\.4 Ora ora \d+, May \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\) \d+, May \d+ \(\d+:\d+\)/:
+      - gridcell:
+        - link:
+          - /url: https://dev2ploua.deltaplan.pro/table/payer/0
       - gridcell "Polygon"
       - gridcell "USDT"
       - gridcell "2.4"

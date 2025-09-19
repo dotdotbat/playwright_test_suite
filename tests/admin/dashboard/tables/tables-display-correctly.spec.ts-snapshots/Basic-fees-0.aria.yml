@@ -20,15 +20,15 @@
       - columnheader "Acts From"
       - columnheader "Start"
   - rowgroup:
-    - row /Press Space to toggle row selection \(unchecked\) Outgoing Payment Polygon POL 8898a76a-710a-4f78-99ac-ee524da985a5 Press SPACE to toggle cell value \(checked\) 1 0 0 Plus 0 \d+, May \d+ \(\d+:\d+\)/:
+    - row /Press Space to toggle row selection \(unchecked\) Outgoing Payment Polygon POL 8898a76a-710a-4f78-99ac-ee524da985a5 Press SPACE to toggle cell value \(unchecked\) 1 0 0 Plus 0 \d+, May \d+ \(\d+:\d+\)/:
       - gridcell "Press Space to toggle row selection (unchecked)":
         - checkbox "Press Space to toggle row selection (unchecked)"
       - gridcell "Outgoing Payment"
       - gridcell "Polygon"
       - gridcell "POL"
       - gridcell "8898a76a-710a-4f78-99ac-ee524da985a5"
-      - gridcell "Press SPACE to toggle cell value (checked)":
-        - checkbox "Press SPACE to toggle cell value (checked)" [checked]
+      - gridcell "Press SPACE to toggle cell value (unchecked)":
+        - checkbox "Press SPACE to toggle cell value (unchecked)"
       - gridcell "1"
       - gridcell "0"
       - gridcell "0"

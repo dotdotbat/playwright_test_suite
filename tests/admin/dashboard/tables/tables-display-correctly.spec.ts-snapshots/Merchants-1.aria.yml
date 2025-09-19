@@ -3,25 +3,26 @@
   - rowgroup:
     - row "Info":
       - columnheader "Info"
-    - row "Country Address Reg. Number TAX ID Manager Law Type Own Wallet Active Created Updated":
-      - columnheader "Country"
+    - row "Address Reg. Number TAX ID Manager Law Type Own Wallet Static Wallet Active Created Updated":
       - columnheader "Address"
       - columnheader "Reg. Number"
       - columnheader "TAX ID"
       - columnheader "Manager"
       - columnheader "Law Type"
       - columnheader "Own Wallet"
+      - columnheader "Static Wallet"
       - columnheader "Active"
       - columnheader "Created"
       - columnheader "Updated"
   - rowgroup:
-    - row /Israel Cloud 0 1 Daniel Full Press SPACE to toggle cell value \(unchecked\) Press SPACE to toggle cell value \(checked\) \d+, May \d+ \(\d+:\d+\) \d+, Jun \d+ \(\d+:\d+\)/:
-      - gridcell "Israel"
+    - row /Cloud 0 1 Daniel Full Press SPACE to toggle cell value \(unchecked\) Press SPACE to toggle cell value \(unchecked\) Press SPACE to toggle cell value \(checked\) \d+, May \d+ \(\d+:\d+\) \d+, Jun \d+ \(\d+:\d+\)/:
       - gridcell "Cloud"
       - gridcell "0"
       - gridcell "1"
       - gridcell "Daniel"
       - gridcell "Full"
+      - gridcell "Press SPACE to toggle cell value (unchecked)":
+        - checkbox "Press SPACE to toggle cell value (unchecked)"
       - gridcell "Press SPACE to toggle cell value (unchecked)":
         - checkbox "Press SPACE to toggle cell value (unchecked)"
       - gridcell "Press SPACE to toggle cell value (checked)":
