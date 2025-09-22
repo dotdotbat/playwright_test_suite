@@ -1,0 +1,93 @@
+
+[
+  {
+    "id": 10,
+    "url": "https://polygon-rpc.com",
+    "apiKey": "",
+    "isActive": true,
+    "network": "polygon",
+    "createdAt": "2025-09-15T07:25:27.000Z",
+    "updatedAt": "2025-09-15T07:25:27.000Z"
+  },
+  {
+    "id": 9,
+    "url": "https://endpoints.omniatech.io/v1/matic/mainnet/public",
+    "apiKey": "",
+    "isActive": true,
+    "network": "polygon",
+    "createdAt": "2025-09-15T07:25:18.000Z",
+    "updatedAt": "2025-09-15T07:25:18.000Z"
+  },
+  {
+    "id": 8,
+    "url": "https://polygon.api.onfinality.io/public",
+    "apiKey": "",
+    "isActive": true,
+    "network": "polygon",
+    "createdAt": "2025-09-15T07:25:06.000Z",
+    "updatedAt": "2025-09-15T07:25:06.000Z"
+  },
+  {
+    "id": 7,
+    "url": "https://binance-smart-chain-public.nodies.app",
+    "apiKey": "",
+    "isActive": true,
+    "network": "binance",
+    "createdAt": "2025-09-15T07:24:40.000Z",
+    "updatedAt": "2025-09-15T07:24:40.000Z"
+  },
+  {
+    "id": 6,
+    "url": "https://bsc.blockrazor.xyz",
+    "apiKey": "",
+    "isActive": true,
+    "network": "binance",
+    "createdAt": "2025-09-15T07:24:21.000Z",
+    "updatedAt": "2025-09-15T07:24:21.000Z"
+  },
+  {
+    "id": 5,
+    "url": "https://binance.llamarpc.com",
+    "apiKey": "",
+    "isActive": true,
+    "network": "binance",
+    "createdAt": "2025-09-15T07:24:12.000Z",
+    "updatedAt": "2025-09-15T07:24:12.000Z"
+  },
+  {
+    "id": 4,
+    "url": "https://eth.llamarpc.com",
+    "apiKey": "",
+    "isActive": true,
+    "network": "ethereum",
+    "createdAt": "2025-09-15T07:23:58.000Z",
+    "updatedAt": "2025-09-15T07:23:58.000Z"
+  },
+  {
+    "id": 3,
+    "url": "https://ethereum-rpc.publicnode.com",
+    "apiKey": "",
+    "isActive": true,
+    "network": "ethereum",
+    "createdAt": "2025-09-15T07:23:45.000Z",
+    "updatedAt": "2025-09-15T07:23:45.000Z"
+  },
+  {
+    "id": 2,
+    "url": "https://ethereum-mainnet.gateway.tatum.io",
+    "apiKey": "",
+    "isActive": true,
+    "network": "ethereum",
+    "createdAt": "2025-09-15T07:23:37.000Z",
+    "updatedAt": "2025-09-15T07:23:37.000Z"
+  },
+  {
+    "id": 1,
+    "url": "https://1rpc.io/eth",
+    "apiKey": "",
+    "isActive": true,
+    "network": "ethereum",
+    "createdAt": "2025-09-15T07:23:28.000Z",
+    "updatedAt": "2025-09-15T07:23:28.000Z"
+  }
+]
