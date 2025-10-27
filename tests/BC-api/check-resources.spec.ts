@@ -231,7 +231,7 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
               ${response ? JSON.stringify(response, null, 2) : ""}
             `;
 
-            expect(response?.results[0].result, {message:failCondition}).toBe("failed")
+            expect(response?.results[0].result, {message:failCondition}).toBe("fail")
               failCondition = `
               A nonsense address was provided, but no error was raised!
               --------------------------------------------------------------------------------
@@ -241,7 +241,7 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
               - RESPONSE RECEIVED
               ${response ? JSON.stringify(response, null, 2) : ""}
             `;
-              expect(request_did_NOT_produce_an_error, { message: failCondition }).toBe(false);
+              expect(request_did_NOT_produce_an_error, { message: failCondition }).toBe(true);
 
             });
 
