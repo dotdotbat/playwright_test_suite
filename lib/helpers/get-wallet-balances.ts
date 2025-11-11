@@ -172,16 +172,14 @@ const externalWallets: Record<string, Wallet[]> = {
     address: "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo",
     blockchain: getBlockchainByISO("BTC"),
     balances: {
-      "BTC": 248597.5793609,
+      "BTC": 248597.58110535,
     },
   }],
   'POL': [{
-    address: "0x9D0ca54bB1DA6D6819A50023ceE63c5B483dc59e",
+    address: "0xb19d0c947e331522803Ec018dd44D166997094b7",
     blockchain: getBlockchainByISO("POL"),
     balances: {
-      "USDC": 50014.1442,
-      "POL": 40.2905,
-      "USDT": 112846.4095
+      "USDC": 	740000,
     }
   },
   {
@@ -189,15 +187,15 @@ const externalWallets: Record<string, Wallet[]> = {
     blockchain: getBlockchainByISO("POL"),
     balances:
     {
-      "POL": 90150838.235406278884641978,
-      "USDT": 896.498406
+      "POL": 77152757.1336,
+      "USDT": 896.4984
     },
   },
   ],
   'SOL': [{
     address: "DbeJqfqhUJuTdBmjvEuWiRph4Wgry6hpWt53ZxG6jQv2",//GMuLAbTfRUMwnQG6i6WdK3F2YVhN5VNxxoviqrqbSmUQ pretty stable too
     balances: {
-      "SOL": 10495.09,
+      "SOL":  9965.08802851,
     },
     blockchain: getBlockchainByISO("SOL"),
   },
@@ -215,7 +213,7 @@ const externalWallets: Record<string, Wallet[]> = {
   'TON': [{
     address: "UQBCn-qrsH7Kd_4Y0G66nvprwfD49oa-jTxAoXurwR9YJRRp",
     balances: {
-      "TON": 154323.00011,
+      "TON": 154323.00104681,
       "USDT": 300000,
     },
     blockchain: getBlockchainByISO("TON"),
@@ -241,8 +239,8 @@ const externalWallets: Record<string, Wallet[]> = {
   'TRON': [{
     address: "TCtVtrdy8sSXGMx1QYUjMrAvau1pduC2Aa",
     balances: {
-      "TRX": 223.104288,
-      "USDT": 50000000.170001
+      "TRX": 224.404288,
+      "USDT": 50000003.770001
     },
     blockchain: getBlockchainByISO("TRON"),
   }]
