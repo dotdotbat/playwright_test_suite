@@ -35,7 +35,7 @@ setup('authenticate', async ({ page }) => {
             await expect(page.getByRole('textbox', { name: 'Code from Google Authenticator' })).toBeVisible();
             const otpCode = generateOTP(otpKey);
             await page.getByRole('textbox', { name: 'Code from Google Authenticator' }).fill(String(otpCode));
-            await page.getByRole('button', { name: 'Sign in' }).click();
+            // await page.getByRole('button', { name: 'Sign in' }).click();//now it is enough to just enter the code
         });
     }
         

@@ -4,6 +4,7 @@ import { getSkinniestWalletBalance, getWalletWithPositiveBalance } from '../../l
 import * as allure from "allure-js-commons";
 import { memoizedBlockchainWithCurrencies } from '../../lib/memo/blockchains_and_currencies';
 import { LinkedCurrency } from '../../lib/helpers/pull-blockchain-and-currency-list';
+import { smallAmountWithThisManyDecimals } from '../../lib/BC-API/get-balance';
 
 /**
  * NOTE: The 'request' object used in these tests is automatically configured
@@ -304,7 +305,3 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
 });
 
 
-function smallAmountWithThisManyDecimals(decimals: number): string {
-  const amount = "0." + "0".repeat(decimals - 1) + "1";
-  return amount;
-}
