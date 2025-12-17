@@ -18,7 +18,7 @@ export async function queryWalletTokenBalance(
     }
 
     const response = await request.get(
-        'https://devzapada.deltaplan.pro/transactions/balance',
+        'https://devmainzapada.deltaplan.pro/transactions/balance',
         { params: payload }
     );
 

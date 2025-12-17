@@ -155,6 +155,8 @@ export async function getSkinniestWalletBalance(
 
   const balances = await getWalletBalances(request, 0, 1, blockchainId, currencyId, false);
   expect(balances, {message:requestString}).toHaveLength(1);
+  const first_result = balances[0];
+  expect(first_result.wallet.address).toBeTruthy();
   return balances[0];
 }
 
@@ -213,7 +215,7 @@ const externalWallets: Record<string, Wallet[]> = {
   'TON': [{
     address: "UQBCn-qrsH7Kd_4Y0G66nvprwfD49oa-jTxAoXurwR9YJRRp",
     balances: {
-      "TON": 154323.00104681,
+      "TON": 8.9037,
       "USDT": 300000,
     },
     blockchain: getBlockchainByISO("TON"),

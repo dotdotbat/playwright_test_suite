@@ -17,7 +17,7 @@ test.describe('/transactions/balance endpoint', () => {
                 blockchain: "BTC",
                 token: "BTC",
             }
-            const response = await unauthorizedRequest.get('https://devzapada.deltaplan.pro/transactions/balance', {
+            const response = await unauthorizedRequest.get('https://devmainzapada.deltaplan.pro/transactions/balance', {
             });
 
             const responseBody = await response.json();

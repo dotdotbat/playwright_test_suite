@@ -24,7 +24,7 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
         wallets: ["0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B"]
       };
 
-      const response = await unauthorizedRequest.post('https://devzapada.deltaplan.pro/transactions/check-resources', {
+      const response = await unauthorizedRequest.post('https://devmainzapada.deltaplan.pro/transactions/check-resources', {
         data: payload
       });
 
@@ -276,7 +276,7 @@ test.describe('POST /transactions/check-resources Endpoint', () => {
               --------------------------------------------------------------------------------
             `;
                 // expect(error.message, { message: failReport }).toContain('failed with status 400');
-                expect(String(error.message).toLowerCase(), { message: failReport }).toContain('amount');
+                expect(String(error.message).toLowerCase(), { message: failReport }).toContain('decimal');
 
               }
               const failCondition = `

@@ -131,7 +131,7 @@ export default defineConfig({
           password: String(process.env.HTTP_POPUP_PASSWORD)
         },
         extraHTTPHeaders: {
-          'x-api-key': String(process.env.BC_API_KEY),
+          'x-api-key': String(process.env.BC2_API_KEY),
         },
       },
       ...(!!process.env.IS_SERVER && {

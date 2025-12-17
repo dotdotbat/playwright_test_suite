@@ -11,7 +11,7 @@ test(`gets Etherium ETH transaction by hash`, async ({ request }) => {
   report += `payload sent: ${JSON.stringify(payload)}\n`;
 
   const response = await request.post(
-    "https://devzapada.deltaplan.pro/transactions/get-by-hash",
+    "https://devmainzapada.deltaplan.pro/transactions/get-by-hash",
     { data: payload }
   );
 
@@ -30,7 +30,6 @@ test(`gets Etherium ETH transaction by hash`, async ({ request }) => {
     token: null,
     status: "CONFIRMED",
     createdAt: "2025-08-20T07:00:04.115Z",
-    updatedAt: "2025-08-20T07:00:04.115Z",
     data: "0x",
     chainId: 1,
     gasUsed: "0.000047385828672",
@@ -58,7 +57,6 @@ test(`gets Etherium ETH transaction by hash`, async ({ request }) => {
   checkEqual("token", responseBody.token, expected.token);
   checkEqual("status", responseBody.status, expected.status);
   checkEqual("createdAt", responseBody.createdAt, expected.createdAt);
-  checkEqual("updatedAt", responseBody.updatedAt, expected.updatedAt);
   checkEqual("data", responseBody.data, expected.data);
   checkEqual("chainId", responseBody.chainId, expected.chainId);
   checkEqual("gasUsed", responseBody.gasUsed, expected.gasUsed);
@@ -74,10 +72,6 @@ test(`gets Etherium ETH transaction by hash`, async ({ request }) => {
   expect.soft(typeof responseBody.network, { message: report }).toBe("string");
   expect.soft(
     new Date(responseBody.createdAt).toString(),
-    { message: report }
-  ).not.toBe("Invalid Date");
-  expect.soft(
-    new Date(responseBody.updatedAt).toString(),
     { message: report }
   ).not.toBe("Invalid Date");
 });

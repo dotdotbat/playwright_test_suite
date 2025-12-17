@@ -41,7 +41,7 @@ export async function checkWalletResourcesForTransaction(
   request: APIRequestContext,
   payload: CheckResourcesPayload
 ): Promise<CheckResourcesResponse> {
-  const url = 'https://devzapada.deltaplan.pro/transactions/check-resources';
+  const url = 'https://devmainzapada.deltaplan.pro/transactions/check-resources';
 
   const response = await request.post(url, {
     data: payload,
